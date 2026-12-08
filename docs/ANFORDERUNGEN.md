@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | 0.13 (Entwurf) |
+| **Version** | 0.14 (Entwurf) |
 | **Datum** | 2026-12-08 |
 | **Repository** | https://github.com/prostian/biblego |
 | **Stakeholder / Product Owner** | Markus |
@@ -72,6 +72,8 @@ Folgen für die Anforderungen:
 ```
 
 Datenhaltung statisch, keine Serverlogik. Auslieferung über IONOS Deploy Now unter biblego.info (NFR-06).
+
+Technische Grundarchitektur: **ADR 0001** (`docs/adr/0001-architektur.md`) – Framework, MapLibre 6, selbst gehostete Kartendaten, Ordnerstruktur, Qualitätssicherung.
 
 ---
 
@@ -376,6 +378,7 @@ Funktionsumfang: FR-01 bis FR-09, FR-10 bis FR-13, FR-17, FR-20 bis FR-22, FR-25
 |---|---|---|
 | 0.1 | 2026-12-08 | Erstentwurf aus der ersten Anforderungsrunde; 45 Backlog-Items abgeleitet |
 | 0.2 | 2026-12-08 | Entscheidungen E-01 (Elberfelder 1905), E-02 (Variante B), E-03 (katholisch 73) eingearbeitet; FR-44 neu als Blocker; Ereignis-Schema um `pericope_id` und `inherit_confidence` erweitert; 46 Backlog-Items |
+| 0.14 | 2026-12-08 | Verweis auf ADR 0001 (Grundarchitektur); Spikes S-01 (#63) und S-02 (#64) |
 | 0.13 | 2026-12-08 | Urgeschichte symbolisch ab 2200 v. Chr. (`precision: symbolic`); Suche später |
 | 0.12 | 2026-12-08 | Offline als PWA im ersten Release; Gestaltung, Recht, Sprache und Symbole bestätigt |
 | 0.11 | 2026-12-08 | Bibeltext: nur Schlüsselvers plus Angabe der Erzählspanne (Allioli-Aufwand sinkt); Statistik über IONOS Besucherstatistik |
