@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | 0.8 (Entwurf) |
+| **Version** | 0.9 (Entwurf) |
 | **Datum** | 2026-12-08 |
 | **Repository** | https://github.com/prostian/biblego |
 | **Stakeholder / Product Owner** | Markus |
@@ -165,6 +165,8 @@ Datenhaltung statisch, keine Serverlogik. Auslieferung über IONOS Deploy Now un
 ---
 
 ## 6. Datenmodell-Skizze
+
+> **Verbindlich ist ab v0.1 des Datenmodells `schema/` (PR #58).** Die Skizzen unten dienen nur der Übersicht; bei Abweichungen gilt das Schema.
 
 ### 6.1 Ereignis (`event`)
 
@@ -360,6 +362,7 @@ Funktionsumfang: FR-01 bis FR-09, FR-10 bis FR-13, FR-17, FR-20 bis FR-22, FR-25
 |---|---|---|
 | 0.1 | 2026-12-08 | Erstentwurf aus der ersten Anforderungsrunde; 45 Backlog-Items abgeleitet |
 | 0.2 | 2026-12-08 | Entscheidungen E-01 (Elberfelder 1905), E-02 (Variante B), E-03 (katholisch 73) eingearbeitet; FR-44 neu als Blocker; Ereignis-Schema um `pericope_id` und `inherit_confidence` erweitert; 46 Backlog-Items |
+| 0.9 | 2026-12-08 | Personendaten und deutsche Pfade bestätigt; Datenmodell v0.1 als JSON Schema (PR #58) ist maßgeblich |
 | 0.8 | 2026-12-08 | Hosting entschieden (IONOS Deploy Now, Workflow und `.htaccess` aus bibleland); Wissensnetz verschoben; bibleland-Daten als ungeprüfte Eigenerstellung; deutsche URL-Pfade |
 | 0.7 | 2026-12-08 | BibleGo als Nachfolger von bibleland; FR-54 Datenübernahme (#56), NFR-09 Wartbarkeit (#57) |
 | 0.6 | 2026-12-08 | Kein Pilot, alle 73 Bücher; Hybrid-Übersetzung entschieden; neu FR-09 Aufenthalte (#52), FR-25 Buchansicht (#53), FR-34 Kartenstände (#54), FR-18 Ereignissymbole (#55); Mehrfach-Ereignisse am Ort chronologisch; Mock-up abgelegt |
