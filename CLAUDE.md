@@ -54,6 +54,40 @@ Claude Code erstellt den Erstbestand allein, ohne menschliche Redaktion. Deshalb
 - Ordner: `src/app`, `src/features/<feature>`, `src/map`, `src/domain`, `src/data`, `src/ui`. Features importieren nie aus anderen Features; `domain/` ohne UI- und Browser-Abhängigkeiten.
 - Abgeleitete Felder (geerbter Ort, Reihenfolge, Kartenstand, Nummerierung) werden im Build berechnet, nicht im Browser.
 
+## Ordnerstruktur
+
+Jede Datei hat **genau einen erkennbaren Platz**. Wer eine Funktion sucht, findet sie über den Ordnernamen.
+
+```
+biblego/
+├── src/
+│   ├── app/              Einstieg, Routing, Grundlayout, Bottom-Sheet-Gerüst
+│   ├── features/
+│   │   └── <feature>/    karte, overlay, timeline, buch, erzaehlung, detail, seiten
+│   ├── map/              einzige Stelle mit MapLibre-Import
+│   ├── domain/           reine Fachlogik: datierung, ortsvererbung, bibelstelle, kartenstand, sortierung
+│   ├── data/             Laden der Datenpakete
+│   └── ui/               gemeinsame Bausteine (BottomSheet, Schaltflächen, Symbole)
+├── data/                 Inhalte (JSON), validiert gegen schema/
+│   └── examples/         Beispieldaten für Tests
+├── schema/               JSON Schemas (verbindliches Datenmodell)
+├── scripts/              Build-Skripte: validate, build-data, karten
+├── tests/e2e/            Playwright-Tests (mobil als Standard)
+├── public/               .htaccess, Web-App-Manifest, statische Dateien
+├── docs/                 ANFORDERUNGEN.md, adr/, mockups/, design.md, scope.md, redaktionsrichtlinien.md
+└── .github/              Workflows, Pull-Request-Vorlage
+```
+
+Regeln:
+- **Keine Sammelordner** wie `utils/`, `helpers/`, `misc/`, `common/`, `shared/`, `lib/`. Fachlogik gehört nach `src/domain/`, wiederverwendbare Oberfläche nach `src/ui/`, alles andere in das Feature, das es braucht.
+- **Feature-Ordner bleiben flach.** Unterordner erst, wenn ein Feature mehr als etwa acht Dateien hat – und dann nach Teilfunktion, nicht nach Dateityp (kein `components/`, `composables/` innerhalb eines Features).
+- **Ein Feature hat einen Einstieg:** `src/features/<feature>/index.ts` exportiert, was `src/app/` braucht. Andere Dateien des Features sind intern.
+- **Unit-Tests liegen neben der getesteten Datei** (`datierung.ts` → `datierung.test.ts`). E2E-Tests in `tests/e2e/`.
+- **Dateinamen:** Vue-Komponenten in PascalCase (`EreignisDetail.vue`), Composables mit `use` (`useBuchansicht.ts`), übrige Dateien in Kleinbuchstaben mit Bindestrich (`build-data.ts`).
+- **Sprache der Namen:** Ordner, Dateien und Fachbegriffe deutsch wie in ADR und Issues (`erzaehlung`, `kartenstand`); Bezeichner im Code englisch; Datenfelder genau wie im Schema. Ein Begriff wird nie in zwei Sprachen verwendet.
+- **Neue Ordner auf oberster Ebene oder in `src/`** nur mit Begründung im Pull Request.
+- Erzeugtes gehört nicht ins Repo: `dist/`, Kartendateien (Ablage laut Spike #63), Testberichte.
+
 ## Clean Code und so wenig Code wie möglich
 
 Ziel ist der **kürzeste gut lesbare** Code. bibleland wurde unwartbar, weil Code schneller wuchs als nötig. Deshalb:
