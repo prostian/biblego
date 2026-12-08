@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | 0.11 (Entwurf) |
+| **Version** | 0.12 (Entwurf) |
 | **Datum** | 2026-12-08 |
 | **Repository** | https://github.com/prostian/biblego |
 | **Stakeholder / Product Owner** | Markus |
@@ -157,7 +157,7 @@ Datenhaltung statisch, keine Serverlogik. Auslieferung über IONOS Deploy Now un
 | NFR-01 | Performance mobil | LCP < 2,5 s auf 4G/Mittelklasse-Android; JS initial < 150 kB gz; Karte ≥ 30 fps |
 | NFR-02 | Barrierefreiheit | WCAG 2.2 AA; vollständige Nutzung ohne Karte möglich |
 | NFR-03 | Geräte-/Browser-Support | iOS Safari, Chrome Android, Chrome/Edge, Firefox – je letzte 2 Versionen; Fallback ohne WebGL |
-| NFR-04 | Schlechte Verbindung | Geladene Daten bleiben nutzbar; keine weiße Seite bei fehlenden Tiles |
+| NFR-04 | Offline | **PWA im ersten Release:** installierbar, Daten und angesehene Kartenausschnitte offline; Komplett-Download später |
 | NFR-05 | Mehrsprachigkeit | **Vorerst nur Deutsch**; Datenmodell bleibt i18n-fähig |
 | NFR-06 | Hosting | **IONOS Deploy Now**, statisch, kein Backend; Workflows und `.htaccess` aus bibleland; Build: Node 22, `npm ci` → `npm run validate` → `npm run build` → `./dist`; `main` → biblego.info, Staging → dev.biblego.info |
 | NFR-10 | Gestaltung | **Klassischer Bibelatlas**: Papierton, Schummerung, Serifenschrift; Lesbarkeit vor Anmutung |
@@ -294,11 +294,12 @@ Aufgenommen wird ein Ereignis, wenn mindestens eines zutrifft: eine Hauptperson 
 | **E-26** | Wissensnetz | **Verschoben** (nicht im ersten Release). Annahme: Personendaten werden trotzdem übernommen |
 | **E-27** | Domain und Hosting | **biblego.info** wird übernommen, bibleland entfernt; **IONOS Deploy Now** mit demselben Workflow |
 | **E-28** | Inhaltserstellung | **Claude Code allein** für den Erstbestand; Qualität über Regeln und Prüfungen (FR-55); später Erfassung ohne Code |
-| **E-29** | Stil | **Klassischer Bibelatlas** |
+| **E-29** | Stil | **Klassischer Bibelatlas**, kein dunkler Modus |
 | **E-30** | Bibeltext | **Schlüsselvers als Text plus Angabe der ganzen Erzählspanne**, kein Volltext zum Aufklappen. Folge: Allioli/Arndt nur für einige Dutzend Schlüsselverse nötig |
 | **E-31** | Recht | Impressum ja, kein Cookie-Banner, Statistik ja (cookielos) |
 | **E-32** | Sprache | **Vorerst nur Deutsch** |
 | **E-33** | Ereignissymbole | **Bestätigt** |
+| **E-35** | Offline | **PWA im ersten Release**, Komplett-Download später |
 | **E-36** | Statistik | **IONOS Besucherstatistik**; zu prüfen: keine Cookies, kein Skript |
 | **E-23** | Buchauswahl | Zeitspanne des Buchs sichtbar, Ereignisse chronologisch auf der Karte (Umsetzungsvorschlag FR-25) |
 | **E-03** | Kanon-Umfang (FR-06) | **Katholisch, 73 Bücher** |
@@ -315,7 +316,6 @@ Aufgenommen wird ein Ereignis, wenn mindestens eines zutrifft: eine Hauptperson 
 | ID | Thema | Blockiert | Optionen |
 |---|---|---|---|
 | **E-34** | Urgeschichte datieren? (FR-03) | – | A traditionelle Zählung (Schöpfung 5199 v. Chr.) · B nur relativ „vor Abraham“ · C beides, Empfehlung |
-| **E-35** | Offline (NFR-04) | – | Vorschlag: installierbar + angesehene Inhalte offline im ersten Release; Komplett-Download später |
 | **E-24** | Annahmen zur Bestätigung | – | Bücher ohne Overlay: Hiob, Ps, Spr, Koh, Hld, Weish, Sir, Klgl · Veröffentlichung erst mit allen 73 Büchern · Briefe: Abfassungsort + Empfänger + erwähnte Reisen · Liste am Ort folgt aktivem Buchfilter · keine Verwaltungsgrenzen unterhalb der Staatsebene · Ereignissymbole wie im Mock-up |
 | **E-05** | Grenzdatenquelle (FR-30) – **jetzt kritischer Pfad**, Abdeckung für Pilotbücher unklar | FR-31, FR-32, MVP | Cliopatria (CC BY-SA, empfohlen) · historical-basemaps (GPL-3.0) · OpenHistoricalMap · Euratlas (kommerziell) |
 | **E-09** | Weitere Sprachen (NFR-05) | Datenmodell | nur Deutsch · + Englisch · + nicht-lateinische Schriften |
@@ -375,6 +375,7 @@ Funktionsumfang: FR-01 bis FR-09, FR-10 bis FR-13, FR-17, FR-20 bis FR-22, FR-25
 |---|---|---|
 | 0.1 | 2026-12-08 | Erstentwurf aus der ersten Anforderungsrunde; 45 Backlog-Items abgeleitet |
 | 0.2 | 2026-12-08 | Entscheidungen E-01 (Elberfelder 1905), E-02 (Variante B), E-03 (katholisch 73) eingearbeitet; FR-44 neu als Blocker; Ereignis-Schema um `pericope_id` und `inherit_confidence` erweitert; 46 Backlog-Items |
+| 0.12 | 2026-12-08 | Offline als PWA im ersten Release; Gestaltung, Recht, Sprache und Symbole bestätigt |
 | 0.11 | 2026-12-08 | Bibeltext: nur Schlüsselvers plus Angabe der Erzählspanne (Allioli-Aufwand sinkt); Statistik über IONOS Besucherstatistik |
 | 0.10 | 2026-12-08 | Inhaltserstellung durch Claude Code mit Qualitätsregeln (#59); klassischer Atlas-Stil (#60); Impressum/Datenschutz/keine Drittanbieter (#61); Statistik (#62); Schlüsselvers plus Spanne; nur Deutsch; Symbole bestätigt; Reihenfolge-Standard chronologisch korrigiert |
 | 0.9 | 2026-12-08 | Personendaten und deutsche Pfade bestätigt; Datenmodell v0.1 als JSON Schema (PR #58) ist maßgeblich |
