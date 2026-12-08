@@ -26,6 +26,32 @@
     "legacy_id": "gen"
   },
   {
+    "id": "ex",
+    "name": {
+      "de": "2. Mose"
+    },
+    "alt_names": [
+      "Exodus"
+    ],
+    "abbr": "2Mo",
+    "testament": "at",
+    "section": "pentateuch",
+    "canonical_order": 2,
+    "chapters": 40,
+    "deuterocanonical": false,
+    "translation": "elb1905",
+    "overlay": true,
+    "time_span": {
+      "earliest": -1300,
+      "latest": -1201,
+      "precision": "century",
+      "display": {
+        "de": "13. Jh. v. Chr."
+      }
+    },
+    "legacy_id": "ex"
+  },
+  {
     "id": "2koen",
     "name": {
       "de": "2. Könige"
@@ -85,5 +111,28 @@
     "overlay": false,
     "time_span": null,
     "legacy_id": "hiob"
+  },
+  {
+    "id": "dan",
+    "name": {
+      "de": "Daniel"
+    },
+    "abbr": "Dan",
+    "testament": "at",
+    "section": "propheten",
+    "canonical_order": 34,
+    "chapters": 14,
+    "deuterocanonical": false,
+    "translation": "elb1905",
+    "overlay": true,
+    "time_span": {
+      "earliest": -605,
+      "latest": -530,
+      "precision": "decade",
+      "display": {
+        "de": "ca. 605–530 v. Chr."
+      }
+    },
+    "legacy_id": "dan"
   }
 ]

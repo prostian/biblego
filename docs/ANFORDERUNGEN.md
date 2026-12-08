@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | **1.2 – Basis für die Umsetzung** |
+| **Version** | **1.3 – Basis für die Umsetzung** |
 | **Datum** | 2026-12-08 |
 | **Repository** | https://github.com/prostian/biblego |
 | **Stakeholder / Product Owner** | Markus |
@@ -262,6 +262,7 @@ Siehe `docs/scope.md` (DOC-01, #46). Kurz: Suche, Link-Vorschau beim Teilen, Erz
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1–0.15 | 2026-12-08 | Erarbeitung in Abstimmungsrunden mit dem Stakeholder: Ziel, Zielgruppe, Kanon, Übersetzung, Datierung, Ortsvererbung, Overlay, Basiskarte, Lizenzen, Recht, Offline, Hosting, Nachfolge von bibleland, Datenmodell (PR #58), Architektur (ADR 0001, Vue 3) |
-| **1.2** | 2026-12-08 | Leichtgewichtigkeit als Leitprinzip; Mindestgeräte Galaxy S10, iPhone 11, ältere Laptops; Prüfung per CPU-Drosselung in der CI |
+| **1.3** | 2026-12-08 | Klärungen aus der Durchsicht durch Claude Code: Urgeschichte präzisiert (Gen 1,1–11,26), Prüfregeln in Datensatz- und Vollständigkeitsregeln getrennt, Ankerpunkte über Bibelstellen definiert, Laufzeit-Leistungstests in eigenes Issue, Quellenseite zu NFR-11 |
+| 1.2 | 2026-12-08 | Leichtgewichtigkeit als Leitprinzip; Mindestgeräte Galaxy S10, iPhone 11, ältere Laptops; Prüfung per CPU-Drosselung in der CI |
 | 1.1 | 2026-12-08 | Referenzgeräte Galaxy S25 und iPhone 15+; Abnahme je Meilenstein durch den Stakeholder; Link-Vorschau später (#68); keine Fehlermeldefunktion |
 | 1.0 | 2026-12-08 | Bereinigte Fassung als Basis für die Umsetzung: alle Annahmen bestätigt, alle Issues auf Endstand konsolidiert, Meilensteine M0–M4 und „Später" zugeordnet, überholte Varianten entfernt (FR-43 und FR-53 entfallen, FR-60 ohne Code), R-01 (#66) ergänzt |

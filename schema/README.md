@@ -27,25 +27,47 @@ Beispieldaten, die gegen alle Schemata validieren: `data/examples/`.
 - **IDs** sind kleingeschriebene Slugs (`fall-samarias`) und ändern sich nie.
 - **Deutsch ist Pflicht** in jedem Anzeigetext und nur in **lateinischer Schrift** zulässig (FR-17). Hebräisch, Griechisch, Arabisch werden abgelehnt.
 - **Jahre** ohne Jahr 0: `-1` = 1 v. Chr., `1` = 1 n. Chr.
-- **Zeitangaben sind Spannen** (`earliest`/`latest`) mit `precision`. `undatable` hat keine Jahre. Gen 1–11 ist `symbolic`: Jahre nur zur Einordnung in die Timeline, in der UI als „symbolisch“ gekennzeichnet. Schema: `katholisch`.
+- **Zeitangaben sind Spannen** (`earliest`/`latest`) mit `precision`. `undatable` hat keine Jahre. Die Urgeschichte (Gen 1,1–11,26) ist `symbolic`: Jahre nur zur Einordnung in die Timeline, in der UI als „symbolisch“ gekennzeichnet. Schema: `katholisch`.
 - **Orte** haben Kandidaten mit Beleg; `unknown` hat keine Koordinate (kein Platzhalter 0/0).
 - **Ereignis mit `place_origin: explicit`** braucht einen Ort. Geerbte Orte werden **berechnet**, nicht gespeichert (FR-04).
 - **Parallelberichte** sind ein Ereignis mit mehreren `refs`.
 - **Schlüsselvers + Spanne:** `key_verse` wird als Text gezeigt, `refs` geben die volle Versspanne der Handlung an (FR-42).
 - **Lizenzen** nur aus der Allowlist in `source.schema.json` (NFR-07).
 
-## Prüfungen, die das Schema nicht leisten kann (Pflicht in `npm run validate`, FR-51)
+## Prüfungen in `npm run validate` (FR-51)
 
-1. **Referenzen:** jede `place_id`, `story_id`, `stay_id`, `map_state_id`, `person_ids`, `primary_book`, `refs[].book`, `event_ids`, `polity_ids`, `route_id`, `start_event`, `end_event`, `valid_from_event`, `translation`, `source_id`, `dataset` existiert.
-2. **Spannen:** `earliest <= latest`.
-3. **Katholische Ankerpunkte (FR-03):** Ereignisse der Abrahamsgeschichte liegen im 21.–20. Jh. v. Chr., der Auszug im 13. Jh. v. Chr., die Salbung Davids um 1000 v. Chr.; Gen 1–11 ist `symbolic` und liegt zwischen 2200 und 2101 v. Chr., also vor dem ersten Abraham-Ereignis. Kein Ereignis widerspricht der Reihenfolge Abraham → Auszug → David.
-4. **Bibelstellen** liegen innerhalb der Kapitelzahl des Buchs; `vulgate`-Zählung nur in Bereichen, die eine Übersetzung mit `partial_coverage` abdeckt.
-5. **Schlüsselvers:** `key_verse` liegt innerhalb einer der `refs` des Ereignisses.
-6. **Erzählstränge:** jedes Ereignis gehört zu genau einem primären Strang (`story_id`) und steht in dessen `event_ids`.
-7. **Bücher:** genau 73 Einträge, `canonical_order` lückenlos 1–73; Bücher mit `overlay: true` haben mindestens einen erreichbaren Kartenstand.
-8. **Quellen:** `disputed`-Orte haben mindestens einen Beleg außer `bible`/`own`; jede Datei unter `data/` gehört zu einer Quelle aus `sources.json`.
-9. **Koordinaten-Plausibilität:** Kandidaten liegen im Raum 10° W – 65° O, 10° N – 50° N (sonst Warnung).
-10. **Schrift:** kein nichtlateinisches Zeichen in `de`-Feldern und `aliases` (zusätzlich zum Schema-Muster, als lesbare Fehlermeldung).
+Geprüft werden **`data/`** (echter Bestand) und **`data/examples/`** (Beispieldaten). Fehlen Dateien in `data/` noch (M0), wird nur geprüft, was vorhanden ist – ein leerer Bestand besteht.
+
+### A. Datensatzregeln – immer Fehler, für `data/` und `data/examples/`
+
+1. **Schema:** jede Datei gegen ihr JSON Schema.
+2. **Referenzen:** jede `place_id`, `story_id`, `stay_id`, `map_state_id`, `person_ids`, `primary_book`, `refs[].book`, `key_verse.book`, `event_ids`, `polity_ids`, `route_id`, `start_event`, `end_event`, `continues_in`, `valid_from_event`, `translation`, `source_id`, `coverage`, `sourceRef.dataset` existiert im jeweiligen Bestand (`data/` bzw. `data/examples/`).
+3. **Spannen:** `earliest <= latest`.
+4. **Katholische Ankerpunkte (FR-03)** – erkannt über die erste Stelle in `refs`:
+
+   | Bereich | Stellen | Erlaubte Datierung |
+   |---|---|---|
+   | Urgeschichte | Gen 1,1 – 11,26 | `precision: symbolic`, zwischen −2200 und −2101 |
+   | Abrahamsgeschichte | Gen 11,27 – 25,11 | Spanne überschneidet −2100 … −1901 |
+   | Auszug aus Ägypten | Ex 12,1 – 15,21 | Spanne überschneidet −1300 … −1201 |
+   | Salbung Davids | 1 Sam 16,1–13 | Spanne überschneidet −1050 … −951 |
+
+   Außerhalb dieser Bereiche ist `symbolic` nicht zulässig. Reihenfolge: kein Ereignis aus einem späteren Bereich darf vollständig vor einem früheren liegen.
+5. **Bibelstellen-Grenzen:** Kapitel ≤ `chapters` des Buchs; `vulgate`-Zählung nur in Bereichen, die eine Übersetzung mit `partial_coverage` abdeckt.
+6. **Erzählstränge:** jedes Ereignis steht im `event_ids` seines `story_id`.
+7. **Belege:** Jeder Ort und jeder Kandidat mit `confidence: disputed` hat mindestens einen Beleg vom Typ `dataset`, `reference` oder `url` (nicht nur `bible`/`own`).
+8. **Quellen:** Jede in `sourceRef.dataset` oder `source_id` genannte Quelle steht in `sources.json` mit einer Lizenz aus der Allowlist. (Dateien werden keiner Einzelquelle zugeordnet; sie sind eigene Zusammenstellungen, deren Einzelangaben belegt sind.)
+9. **Koordinaten-Plausibilität:** Kandidaten im Raum 10° W – 65° O, 10° N – 50° N, sonst Warnung.
+10. **Schrift:** kein nichtlateinisches Zeichen in `de`-Feldern und `aliases`.
+11. **Volltext-Abgleich (ab #32, M1):** Kapitel und Verse existieren im Volltext; `key_verse` liegt innerhalb einer `refs`-Spanne; Personen und Orte des Ereignisses kommen in der Stelle vor (sonst Warnung, FR-55).
+
+### B. Vollständigkeitsregeln – nur für `data/`
+
+Diese Regeln beschreiben den **fertigen** Bestand. Bis zum Release sind sie **Warnungen**; im Produktions-Build für den Release (R-01, #66) sind sie **Fehler**.
+
+12. `books.json` enthält genau 73 Bücher, `canonical_order` lückenlos 1–73.
+13. Jedes Buch mit `overlay: true` erreicht mindestens einen Kartenstand.
+14. Jedes Buch mit geografischem Inhalt hat mindestens ein Ereignis.
 
 ## Reihenfolge und Sortierung
 
