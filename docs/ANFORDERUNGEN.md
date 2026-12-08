@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | 0.12 (Entwurf) |
+| **Version** | 0.13 (Entwurf) |
 | **Datum** | 2026-12-08 |
 | **Repository** | https://github.com/prostian/biblego |
 | **Stakeholder / Product Owner** | Markus |
@@ -101,7 +101,7 @@ Datenhaltung statisch, keine Serverlogik. Auslieferung über IONOS Deploy Now un
 | FR-13 | Ereignis-Detailansicht | ja |
 | FR-14 | Unsicherheit visuell kennzeichnen | – |
 | FR-15 | Deep-Links und URL-State; **deutsche Pfade wie bibleland** (`/ereignis/`, `/ort/`, `/buch/`, `/erzaehlung/`), alte Links leiten weiter | – |
-| FR-16 | Suche nach Ort, Ereignis und Bibelstelle | – |
+| FR-16 | Suche nach Ort, Ereignis und Bibelstelle — **später** (nicht im ersten Release) | – |
 | FR-18 | Ereigniskategorien mit Symbolen (aus Mock-up, Annahme) | – |
 | FR-17 | Basiskarte: heutige Länder und Grenzen nach **Eurostat GISCO**, deutsche Namen, lateinische Schrift, gut lesbar | ja |
 
@@ -299,6 +299,8 @@ Aufgenommen wird ein Ereignis, wenn mindestens eines zutrifft: eine Hauptperson 
 | **E-31** | Recht | Impressum ja, kein Cookie-Banner, Statistik ja (cookielos) |
 | **E-32** | Sprache | **Vorerst nur Deutsch** |
 | **E-33** | Ereignissymbole | **Bestätigt** |
+| **E-34** | Urgeschichte | **Symbolisch ab ca. 2200 v. Chr.** vor Abraham, in der UI als „symbolisch“ gekennzeichnet; keine traditionellen Zahlen |
+| **E-37** | Suche | **Nicht im ersten Release** |
 | **E-35** | Offline | **PWA im ersten Release**, Komplett-Download später |
 | **E-36** | Statistik | **IONOS Besucherstatistik**; zu prüfen: keine Cookies, kein Skript |
 | **E-23** | Buchauswahl | Zeitspanne des Buchs sichtbar, Ereignisse chronologisch auf der Karte (Umsetzungsvorschlag FR-25) |
@@ -315,7 +317,6 @@ Aufgenommen wird ein Ereignis, wenn mindestens eines zutrifft: eine Hauptperson 
 
 | ID | Thema | Blockiert | Optionen |
 |---|---|---|---|
-| **E-34** | Urgeschichte datieren? (FR-03) | – | A traditionelle Zählung (Schöpfung 5199 v. Chr.) · B nur relativ „vor Abraham“ · C beides, Empfehlung |
 | **E-24** | Annahmen zur Bestätigung | – | Bücher ohne Overlay: Hiob, Ps, Spr, Koh, Hld, Weish, Sir, Klgl · Veröffentlichung erst mit allen 73 Büchern · Briefe: Abfassungsort + Empfänger + erwähnte Reisen · Liste am Ort folgt aktivem Buchfilter · keine Verwaltungsgrenzen unterhalb der Staatsebene · Ereignissymbole wie im Mock-up |
 | **E-05** | Grenzdatenquelle (FR-30) – **jetzt kritischer Pfad**, Abdeckung für Pilotbücher unklar | FR-31, FR-32, MVP | Cliopatria (CC BY-SA, empfohlen) · historical-basemaps (GPL-3.0) · OpenHistoricalMap · Euratlas (kommerziell) |
 | **E-09** | Weitere Sprachen (NFR-05) | Datenmodell | nur Deutsch · + Englisch · + nicht-lateinische Schriften |
@@ -375,6 +376,7 @@ Funktionsumfang: FR-01 bis FR-09, FR-10 bis FR-13, FR-17, FR-20 bis FR-22, FR-25
 |---|---|---|
 | 0.1 | 2026-12-08 | Erstentwurf aus der ersten Anforderungsrunde; 45 Backlog-Items abgeleitet |
 | 0.2 | 2026-12-08 | Entscheidungen E-01 (Elberfelder 1905), E-02 (Variante B), E-03 (katholisch 73) eingearbeitet; FR-44 neu als Blocker; Ereignis-Schema um `pericope_id` und `inherit_confidence` erweitert; 46 Backlog-Items |
+| 0.13 | 2026-12-08 | Urgeschichte symbolisch ab 2200 v. Chr. (`precision: symbolic`); Suche später |
 | 0.12 | 2026-12-08 | Offline als PWA im ersten Release; Gestaltung, Recht, Sprache und Symbole bestätigt |
 | 0.11 | 2026-12-08 | Bibeltext: nur Schlüsselvers plus Angabe der Erzählspanne (Allioli-Aufwand sinkt); Statistik über IONOS Besucherstatistik |
 | 0.10 | 2026-12-08 | Inhaltserstellung durch Claude Code mit Qualitätsregeln (#59); klassischer Atlas-Stil (#60); Impressum/Datenschutz/keine Drittanbieter (#61); Statistik (#62); Schlüsselvers plus Spanne; nur Deutsch; Symbole bestätigt; Reihenfolge-Standard chronologisch korrigiert |
