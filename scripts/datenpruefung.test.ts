@@ -54,6 +54,16 @@ test.each([
     { "sources/0/license": "CC-BY-ND-4.0" },
     "sources.json#/0/license",
   ],
+  [
+    "symbolic außerhalb Gen 1,1–11,26",
+    { "events/7/date/precision": "symbolic" },
+    "events.json#/7/date",
+  ],
+  [
+    "umstrittener Kandidat ohne Fremdbeleg",
+    { "places/4/candidates/0/confidence": "disputed" },
+    "places.json#/4/candidates/0",
+  ],
 ])("%s schlägt fehl", (_, changes, location) => {
   const errors = checkDataset(examplesWith(changes)).filter(
     (finding) => !finding.warning,

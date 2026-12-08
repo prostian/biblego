@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
+import { checkRecords } from "./datensatzregeln.ts";
 
 const SCHEMA_OF = {
   books: "book",
@@ -16,7 +17,7 @@ const SCHEMA_OF = {
   translations: "translation",
 } as const;
 
-type FileName = keyof typeof SCHEMA_OF;
+export type FileName = keyof typeof SCHEMA_OF;
 export type Dataset = Partial<Record<FileName, unknown[]>>;
 export interface Finding {
   file: string;
@@ -65,7 +66,12 @@ function schemaFindings(file: FileName, records: unknown[]): Finding[] {
   }));
 }
 
+/** Die Regeln setzen schemagültige Datensätze voraus, deshalb erst das Schema. */
 export function checkDataset(dataset: Dataset): Finding[] {
   const files = Object.keys(dataset) as FileName[];
-  return files.flatMap((file) => schemaFindings(file, dataset[file] ?? []));
+  const findings = files.flatMap((file) =>
+    schemaFindings(file, dataset[file] ?? []),
+  );
+  if (findings.length > 0) return findings;
+  return checkRecords(dataset);
 }

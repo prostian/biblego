@@ -1,0 +1,43 @@
+import { expect, test } from "vitest";
+import { liesIn, startsIn } from "./bibelstelle.ts";
+
+const urgeschichte = {
+  book: "gen",
+  chapter: 1,
+  verse_from: 1,
+  chapter_to: 11,
+  verse_to: 26,
+};
+
+test.each([
+  [{ book: "gen", chapter: 11, verse_from: 26 }, true],
+  [{ book: "gen", chapter: 11, verse_from: 27 }, false],
+  [{ book: "gen", chapter: 3 }, true],
+  [{ book: "ex", chapter: 3 }, false],
+])("startsIn(%o, Gen 1,1–11,26) = %s", (ref, expected) => {
+  expect(startsIn(ref, urgeschichte)).toBe(expected);
+});
+
+test("ganzes Kapitel liegt in einer Spanne über mehrere Kapitel", () => {
+  expect(
+    liesIn(
+      { book: "dan", chapter: 13 },
+      { book: "dan", chapter: 13, chapter_to: 14 },
+    ),
+  ).toBe(true);
+});
+
+test("Stelle, die über das Spannenende hinausreicht, liegt nicht darin", () => {
+  expect(
+    liesIn(
+      { book: "gen", chapter: 11, verse_from: 20, verse_to: 32 },
+      urgeschichte,
+    ),
+  ).toBe(false);
+});
+
+test("Einzelvers am Spannenende liegt darin", () => {
+  expect(
+    liesIn({ book: "gen", chapter: 11, verse_from: 26 }, urgeschichte),
+  ).toBe(true);
+});
