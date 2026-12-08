@@ -27,6 +27,7 @@ Umgesetzt wird **ausschließlich Issue für Issue**, in der festgelegten Reihenf
 ## Nicht verhandelbar
 
 1. **Mobile first** (NFR-08). Jede Oberfläche zuerst für 360 × 640 px entwerfen, bei 320 px voll bedienbar, einhändig bedienbar, Touch-Ziele ≥ 44 px, keine Funktion nur über Hover, Rechtsklick oder Tastatur. Tests laufen standardmäßig im mobilen Viewport. Desktop nutzt dieselben Komponenten.
+   **Leichtgewichtig:** muss ab Galaxy S10, iPhone 11 und auf älteren Laptops flüssig laufen (NFR-01) – geprüft in der CI mit CPU-Drosselung. Abnahmegeräte des Stakeholders sind Galaxy S25 und iPhone 15+.
 2. **Nur freie Daten** (NFR-07). Jede Datenquelle steht in `data/sources.json` mit einer Lizenz aus der Allowlist. Keine Inhalte ohne geklärte Herkunft, nichts Kostenpflichtiges.
 3. **Kartenbeschriftung deutsch und nur lateinische Schrift** (FR-17). Namensfeld-Fallback `name:de` → `name:latin` → `name:en`, **nie** der lokale Name. Keine Verwaltungsgrenzen unterhalb der Staatsebene.
 4. **Zeitangaben sind Spannen**, katholische Chronologie (FR-03). Keine Scheingenauigkeit: Unsicheres wird als unsicher angezeigt.
