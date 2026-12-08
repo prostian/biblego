@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://biblego.info/schema/place.schema.json",
+  "title": "Ort (FR-02)",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "type",
+    "confidence",
+    "candidates"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "name": {
+      "$ref": "common.schema.json#/$defs/i18nText"
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Biblische und moderne Namensvarianten, lateinische Schrift"
+    },
+    "type": {
+      "enum": [
+        "city",
+        "region",
+        "mountain",
+        "water",
+        "route_point",
+        "site"
+      ]
+    },
+    "confidence": {
+      "$ref": "common.schema.json#/$defs/confidence"
+    },
+    "primary_candidate": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "lat",
+          "lon",
+          "confidence",
+          "sources"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "lat": {
+            "$ref": "common.schema.json#/$defs/lat"
+          },
+          "lon": {
+            "$ref": "common.schema.json#/$defs/lon"
+          },
+          "confidence": {
+            "$ref": "common.schema.json#/$defs/confidence"
+          },
+          "label": {
+            "$ref": "common.schema.json#/$defs/i18nText"
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "common.schema.json#/$defs/sourceRef"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "modern_name": {
+      "$ref": "common.schema.json#/$defs/i18nText"
+    },
+    "external_ids": {
+      "type": "object",
+      "properties": {
+        "openbible": {
+          "type": "string"
+        },
+        "pleiades": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "legacy_id": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "confidence": {
+            "const": "unknown"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "candidates": {
+            "maxItems": 0
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "candidates": {
+            "minItems": 1
+          }
+        },
+        "required": [
+          "primary_candidate"
+        ]
+      }
+    }
+  ],
+  "additionalProperties": false
+}

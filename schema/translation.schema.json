@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://biblego.info/schema/translation.schema.json",
+  "title": "Bibelübersetzung (FR-41, FR-44)",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "year",
+    "source_id",
+    "coverage",
+    "versification"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "name": {
+      "type": "string"
+    },
+    "year": {
+      "type": "integer"
+    },
+    "source_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "coverage": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "common.schema.json#/$defs/id"
+      },
+      "description": "Buch-IDs, für die diese Übersetzung Text liefert"
+    },
+    "partial_coverage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "book",
+          "refs"
+        ],
+        "properties": {
+          "book": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/bibleRef"
+            }
+          }
+        }
+      },
+      "description": "Nur Teilbereiche eines Buchs, z. B. Zusätze zu Ester/Daniel"
+    },
+    "versification": {
+      "enum": [
+        "masoretic",
+        "vulgate"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

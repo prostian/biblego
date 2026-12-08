@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://biblego.info/schema/common.schema.json",
+  "title": "Gemeinsame Bausteine",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Stabiler Kleinbuchstaben-Slug (a–z, 0–9, Bindestrich). Ändert sich nie, auch wenn der Titel sich ändert."
+    },
+    "i18nText": {
+      "type": "object",
+      "description": "Anzeigetext je Sprache. Deutsch ist Pflicht und muss in lateinischer Schrift stehen (FR-17).",
+      "required": [
+        "de"
+      ],
+      "properties": {
+        "de": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[\\u0000-\\u024F\\u1E00-\\u1EFF\\u2000-\\u206F\\u20AC]+$"
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "year": {
+      "type": "integer",
+      "not": {
+        "const": 0
+      },
+      "description": "Historische Jahreszählung ohne Jahr 0: −1 = 1 v. Chr., 1 = 1 n. Chr."
+    },
+    "dateSpan": {
+      "type": "object",
+      "description": "Zeitangabe ist immer eine Spanne (FR-03). Standard-Schema: katholische Chronologie.",
+      "required": [
+        "precision"
+      ],
+      "properties": {
+        "earliest": {
+          "$ref": "#/$defs/year"
+        },
+        "latest": {
+          "$ref": "#/$defs/year"
+        },
+        "precision": {
+          "enum": [
+            "year",
+            "decade",
+            "generation",
+            "century",
+            "era",
+            "symbolic",
+            "undatable"
+          ],
+          "description": "symbolic = nur zur Einordnung in die Timeline gesetzt, nicht historisch datiert (Urgeschichte Gen 1–11, FR-03). In der UI als „symbolisch“ zu kennzeichnen."
+        },
+        "display": {
+          "$ref": "#/$defs/i18nText"
+        },
+        "scheme": {
+          "const": "katholisch",
+          "default": "katholisch"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourceRef"
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "precision": {
+            "const": "undatable"
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "earliest"
+              ]
+            },
+            {
+              "required": [
+                "latest"
+              ]
+            }
+          ]
+        }
+      },
+      "else": {
+        "required": [
+          "earliest",
+          "latest"
+        ]
+      },
+      "additionalProperties": false
+    },
+    "bibleRef": {
+      "type": "object",
+      "description": "Bibelstelle. Kapitel/Vers nach der Zählung der Übersetzung des Buchs; Zusätze zu Ester/Daniel nach Vulgata-Zählung (FR-44).",
+      "required": [
+        "book",
+        "chapter"
+      ],
+      "properties": {
+        "book": {
+          "$ref": "#/$defs/id"
+        },
+        "chapter": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "verse_from": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "chapter_to": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "verse_to": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "versification": {
+          "enum": [
+            "masoretic",
+            "vulgate"
+          ],
+          "default": "masoretic"
+        }
+      },
+      "additionalProperties": false
+    },
+    "sourceRef": {
+      "type": "object",
+      "description": "Beleg (FR-05).",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "bible",
+            "dataset",
+            "reference",
+            "url",
+            "own"
+          ]
+        },
+        "ref": {
+          "type": "string",
+          "description": "bible: z. B. 'Gen 12,5'"
+        },
+        "dataset": {
+          "$ref": "#/$defs/id",
+          "description": "ID aus data/sources.json"
+        },
+        "record": {
+          "type": "string",
+          "description": "Datensatz-ID in der Quelle, z. B. OpenBible- oder Pleiades-ID"
+        },
+        "title": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string"
+        },
+        "year": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "accessed": {
+          "type": "string",
+          "format": "date"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "confidence": {
+      "enum": [
+        "secure",
+        "probable",
+        "disputed",
+        "unknown"
+      ]
+    },
+    "lat": {
+      "type": "number",
+      "minimum": -90,
+      "maximum": 90
+    },
+    "lon": {
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180
+    }
+  }
+}

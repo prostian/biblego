@@ -1,0 +1,89 @@
+[
+  {
+    "id": "gen",
+    "name": {
+      "de": "1. Mose"
+    },
+    "alt_names": [
+      "Genesis"
+    ],
+    "abbr": "1Mo",
+    "testament": "at",
+    "section": "pentateuch",
+    "canonical_order": 1,
+    "chapters": 50,
+    "deuterocanonical": false,
+    "translation": "elb1905",
+    "overlay": true,
+    "time_span": {
+      "earliest": -2200,
+      "latest": -1550,
+      "precision": "era",
+      "display": {
+        "de": "Urgeschichte symbolisch ab ca. 2200 v. Chr.; Vätergeschichte ca. 21.–16. Jh. v. Chr."
+      }
+    },
+    "legacy_id": "gen"
+  },
+  {
+    "id": "2koen",
+    "name": {
+      "de": "2. Könige"
+    },
+    "abbr": "2Kön",
+    "testament": "at",
+    "section": "geschichtsbuecher",
+    "canonical_order": 12,
+    "chapters": 25,
+    "deuterocanonical": false,
+    "translation": "elb1905",
+    "overlay": true,
+    "time_span": {
+      "earliest": -852,
+      "latest": -561,
+      "precision": "decade",
+      "display": {
+        "de": "ca. 850–560 v. Chr."
+      }
+    },
+    "legacy_id": "2koen"
+  },
+  {
+    "id": "tob",
+    "name": {
+      "de": "Tobit"
+    },
+    "abbr": "Tob",
+    "testament": "at",
+    "section": "geschichtsbuecher",
+    "canonical_order": 17,
+    "chapters": 14,
+    "deuterocanonical": true,
+    "translation": "allioli1914",
+    "overlay": true,
+    "time_span": {
+      "earliest": -730,
+      "latest": -600,
+      "precision": "century",
+      "display": {
+        "de": "Erzählzeit 8.–7. Jh. v. Chr."
+      }
+    }
+  },
+  {
+    "id": "hiob",
+    "name": {
+      "de": "Hiob"
+    },
+    "abbr": "Hi",
+    "testament": "at",
+    "section": "weisheit",
+    "canonical_order": 22,
+    "chapters": 42,
+    "deuterocanonical": false,
+    "translation": "elb1905",
+    "overlay": false,
+    "time_span": null,
+    "legacy_id": "hiob"
+  }
+]

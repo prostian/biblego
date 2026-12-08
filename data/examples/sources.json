@@ -1,0 +1,42 @@
+[
+  {
+    "id": "openbible-geocoding",
+    "title": "OpenBible.info Bible Geocoding Data",
+    "url": "https://github.com/openbibleinfo/Bible-Geocoding-Data",
+    "license": "CC-BY-4.0",
+    "commercial_use": true,
+    "attribution": "Ortsdaten: OpenBible.info, CC BY 4.0"
+  },
+  {
+    "id": "eurostat-gisco-countries",
+    "title": "Eurostat GISCO – Countries",
+    "url": "https://ec.europa.eu/eurostat/web/gisco/geodata/administrative-units/countries",
+    "license": "EuroGeographics-GISCO",
+    "commercial_use": false,
+    "attribution": "© EuroGeographics bezüglich der Verwaltungsgrenzen; © UN-FAO; Quelle: Europäische Kommission – Eurostat/GISCO",
+    "note": "Nur generalisiert ab 1:1.000.000"
+  },
+  {
+    "id": "elberfelder-1905",
+    "title": "Elberfelder Bibel 1905 (unrevidiert)",
+    "url": "https://ebible.org/find/details.php?id=deuelo",
+    "license": "public-domain",
+    "commercial_use": true,
+    "attribution": "Elberfelder 1905, gemeinfrei"
+  },
+  {
+    "id": "allioli-arndt-1914",
+    "title": "Allioli/Arndt 1914",
+    "license": "public-domain",
+    "commercial_use": true,
+    "attribution": "Allioli/Arndt 1914, gemeinfrei",
+    "note": "Nutzungsbedingungen der digitalen Abschrift prüfen (FR-44)"
+  },
+  {
+    "id": "biblego-eigen",
+    "title": "BibleGo – eigene Erfassung",
+    "license": "own",
+    "commercial_use": true,
+    "attribution": ""
+  }
+]

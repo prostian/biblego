@@ -1,0 +1,13 @@
+[
+  {
+    "id": "route-abraham",
+    "kind": "journey",
+    "certainty": "reconstructed",
+    "sources": [
+      {
+        "type": "own",
+        "note": "Beispieldatensatz – Belege vor Übernahme ergänzen"
+      }
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+[
+  {
+    "id": "israel-in-aegypten",
+    "title": {
+      "de": "Josef und Israel in Ägypten"
+    },
+    "person_ids": [
+      "josef"
+    ],
+    "place_id": "aegypten",
+    "start_event": "josef-bei-potifar",
+    "end_event": null,
+    "continues_in": "ex"
+  }
+]

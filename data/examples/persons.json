@@ -1,0 +1,23 @@
+[
+  {
+    "id": "abraham",
+    "name": {
+      "de": "Abraham"
+    },
+    "aliases": [
+      "Abram"
+    ]
+  },
+  {
+    "id": "josef",
+    "name": {
+      "de": "Josef"
+    }
+  },
+  {
+    "id": "salmanassar-v",
+    "name": {
+      "de": "Salmanassar V."
+    }
+  }
+]

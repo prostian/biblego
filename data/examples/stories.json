@@ -1,0 +1,54 @@
+[
+  {
+    "id": "urgeschichte",
+    "title": {
+      "de": "Urgeschichte"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "turmbau-zu-babel"
+    ]
+  },
+  {
+    "id": "reise-abrahams",
+    "title": {
+      "de": "Abrahams Reise von Ur nach Kanaan"
+    },
+    "kind": "journey",
+    "event_ids": [
+      "terach-auszug-ur",
+      "abraham-berufung-haran",
+      "abraham-sichem"
+    ],
+    "route_id": "route-abraham",
+    "person_ids": [
+      "abraham"
+    ],
+    "legacy_id": "abraham-wanderung"
+  },
+  {
+    "id": "josefsgeschichte",
+    "title": {
+      "de": "Josefsgeschichte"
+    },
+    "kind": "life",
+    "event_ids": [
+      "josef-verkauft-dotan",
+      "josef-bei-potifar",
+      "josef-herrscher-aegypten"
+    ],
+    "person_ids": [
+      "josef"
+    ]
+  },
+  {
+    "id": "untergang-nordreich",
+    "title": {
+      "de": "Untergang des Nordreichs Israel"
+    },
+    "kind": "campaign",
+    "event_ids": [
+      "fall-samarias"
+    ]
+  }
+]

@@ -1,0 +1,220 @@
+[
+  {
+    "id": "ur",
+    "name": {
+      "de": "Ur in Chaldäa"
+    },
+    "aliases": [
+      "Ur Kasdim",
+      "Tell el-Muqayyar"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "tell-el-muqayyar",
+    "candidates": [
+      {
+        "id": "tell-el-muqayyar",
+        "lat": 30.9626,
+        "lon": 46.1031,
+        "confidence": "probable",
+        "label": {
+          "de": "Tell el-Muqayyar (Südirak)"
+        },
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding"
+          }
+        ]
+      },
+      {
+        "id": "urfa",
+        "lat": 37.159,
+        "lon": 38.796,
+        "confidence": "disputed",
+        "label": {
+          "de": "Şanlıurfa (nördliche Lokalisierung)"
+        },
+        "sources": [
+          {
+            "type": "own",
+            "note": "Beispieldatensatz – Belege vor Übernahme ergänzen"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Irak"
+    },
+    "legacy_id": "ur"
+  },
+  {
+    "id": "haran",
+    "name": {
+      "de": "Haran"
+    },
+    "type": "city",
+    "confidence": "secure",
+    "primary_candidate": "harran",
+    "candidates": [
+      {
+        "id": "harran",
+        "lat": 36.865,
+        "lon": 39.031,
+        "confidence": "secure",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Türkei"
+    },
+    "legacy_id": "haran"
+  },
+  {
+    "id": "sichem",
+    "name": {
+      "de": "Sichem"
+    },
+    "aliases": [
+      "Tell Balata"
+    ],
+    "type": "city",
+    "confidence": "secure",
+    "primary_candidate": "tell-balata",
+    "candidates": [
+      {
+        "id": "tell-balata",
+        "lat": 32.2135,
+        "lon": 35.2819,
+        "confidence": "secure",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding"
+          }
+        ]
+      }
+    ],
+    "legacy_id": "sichem"
+  },
+  {
+    "id": "dotan",
+    "name": {
+      "de": "Dotan"
+    },
+    "type": "city",
+    "confidence": "secure",
+    "primary_candidate": "tell-dothan",
+    "candidates": [
+      {
+        "id": "tell-dothan",
+        "lat": 32.421,
+        "lon": 35.241,
+        "confidence": "secure",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding"
+          }
+        ]
+      }
+    ],
+    "legacy_id": "dotan"
+  },
+  {
+    "id": "aegypten",
+    "name": {
+      "de": "Ägypten"
+    },
+    "type": "region",
+    "confidence": "secure",
+    "primary_candidate": "niltal",
+    "candidates": [
+      {
+        "id": "niltal",
+        "lat": 29.85,
+        "lon": 31.25,
+        "confidence": "secure",
+        "label": {
+          "de": "Region (Punkt bei Memphis)"
+        },
+        "sources": [
+          {
+            "type": "own",
+            "note": "Beispieldatensatz – Belege vor Übernahme ergänzen"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "samaria",
+    "name": {
+      "de": "Samaria"
+    },
+    "type": "city",
+    "confidence": "secure",
+    "primary_candidate": "sebastia",
+    "candidates": [
+      {
+        "id": "sebastia",
+        "lat": 32.2766,
+        "lon": 35.1897,
+        "confidence": "secure",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding"
+          }
+        ]
+      }
+    ],
+    "legacy_id": "samaria"
+  },
+  {
+    "id": "emmaus",
+    "name": {
+      "de": "Emmaus"
+    },
+    "type": "city",
+    "confidence": "unknown",
+    "candidates": []
+  },
+  {
+    "id": "babel",
+    "name": {
+      "de": "Babel"
+    },
+    "aliases": [
+      "Babylon"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "babylon-ruinen",
+    "candidates": [
+      {
+        "id": "babylon-ruinen",
+        "lat": 32.5363,
+        "lon": 44.4209,
+        "confidence": "probable",
+        "label": {
+          "de": "Ruinen von Babylon (Irak)"
+        },
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Irak"
+    }
+  }
+]

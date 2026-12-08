@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://biblego.info/schema/source.schema.json",
+  "title": "Datenquelle (NFR-07)",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "license",
+    "commercial_use",
+    "attribution"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "title": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "license": {
+      "enum": [
+        "public-domain",
+        "CC0-1.0",
+        "CC-BY-4.0",
+        "CC-BY-SA-4.0",
+        "ODbL-1.0",
+        "OFL-1.1",
+        "MIT",
+        "BSD-3-Clause",
+        "EuroGeographics-GISCO",
+        "own"
+      ],
+      "description": "Allowlist. Andere Lizenzen sind nicht zulässig."
+    },
+    "commercial_use": {
+      "type": "boolean",
+      "description": "false = nur nicht-kommerziell nutzbar"
+    },
+    "attribution": {
+      "type": "string",
+      "description": "Text für die Quellenseite bzw. Kartenlegende; leer bei own/public-domain zulässig"
+    },
+    "version": {
+      "type": "string"
+    },
+    "retrieved": {
+      "type": "string",
+      "format": "date"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

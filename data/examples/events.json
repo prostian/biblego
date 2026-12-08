@@ -1,0 +1,337 @@
+[
+  {
+    "id": "turmbau-zu-babel",
+    "title": {
+      "de": "Turmbau zu Babel"
+    },
+    "refs": [
+      {
+        "book": "gen",
+        "chapter": 11,
+        "verse_from": 1,
+        "verse_to": 9
+      }
+    ],
+    "key_verse": {
+      "book": "gen",
+      "chapter": 11,
+      "verse_from": 9
+    },
+    "primary_book": "gen",
+    "category": "gruendung-zerstoerung",
+    "kind": "narrative",
+    "date": {
+      "earliest": -2150,
+      "latest": -2101,
+      "precision": "symbolic",
+      "display": {
+        "de": "symbolisch, vor Abraham"
+      }
+    },
+    "place_id": "babel",
+    "place_origin": "explicit",
+    "story_id": "urgeschichte"
+  },
+  {
+    "id": "terach-auszug-ur",
+    "title": {
+      "de": "Terach zieht mit Abram aus Ur"
+    },
+    "refs": [
+      {
+        "book": "gen",
+        "chapter": 11,
+        "verse_from": 31
+      }
+    ],
+    "key_verse": {
+      "book": "gen",
+      "chapter": 11,
+      "verse_from": 31
+    },
+    "primary_book": "gen",
+    "category": "reise",
+    "kind": "narrative",
+    "date": {
+      "earliest": -2100,
+      "latest": -1900,
+      "precision": "century",
+      "display": {
+        "de": "21.–20. Jh. v. Chr."
+      },
+      "sources": [
+        {
+          "type": "own",
+          "note": "Ankerpunkt Martyrologium Romanum: Abraham im 21. Jh. v. Chr."
+        }
+      ]
+    },
+    "place_id": "ur",
+    "place_origin": "explicit",
+    "story_id": "reise-abrahams",
+    "person_ids": [
+      "abraham"
+    ],
+    "legacy_id": "terach-auszug-ur"
+  },
+  {
+    "id": "abraham-berufung-haran",
+    "title": {
+      "de": "Berufung Abrams in Haran"
+    },
+    "refs": [
+      {
+        "book": "gen",
+        "chapter": 12,
+        "verse_from": 1,
+        "verse_to": 4
+      }
+    ],
+    "key_verse": {
+      "book": "gen",
+      "chapter": 12,
+      "verse_from": 1
+    },
+    "primary_book": "gen",
+    "category": "gotteserscheinung",
+    "kind": "narrative",
+    "date": {
+      "earliest": -2100,
+      "latest": -1900,
+      "precision": "century",
+      "display": {
+        "de": "21.–20. Jh. v. Chr."
+      },
+      "sources": [
+        {
+          "type": "own",
+          "note": "Ankerpunkt Martyrologium Romanum: Abraham im 21. Jh. v. Chr."
+        }
+      ]
+    },
+    "place_id": "haran",
+    "place_origin": "explicit",
+    "story_id": "reise-abrahams",
+    "person_ids": [
+      "abraham"
+    ]
+  },
+  {
+    "id": "abraham-sichem",
+    "title": {
+      "de": "Abram erreicht Kanaan und baut in Sichem einen Altar"
+    },
+    "refs": [
+      {
+        "book": "gen",
+        "chapter": 12,
+        "verse_from": 6,
+        "verse_to": 7
+      }
+    ],
+    "key_verse": {
+      "book": "gen",
+      "chapter": 12,
+      "verse_from": 7
+    },
+    "primary_book": "gen",
+    "category": "reise",
+    "kind": "narrative",
+    "date": {
+      "earliest": -2100,
+      "latest": -1900,
+      "precision": "century",
+      "display": {
+        "de": "21.–20. Jh. v. Chr."
+      },
+      "sources": [
+        {
+          "type": "own",
+          "note": "Ankerpunkt Martyrologium Romanum: Abraham im 21. Jh. v. Chr."
+        }
+      ]
+    },
+    "place_id": "sichem",
+    "place_origin": "explicit",
+    "story_id": "reise-abrahams",
+    "person_ids": [
+      "abraham"
+    ]
+  },
+  {
+    "id": "josef-verkauft-dotan",
+    "title": {
+      "de": "Josef wird in Dotan an Händler verkauft"
+    },
+    "refs": [
+      {
+        "book": "gen",
+        "chapter": 37,
+        "verse_from": 17,
+        "verse_to": 28
+      }
+    ],
+    "key_verse": {
+      "book": "gen",
+      "chapter": 37,
+      "verse_from": 28
+    },
+    "primary_book": "gen",
+    "category": "reise",
+    "kind": "narrative",
+    "date": {
+      "earliest": -1800,
+      "latest": -1550,
+      "precision": "era",
+      "display": {
+        "de": "ca. 18.–16. Jh. v. Chr."
+      },
+      "sources": [
+        {
+          "type": "own",
+          "note": "Beispieldatensatz – Belege vor Übernahme ergänzen"
+        }
+      ]
+    },
+    "place_id": "dotan",
+    "place_origin": "explicit",
+    "story_id": "josefsgeschichte",
+    "person_ids": [
+      "josef"
+    ]
+  },
+  {
+    "id": "josef-bei-potifar",
+    "title": {
+      "de": "Josef im Haus Potifars"
+    },
+    "refs": [
+      {
+        "book": "gen",
+        "chapter": 39,
+        "verse_from": 1
+      }
+    ],
+    "key_verse": {
+      "book": "gen",
+      "chapter": 39,
+      "verse_from": 2
+    },
+    "primary_book": "gen",
+    "category": "reise",
+    "kind": "narrative",
+    "date": {
+      "earliest": -1800,
+      "latest": -1550,
+      "precision": "era",
+      "display": {
+        "de": "ca. 18.–16. Jh. v. Chr."
+      },
+      "sources": [
+        {
+          "type": "own",
+          "note": "Beispieldatensatz – Belege vor Übernahme ergänzen"
+        }
+      ]
+    },
+    "place_id": "aegypten",
+    "place_origin": "explicit",
+    "story_id": "josefsgeschichte",
+    "stay_id": "israel-in-aegypten",
+    "person_ids": [
+      "josef"
+    ]
+  },
+  {
+    "id": "josef-herrscher-aegypten",
+    "title": {
+      "de": "Josef wird Verwalter über ganz Ägypten"
+    },
+    "refs": [
+      {
+        "book": "gen",
+        "chapter": 41,
+        "verse_from": 37,
+        "verse_to": 46
+      }
+    ],
+    "key_verse": {
+      "book": "gen",
+      "chapter": 41,
+      "verse_from": 41
+    },
+    "primary_book": "gen",
+    "category": "herrschaft",
+    "kind": "narrative",
+    "date": {
+      "earliest": -1800,
+      "latest": -1550,
+      "precision": "era",
+      "display": {
+        "de": "ca. 18.–16. Jh. v. Chr."
+      },
+      "sources": [
+        {
+          "type": "own",
+          "note": "Beispieldatensatz – Belege vor Übernahme ergänzen"
+        }
+      ]
+    },
+    "place_id": null,
+    "place_origin": "inherited",
+    "story_id": "josefsgeschichte",
+    "stay_id": "israel-in-aegypten",
+    "person_ids": [
+      "josef"
+    ]
+  },
+  {
+    "id": "fall-samarias",
+    "title": {
+      "de": "Fall Samarias"
+    },
+    "refs": [
+      {
+        "book": "2koen",
+        "chapter": 17,
+        "verse_from": 5,
+        "verse_to": 6
+      },
+      {
+        "book": "2koen",
+        "chapter": 18,
+        "verse_from": 9,
+        "verse_to": 12
+      }
+    ],
+    "key_verse": {
+      "book": "2koen",
+      "chapter": 17,
+      "verse_from": 6
+    },
+    "primary_book": "2koen",
+    "category": "schlacht",
+    "kind": "narrative",
+    "date": {
+      "earliest": -722,
+      "latest": -720,
+      "precision": "year",
+      "display": {
+        "de": "722/720 v. Chr."
+      },
+      "sources": [
+        {
+          "type": "own",
+          "note": "Beispieldatensatz – Belege vor Übernahme ergänzen"
+        }
+      ]
+    },
+    "place_id": "samaria",
+    "place_origin": "explicit",
+    "story_id": "untergang-nordreich",
+    "map_state_id": "assyrische-vorherrschaft-720",
+    "person_ids": [
+      "salmanassar-v"
+    ]
+  }
+]
