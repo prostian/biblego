@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | 0.7 (Entwurf) |
+| **Version** | 0.8 (Entwurf) |
 | **Datum** | 2026-12-08 |
 | **Repository** | https://github.com/prostian/biblego |
 | **Stakeholder / Product Owner** | Markus |
@@ -71,7 +71,7 @@ Folgen für die Anforderungen:
                  bible/<translation>/
 ```
 
-Datenhaltung statisch, keine Serverlogik (siehe NFR-06).
+Datenhaltung statisch, keine Serverlogik. Auslieferung über IONOS Deploy Now unter biblego.info (NFR-06).
 
 ---
 
@@ -100,7 +100,7 @@ Datenhaltung statisch, keine Serverlogik (siehe NFR-06).
 | FR-12 | Marker, Clustering; **Ort mit mehreren Ereignissen → chronologische Auswahlliste** | ja |
 | FR-13 | Ereignis-Detailansicht | ja |
 | FR-14 | Unsicherheit visuell kennzeichnen | – |
-| FR-15 | Deep-Links und URL-State | – |
+| FR-15 | Deep-Links und URL-State; **deutsche Pfade wie bibleland** (`/ereignis/`, `/ort/`, `/buch/`, `/erzaehlung/`), alte Links leiten weiter | – |
 | FR-16 | Suche nach Ort, Ereignis und Bibelstelle | – |
 | FR-18 | Ereigniskategorien mit Symbolen (aus Mock-up, Annahme) | – |
 | FR-17 | Basiskarte: heutige Länder und Grenzen nach **Eurostat GISCO**, deutsche Namen, lateinische Schrift, gut lesbar | ja |
@@ -157,7 +157,7 @@ Datenhaltung statisch, keine Serverlogik (siehe NFR-06).
 | NFR-03 | Geräte-/Browser-Support | iOS Safari, Chrome Android, Chrome/Edge, Firefox – je letzte 2 Versionen; Fallback ohne WebGL |
 | NFR-04 | Schlechte Verbindung | Geladene Daten bleiben nutzbar; keine weiße Seite bei fehlenden Tiles |
 | NFR-05 | Mehrsprachigkeit | Datenmodell i18n-fähig von Anfang an; UI Deutsch zuerst |
-| NFR-06 | Hosting | Statisch über CDN, kein Backend; Deploy bei Push auf `main` |
+| NFR-06 | Hosting | **IONOS Deploy Now**, statisch, kein Backend; Workflows und `.htaccess` aus bibleland; Build: Node 22, `npm ci` → `npm run validate` → `npm run build` → `./dist`; `main` → biblego.info, Staging → dev.biblego.info |
 | NFR-09 | Wartbarkeit | Mobile first ab Commit 1; Feature-Module; Daten getrennt vom Code; Größengrenzen; Kartenbibliothek hinter eigener Schnittstelle; Regeln in `CLAUDE.md` |
 | NFR-08 | Mobile first als Abnahmeregel | Definition of Done für jedes UI-Issue; Referenzgeräte; CI testet mobil als Standard |
 | NFR-07 | Lizenzpolitik | Alle Daten kostenlos und rechtmäßig nutzbar; NC zulässig, solange die Seite nicht-kommerziell bleibt; nichts Kostenpflichtiges; Quellenseite in der App; CI prüft Lizenz je Datei |
@@ -284,6 +284,9 @@ Aufgenommen wird ein Ereignis, wenn mindestens eines zutrifft: eine Hauptperson 
 | **E-10** | Deuterokanonische Bücher (FR-44) | **Hybrid:** Elberfelder 1905 + Allioli/Arndt 1914 für Tobit, Judit, 1/2 Makk, Weisheit, Sirach, Baruch, Zusätze zu Ester und Daniel |
 | **E-18** | Umfang (FR-50) | **Kein Pilot – alle 73 Bücher.** Kein Overlay für Bücher ohne bestimmbaren Ort/Zeit (z. B. Hiob) |
 | **E-22** | Mehrere Ereignisse an einem Ort | **Chronologisch sortierte Auswahlliste**, dann Ereignis mit Bibelvers |
+| **E-25** | Herkunft bibleland-Daten | Von Claude Code erzeugt → Eigenerstellung, frei verwendbar, aber **ungeprüft**; Koordinaten gegen OpenBible abgleichen |
+| **E-26** | Wissensnetz | **Verschoben** (nicht im ersten Release). Annahme: Personendaten werden trotzdem übernommen |
+| **E-27** | Domain und Hosting | **biblego.info** wird übernommen, bibleland entfernt; **IONOS Deploy Now** mit demselben Workflow |
 | **E-23** | Buchauswahl | Zeitspanne des Buchs sichtbar, Ereignisse chronologisch auf der Karte (Umsetzungsvorschlag FR-25) |
 | **E-03** | Kanon-Umfang (FR-06) | **Katholisch, 73 Bücher** |
 | **E-07** | Filtersemantik (FR-20) | **Annahme bestätigt (implizit): Einschluss** – ausgewählte Bücher werden angezeigt. Bei Widerspruch bitte melden |
@@ -298,9 +301,6 @@ Aufgenommen wird ein Ereignis, wenn mindestens eines zutrifft: eine Hauptperson 
 
 | ID | Thema | Blockiert | Optionen |
 |---|---|---|---|
-| **E-25** | Herkunft der bibleland-Daten (FR-54) | NFR-07 | selbst/KI-erstellt → frei · aus Atlanten/Webseiten übernommen → Einzelprüfung |
-| **E-26** | Personen und Wissensnetz aus bibleland | Umfang | übernehmen · später · streichen |
-| **E-27** | biblego.info und alte Links | Hosting | Annahme: BibleGo übernimmt die Domain, alte Links werden weitergeleitet |
 | **E-24** | Annahmen zur Bestätigung | – | Bücher ohne Overlay: Hiob, Ps, Spr, Koh, Hld, Weish, Sir, Klgl · Veröffentlichung erst mit allen 73 Büchern · Briefe: Abfassungsort + Empfänger + erwähnte Reisen · Liste am Ort folgt aktivem Buchfilter · keine Verwaltungsgrenzen unterhalb der Staatsebene · Ereignissymbole wie im Mock-up |
 | **E-05** | Grenzdatenquelle (FR-30) – **jetzt kritischer Pfad**, Abdeckung für Pilotbücher unklar | FR-31, FR-32, MVP | Cliopatria (CC BY-SA, empfohlen) · historical-basemaps (GPL-3.0) · OpenHistoricalMap · Euratlas (kommerziell) |
 | **E-09** | Weitere Sprachen (NFR-05) | Datenmodell | nur Deutsch · + Englisch · + nicht-lateinische Schriften |
@@ -360,6 +360,7 @@ Funktionsumfang: FR-01 bis FR-09, FR-10 bis FR-13, FR-17, FR-20 bis FR-22, FR-25
 |---|---|---|
 | 0.1 | 2026-12-08 | Erstentwurf aus der ersten Anforderungsrunde; 45 Backlog-Items abgeleitet |
 | 0.2 | 2026-12-08 | Entscheidungen E-01 (Elberfelder 1905), E-02 (Variante B), E-03 (katholisch 73) eingearbeitet; FR-44 neu als Blocker; Ereignis-Schema um `pericope_id` und `inherit_confidence` erweitert; 46 Backlog-Items |
+| 0.8 | 2026-12-08 | Hosting entschieden (IONOS Deploy Now, Workflow und `.htaccess` aus bibleland); Wissensnetz verschoben; bibleland-Daten als ungeprüfte Eigenerstellung; deutsche URL-Pfade |
 | 0.7 | 2026-12-08 | BibleGo als Nachfolger von bibleland; FR-54 Datenübernahme (#56), NFR-09 Wartbarkeit (#57) |
 | 0.6 | 2026-12-08 | Kein Pilot, alle 73 Bücher; Hybrid-Übersetzung entschieden; neu FR-09 Aufenthalte (#52), FR-25 Buchansicht (#53), FR-34 Kartenstände (#54), FR-18 Ereignissymbole (#55); Mehrfach-Ereignisse am Ort chronologisch; Mock-up abgelegt |
 | 0.5 | 2026-12-08 | Mobile first als Abnahmeregel (NFR-08, #50); Erzählstränge (FR-08, #51); Startansicht; Granularität Schlüsselereignisse; Routen ins MVP; Königszeit als Overlay-Schwerpunkt; FR-04 an Erzählstränge angepasst; Pilotumfang zur Entscheidung |
