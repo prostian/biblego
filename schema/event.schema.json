@@ -7,6 +7,7 @@
     "id",
     "title",
     "refs",
+    "key_verse",
     "primary_book",
     "category",
     "kind",
@@ -22,7 +23,8 @@
       "$ref": "common.schema.json#/$defs/i18nText"
     },
     "summary": {
-      "$ref": "common.schema.json#/$defs/i18nText"
+      "$ref": "common.schema.json#/$defs/i18nText",
+      "description": "Kurze, neutrale Wiedergabe dessen, was der Text erzählt. Keine Deutung, keine Wertung (FR-55)."
     },
     "refs": {
       "type": "array",
@@ -31,6 +33,10 @@
         "$ref": "common.schema.json#/$defs/bibleRef"
       },
       "description": "Alle Stellen; Parallelberichte = ein Ereignis mit mehreren Stellen"
+    },
+    "key_verse": {
+      "$ref": "common.schema.json#/$defs/bibleRef",
+      "description": "Schlüsselvers, der in der Detailansicht als Text erscheint (FR-42). Muss innerhalb einer der refs liegen; die refs zeigen die volle Versspanne der Handlung."
     },
     "primary_book": {
       "$ref": "common.schema.json#/$defs/id"

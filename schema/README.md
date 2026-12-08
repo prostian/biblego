@@ -31,6 +31,7 @@ Beispieldaten, die gegen alle Schemata validieren: `data/examples/`.
 - **Orte** haben Kandidaten mit Beleg; `unknown` hat keine Koordinate (kein Platzhalter 0/0).
 - **Ereignis mit `place_origin: explicit`** braucht einen Ort. Geerbte Orte werden **berechnet**, nicht gespeichert (FR-04).
 - **Parallelberichte** sind ein Ereignis mit mehreren `refs`.
+- **Schlüsselvers + Spanne:** `key_verse` wird als Text gezeigt, `refs` geben die volle Versspanne der Handlung an (FR-42).
 - **Lizenzen** nur aus der Allowlist in `source.schema.json` (NFR-07).
 
 ## Prüfungen, die das Schema nicht leisten kann (Pflicht in `npm run validate`, FR-51)
@@ -39,11 +40,12 @@ Beispieldaten, die gegen alle Schemata validieren: `data/examples/`.
 2. **Spannen:** `earliest <= latest`.
 3. **Katholische Ankerpunkte (FR-03):** Ereignisse der Abrahamsgeschichte liegen im 21.–20. Jh. v. Chr., der Auszug im 13. Jh. v. Chr., die Salbung Davids um 1000 v. Chr.; Gen 1–11 ist `undatable`. Kein Ereignis widerspricht der Reihenfolge Abraham → Auszug → David.
 4. **Bibelstellen** liegen innerhalb der Kapitelzahl des Buchs; `vulgate`-Zählung nur in Bereichen, die eine Übersetzung mit `partial_coverage` abdeckt.
-5. **Erzählstränge:** jedes Ereignis gehört zu genau einem primären Strang (`story_id`) und steht in dessen `event_ids`.
-6. **Bücher:** genau 73 Einträge, `canonical_order` lückenlos 1–73; Bücher mit `overlay: true` haben mindestens einen erreichbaren Kartenstand.
-7. **Quellen:** `disputed`-Orte haben mindestens einen Beleg außer `bible`/`own`; jede Datei unter `data/` gehört zu einer Quelle aus `sources.json`.
-8. **Koordinaten-Plausibilität:** Kandidaten liegen im Raum 10° W – 65° O, 10° N – 50° N (sonst Warnung).
-9. **Schrift:** kein nichtlateinisches Zeichen in `de`-Feldern und `aliases` (zusätzlich zum Schema-Muster, als lesbare Fehlermeldung).
+5. **Schlüsselvers:** `key_verse` liegt innerhalb einer der `refs` des Ereignisses.
+6. **Erzählstränge:** jedes Ereignis gehört zu genau einem primären Strang (`story_id`) und steht in dessen `event_ids`.
+7. **Bücher:** genau 73 Einträge, `canonical_order` lückenlos 1–73; Bücher mit `overlay: true` haben mindestens einen erreichbaren Kartenstand.
+8. **Quellen:** `disputed`-Orte haben mindestens einen Beleg außer `bible`/`own`; jede Datei unter `data/` gehört zu einer Quelle aus `sources.json`.
+9. **Koordinaten-Plausibilität:** Kandidaten liegen im Raum 10° W – 65° O, 10° N – 50° N (sonst Warnung).
+10. **Schrift:** kein nichtlateinisches Zeichen in `de`-Feldern und `aliases` (zusätzlich zum Schema-Muster, als lesbare Fehlermeldung).
 
 ## Reihenfolge und Sortierung
 

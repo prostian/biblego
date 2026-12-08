@@ -11,6 +11,11 @@
         "verse_from": 31
       }
     ],
+    "key_verse": {
+      "book": "gen",
+      "chapter": 11,
+      "verse_from": 31
+    },
     "primary_book": "gen",
     "category": "reise",
     "kind": "narrative",
@@ -49,6 +54,11 @@
         "verse_to": 4
       }
     ],
+    "key_verse": {
+      "book": "gen",
+      "chapter": 12,
+      "verse_from": 1
+    },
     "primary_book": "gen",
     "category": "gotteserscheinung",
     "kind": "narrative",
@@ -86,6 +96,11 @@
         "verse_to": 7
       }
     ],
+    "key_verse": {
+      "book": "gen",
+      "chapter": 12,
+      "verse_from": 7
+    },
     "primary_book": "gen",
     "category": "reise",
     "kind": "narrative",
@@ -123,6 +138,11 @@
         "verse_to": 28
       }
     ],
+    "key_verse": {
+      "book": "gen",
+      "chapter": 37,
+      "verse_from": 28
+    },
     "primary_book": "gen",
     "category": "reise",
     "kind": "narrative",
@@ -159,6 +179,11 @@
         "verse_from": 1
       }
     ],
+    "key_verse": {
+      "book": "gen",
+      "chapter": 39,
+      "verse_from": 2
+    },
     "primary_book": "gen",
     "category": "reise",
     "kind": "narrative",
@@ -197,6 +222,11 @@
         "verse_to": 46
       }
     ],
+    "key_verse": {
+      "book": "gen",
+      "chapter": 41,
+      "verse_from": 41
+    },
     "primary_book": "gen",
     "category": "herrschaft",
     "kind": "narrative",
@@ -241,6 +271,11 @@
         "verse_to": 12
       }
     ],
+    "key_verse": {
+      "book": "2koen",
+      "chapter": 17,
+      "verse_from": 6
+    },
     "primary_book": "2koen",
     "category": "schlacht",
     "kind": "narrative",
