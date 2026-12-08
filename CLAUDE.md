@@ -31,6 +31,15 @@ Claude Code erstellt den Erstbestand allein, ohne menschliche Redaktion. Deshalb
 - Je Ereignis: Versspanne der Handlung in `refs`, Schlüsselvers in `key_verse`.
 - Erfassung buchweise, je Buch ein Pull Request mit Bericht (Anzahl, offene `unknown`-Fälle, Abweichungen zu OpenBible).
 
+## Technik (ADR 0001)
+
+- **Vue 3 + Vite + TypeScript**, Ausgabe nach `./dist`. Architektur siehe `docs/adr/0001-architektur.md`.
+- **Nur Composition API mit `<script setup lang="ts">`.** Keine Options API, kein `defineComponent` mit Options-Objekt.
+- **Kein globaler Store** (kein Pinia, kein Vuex). Zustand steht in der URL (Vue Router); Feature-Logik als Composables.
+- **MapLibre GL JS 6** nur in `src/map/` importieren.
+- Ordner: `src/app`, `src/features/<feature>`, `src/map`, `src/domain`, `src/data`, `src/ui`. Features importieren nie aus anderen Features; `domain/` ohne UI- und Browser-Abhängigkeiten.
+- Abgeleitete Felder (geerbter Ort, Reihenfolge, Kartenstand, Nummerierung) werden im Build berechnet, nicht im Browser.
+
 ## Wartbarkeit (NFR-09)
 
 - Code nach **Feature-Modulen** gliedern (Karte, Timeline, Buchansicht, Erzählstrang, Detail, Suche), nicht nach Dateityp. Ein Modul muss entfernbar sein, ohne andere zu brechen.

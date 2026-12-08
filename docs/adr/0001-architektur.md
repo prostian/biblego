@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Vorgeschlagen – Entscheidung des Stakeholders offen (Punkt 1) |
+| **Status** | **Angenommen** (2026-12-08) – Framework: Vue 3 |
 | **Datum** | 2026-12-08 |
 | **Betrifft** | FR-10 (#15), NFR-03 (#42), NFR-09 (#57), NFR-01, NFR-04, NFR-06, NFR-08, NFR-11 |
 
@@ -22,20 +22,25 @@ Rahmenbedingungen aus den Anforderungen:
 
 ## Entscheidungen
 
-### 1. Framework – **Stakeholder-Entscheidung offen**
+### 1. Framework – **Vue 3 + Vite + TypeScript** (Stakeholder-Entscheidung)
 
-| | **A: React + Vite + TypeScript** (Empfehlung) | **B: SvelteKit 3 + Svelte 5 + TypeScript** |
-|---|---|---|
-| Laufzeitgröße | ca. 45–60 kB gzip inkl. Router – innerhalb des Budgets | deutlich kleiner |
-| Code-Menge je Komponente | mittel | geringer |
-| Routing für SPA auf Apache | React Router, `.htaccess`-Fallback wie bibleland | eingebaut, `adapter-static` mit Fallback-Seite; Ausgabeordner muss auf `dist` gestellt werden |
-| PWA | `vite-plugin-pwa` | `vite-plugin-pwa` / SvelteKit-Integration |
-| Wiederverwendung aus bibleland | Fachlogik in TypeScript (Jahreszählung, Lesemodus) direkt übertragbar | Fachlogik übertragbar, UI nicht |
-| **Risiko bei Umsetzung durch Claude Code** | gering: sehr stabile, verbreitete API | höher: Svelte 5 („Runes") und SvelteKit 3 (Konfiguration in den Vite-Plugin verschoben) sind jung; Verwechslung mit älterer Syntax ist ein bekanntes Problem |
+Verglichen wurden:
 
-**Empfehlung: A.** Das Wartbarkeitsproblem von bibleland wird durch Struktur, Regeln und Tests gelöst (Punkte 4–6), nicht durch das Framework. Bei vollständiger Umsetzung durch Claude Code wiegt die stabile, gut bekannte API schwerer als die kleinere Laufzeit von Svelte. Das Budget aus NFR-01 wird mit A eingehalten.
+| | React + Vite | **Vue 3 + Vite** (gewählt) | SvelteKit 3 + Svelte 5 |
+|---|---|---|---|
+| Laufzeitgröße inkl. Router (gzip) | ca. 45–60 kB | ca. 40–45 kB | am kleinsten |
+| Code-Menge je Komponente | am meisten | geringer (Single-File-Components) | am geringsten |
+| Stabilität der API | sehr stabil | stabil (Vue 3, Composition API seit 2020) | jung; Svelte 5 und SvelteKit 3 brachten große Umbrüche |
+| Risiko bei Umsetzung durch Claude Code | am geringsten | gering | höher (Vermischung alter und neuer Syntax) |
+| Vite, PWA, Tests | gut | sehr gut (Vite und Vitest stammen aus dem Vue-Umfeld) | gut |
 
-Gilt für beide Varianten: **kein globaler Zustandsspeicher** (bibleland nutzte einen zentralen Store). Die **URL ist die Quelle des Zustands** (gewähltes Ereignis, Buch, Erzählstrang, Overlay); was nicht in die URL gehört, bleibt lokal im jeweiligen Feature.
+**Begründung:** weniger Code je Komponente als React bei stabiler, verbreiteter API; Budget aus NFR-01 wird eingehalten. Die Fachlogik liegt framework-unabhängig in `src/domain/` und ist damit in jedem Fall übertragbar. SvelteKit wurde wegen der jungen Umbrüche verworfen.
+
+**Festlegungen für Vue:**
+- **Nur Composition API mit `<script setup lang="ts">`.** Die ältere Options API ist nicht zulässig; ESLint (`eslint-plugin-vue`, Regel `vue/component-api-style`) erzwingt das.
+- **Routing:** Vue Router im History-Modus mit deutschen Pfaden (FR-15); `.htaccess`-Fallback auf `index.html` wie bisher.
+- **Kein globaler Store** (kein Pinia, kein Vuex). Die **URL ist die Quelle des Zustands** (gewähltes Ereignis, Buch, Erzählstrang, Overlay). Wiederverwendbare Logik je Feature als Composables (`useBuchansicht()` usw.).
+- **Typprüfung:** `vue-tsc` im Build und in CI.
 
 ### 2. Karte – MapLibre GL JS
 
@@ -99,13 +104,14 @@ Regeln, per ESLint erzwungen:
 
 | Ebene | Werkzeug | Standard |
 |---|---|---|
+| Komponenten | Vitest + Vue Test Utils | für Komponenten mit eigener Logik |
 | Fachlogik `domain/` | Vitest | Pflicht für Datierung, Ortsvererbung, Bibelstellen, Kartenstand, Sortierung |
 | Abläufe | Playwright | **Standard-Viewport mobil** (360 × 640); Desktop als Zusatzlauf (NFR-08) |
 | Barrierefreiheit | axe in Playwright | keine Verstöße „critical/serious" (NFR-02) |
 | Datenschutz | Playwright | Test: nur Anfragen an die eigene Domain, keine Cookies (NFR-11) |
 | Schrift | Playwright + Regex | kein nichtlateinisches Label in der Kartenansicht Naher Osten (FR-17) |
 | Performance | Lighthouse CI, mobil | Werte aus NFR-01 |
-| Stil | ESLint, Prettier, TypeScript `strict` | – |
+| Stil | ESLint mit `eslint-plugin-vue`, Prettier, TypeScript `strict`, `vue-tsc` | nur `<script setup>` |
 
 ### 7. Browser-Support (NFR-03)
 
@@ -129,6 +135,5 @@ Abgeleitet aus WebGL2 (MapLibre 6):
 
 ## Offene Punkte
 
-1. **Framework A oder B** – Stakeholder
-2. Freie Serifenschrift für den Atlas-Stil – wird mit dem Gestaltungsleitfaden (NFR-10) gewählt
-3. Kartenausschnitt (Bounding Box) und maximale Zoomstufe – im Spike S-01 anhand der Dateigröße festlegen
+1. Freie Serifenschrift für den Atlas-Stil – wird mit dem Gestaltungsleitfaden (NFR-10) gewählt
+2. Kartenausschnitt (Bounding Box) und maximale Zoomstufe – im Spike S-01 anhand der Dateigröße festlegen
