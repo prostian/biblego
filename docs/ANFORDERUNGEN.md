@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| **Version** | 0.5 (Entwurf) |
+| **Version** | 0.6 (Entwurf) |
 | **Datum** | 2026-12-08 |
 | **Repository** | https://github.com/prostian/biblego |
 | **Stakeholder / Product Owner** | Markus |
-| **Status** | Zielgruppe, Datierung, Overlay-Umfang, Basiskarte und Lizenzgrundsatz festgelegt. Offen: E-10, E-05/Abdeckung Overlay, E-18 Pilotumfang, Bestätigung FR-04-Anpassung (siehe §7). |
+| **Status** | Zielgruppe, Datierung, Overlay-Umfang, Basiskarte und Lizenzgrundsatz festgelegt. Umfang: gesamte Bibel (73 Bücher), kein Pilot. Offen: Overlay-Datenabdeckung, mehrere Annahmen zur Bestätigung (siehe §7). |
 
 ---
 
@@ -36,6 +36,13 @@ Folgen für die Anforderungen:
 2. **Nachschlagen** – wo fand ein Ereignis statt, und wie sahen die Grenzen damals aus? Wichtigster Anwendungsfall: **die Königebücher** mit ihren vielen Kriegen und Grenzänderungen
 
 **Startansicht (entschieden):** Karte mit allen Ereignissen. Buchauswahl oder Einstiegserzählung als Startseite sind vorerst ausgeschlossen.
+
+**Weitere Kernabläufe (entschieden):**
+- **Buch wählen** → Zeitspanne des Buchs sichtbar, Ereignisse chronologisch nummeriert auf der Karte, Vor/Zurück (FR-25)
+- **Ort mit mehreren Ereignissen** → chronologisch sortierte Auswahlliste (am Handy im Bottom Sheet) → Ereignis → Bibelvers (FR-12)
+- **Aufenthalte** sichtbar machen, z. B. Josef und Israel in Ägypten ab Gen 39 bis Buchende (FR-09)
+
+**Referenz-Mock-up:** `docs/mockups/mockup-overlay-v1.png` – maßgeblich für die Overlay-Darstellung (FR-34) und die Ereignissymbole (FR-18). Die Basiskarte im Mock-up erfüllt FR-17 **nicht** (nichtlateinische Beschriftung) und ist dafür kein Vorbild.
 - Hauptgerät ist das Handy, typischer Moment: beim oder nach dem Lesen nachschlagen
 - Keine Anmeldung, keine Hürde
 - Fachwissenschaftliche Tiefe (Quellenapparat, Alternativlokalisierungen) bleibt verfügbar, ist aber nicht der Vordergrund
@@ -80,6 +87,7 @@ Datenhaltung statisch, keine Serverlogik (siehe NFR-06).
 | FR-06 | Kanon-Umfang und Buchregister — **entschieden: katholisch, 73 Bücher** | ja |
 | FR-07 | Reiserouten und Feldzüge als Geometrie, mit Richtung | ja |
 | FR-08 | **Erzählstränge verfolgen** (Folge-Modus mit Vor/Zurück, Overlay wechselt mit) | ja |
+| FR-09 | **Aufenthalte** (Zeitraum an einem Ort, z. B. Israel in Ägypten) in Timeline und Karte | ja |
 
 ### 4.2 Interaktive Karte
 
@@ -87,11 +95,12 @@ Datenhaltung statisch, keine Serverlogik (siehe NFR-06).
 |---|---|---|
 | FR-10 | Kartenstack und Kartengrundlage festlegen | ja |
 | FR-11 | Mobile-first Grundlayout; **Startansicht = Karte mit allen Ereignissen** | ja |
-| FR-12 | Marker, Clustering und Darstellung bei vielen Ereignissen | ja |
+| FR-12 | Marker, Clustering; **Ort mit mehreren Ereignissen → chronologische Auswahlliste** | ja |
 | FR-13 | Ereignis-Detailansicht | ja |
 | FR-14 | Unsicherheit visuell kennzeichnen | – |
 | FR-15 | Deep-Links und URL-State | – |
 | FR-16 | Suche nach Ort, Ereignis und Bibelstelle | – |
+| FR-18 | Ereigniskategorien mit Symbolen (aus Mock-up, Annahme) | – |
 | FR-17 | Basiskarte: heutige Länder und Grenzen nach **Eurostat GISCO**, deutsche Namen, lateinische Schrift, gut lesbar | ja |
 
 ### 4.3 Timeline und Buchfilter
@@ -103,6 +112,7 @@ Datenhaltung statisch, keine Serverlogik (siehe NFR-06).
 | FR-22 | Synchronisation Karte ↔ Timeline | ja |
 | FR-23 | Umschalten Erzählreihenfolge / absolute Chronologie | – |
 | FR-24 | Ereignisliste als Alternative zur Karte | – |
+| FR-25 | **Buchansicht**: Zeitspanne des Buchs, Ereignisse chronologisch nummeriert | ja |
 
 ### 4.4 Historisches Grenzen-Overlay
 
@@ -112,6 +122,7 @@ Datenhaltung statisch, keine Serverlogik (siehe NFR-06).
 | FR-31 | Zeitscheiben-Modell, deutsche Namen Pflicht; **ereignisgenaue Grenzzustände für die Königszeit** | ja |
 | FR-32 | Overlay-Rendering, Legende und Transparenz | ja |
 | FR-33 | Overlay an Erzählung und Timeline koppeln | ja |
+| FR-34 | **Wiederverwendbare Kartenstände** über Bücher hinweg; Darstellung wie Mock-up | ja |
 
 ### 4.5 Bibeltext
 
@@ -121,13 +132,13 @@ Datenhaltung statisch, keine Serverlogik (siehe NFR-06).
 | FR-41 | Bibeltext-Datenhaltung und Import | – |
 | FR-42 | Bibelstelle in der Detailansicht anzeigen | ja |
 | FR-43 | Fallback: Referenz mit externem Link | ja |
-| FR-44 | **ENTSCHEIDUNG: Textquelle für die deuterokanonischen Bücher** (Blocker) | ja |
+| FR-44 | Deuterokanonische Bücher — **entschieden: Hybrid Elberfelder 1905 + Allioli/Arndt 1914** | ja |
 
 ### 4.6 Datenerfassung und Qualitätssicherung
 
 | ID | Anforderung | MVP |
 |---|---|---|
-| FR-50 | Pilot-Datensatz erfassen (1. Mose + Apostelgeschichte) | ja |
+| FR-50 | Datenerfassung **gesamte Bibel, 73 Bücher**, Schlüsselereignisse; Parallelberichte als ein Ereignis | ja |
 | FR-51 | Schema-Validierung in CI | – |
 | FR-52 | Beitrags-Workflow für neue Ereignisse | – |
 | FR-53 | Review-Prozess für strittige Einträge | – |
@@ -213,6 +224,18 @@ Datenhaltung statisch, keine Serverlogik (siehe NFR-06).
 }
 ```
 
+### 6.4a Aufenthalt (`stay`) und Kartenstand (`map_state`)
+
+```jsonc
+{ "id": "israel-in-aegypten", "place_id": "aegypten",
+  "start_event": "gen-39-josef-bei-potifar", "end_event": null, "continues_in": "ex" }
+
+{ "id": "um-720-v-chr", "valid_from_event": "2koen-17-fall-samarias",
+  "polity_ids": ["assyrien-720", "juda-720", "aegypten-720", "medien-720"] }
+```
+
+Buch (`books.json`) erhält zusätzlich `time_span` und `overlay: true|false`.
+
 ### 6.4 Erzählstrang (`story`)
 
 ```jsonc
@@ -254,6 +277,10 @@ Aufgenommen wird ein Ereignis, wenn mindestens eines zutrifft: eine Hauptperson 
 | **E-19** | Granularität (FR-01) | **Schlüsselereignisse**, nicht jede Erzähleinheit |
 | **E-20** | Startansicht (FR-11) | **Karte mit allen Ereignissen** |
 | **E-21** | Mobile first (NFR-08) | **Abnahmeregel für jedes Feature** |
+| **E-10** | Deuterokanonische Bücher (FR-44) | **Hybrid:** Elberfelder 1905 + Allioli/Arndt 1914 für Tobit, Judit, 1/2 Makk, Weisheit, Sirach, Baruch, Zusätze zu Ester und Daniel |
+| **E-18** | Umfang (FR-50) | **Kein Pilot – alle 73 Bücher.** Kein Overlay für Bücher ohne bestimmbaren Ort/Zeit (z. B. Hiob) |
+| **E-22** | Mehrere Ereignisse an einem Ort | **Chronologisch sortierte Auswahlliste**, dann Ereignis mit Bibelvers |
+| **E-23** | Buchauswahl | Zeitspanne des Buchs sichtbar, Ereignisse chronologisch auf der Karte (Umsetzungsvorschlag FR-25) |
 | **E-03** | Kanon-Umfang (FR-06) | **Katholisch, 73 Bücher** |
 | **E-07** | Filtersemantik (FR-20) | **Annahme bestätigt (implizit): Einschluss** – ausgewählte Bücher werden angezeigt. Bei Widerspruch bitte melden |
 | **E-04** | Datierung (FR-03) | **Immer Spanne; katholische Chronologie.** Ankerpunkte aus der Weihnachtsverkündigung des Martyrologium Romanum (aktuelle Fassung): Urgeschichte undatierbar, Abraham 21. Jh. v. Chr., Auszug 13. Jh. v. Chr., David um 1000 v. Chr. Dazwischen Spannen der katholischen Bibelwissenschaft mit Einzelbeleg (Annahme) |
@@ -267,8 +294,7 @@ Aufgenommen wird ein Ereignis, wenn mindestens eines zutrifft: eine Hauptperson 
 
 | ID | Thema | Blockiert | Optionen |
 |---|---|---|---|
-| **E-10** | **Textquelle deuterokanonische Bücher** (FR-44) – neuer Blocker aus E-01 + E-03: 73 Bücher beschlossen, Übersetzung deckt 66 ab | FR-41, FR-42, MVP | (A) Hybrid Elberfelder 1905 + Allioli/Arndt 1914 · (B) durchgehend Allioli/Arndt · (C) MVP: nur Referenz + Link (FR-43), Empfehlung · (D) Luther-Apokryphen |
-| **E-18** | **Pilotumfang** (FR-50): Königebücher sind der wichtigste Overlay-Fall, fehlen aber im bisherigen Pilot | MVP | A: 1/2 Könige + Apg (Empfehlung) · B: Gen + Kön + Apg · C: Gen + Apg |
+| **E-24** | Annahmen zur Bestätigung | – | Bücher ohne Overlay: Hiob, Ps, Spr, Koh, Hld, Weish, Sir, Klgl · Veröffentlichung erst mit allen 73 Büchern · Briefe: Abfassungsort + Empfänger + erwähnte Reisen · Liste am Ort folgt aktivem Buchfilter · keine Verwaltungsgrenzen unterhalb der Staatsebene · Ereignissymbole wie im Mock-up |
 | **E-05** | Grenzdatenquelle (FR-30) – **jetzt kritischer Pfad**, Abdeckung für Pilotbücher unklar | FR-31, FR-32, MVP | Cliopatria (CC BY-SA, empfohlen) · historical-basemaps (GPL-3.0) · OpenHistoricalMap · Euratlas (kommerziell) |
 | **E-09** | Weitere Sprachen (NFR-05) | Datenmodell | nur Deutsch · + Englisch · + nicht-lateinische Schriften |
 
@@ -292,13 +318,13 @@ Siehe Issue DOC-01. Entwurf – nicht im Scope:
 
 ---
 
-## 9. MVP-Abgrenzung
+## 9. Umfang des ersten Release
 
-**Ziel des MVP:** ein belastbarer Durchstich über zwei bis drei Bücher (Umfang offen, E-18), der jede Mechanik **einschließlich Grenzen-Overlay und Erzählsträngen** mindestens einmal durchläuft.
+**Entschieden:** Kein Pilot. Das erste öffentliche Release umfasst **alle 73 Bücher** mit Schlüsselereignissen, Erzählsträngen, Aufenthalten und – wo bestimmbar – Grenzen-Overlay.
 
-Enthalten: FR-01 bis FR-04, FR-06 bis FR-08, FR-10 bis FR-13, FR-17, FR-20 bis FR-22, **FR-30 bis FR-33**, FR-40, FR-42, FR-43, FR-44, FR-50, NFR-01, NFR-07, NFR-08.
+Funktionsumfang: FR-01 bis FR-09, FR-10 bis FR-13, FR-17, FR-20 bis FR-22, FR-25, FR-30 bis FR-34, FR-40, FR-42 bis FR-44, FR-50, NFR-01, NFR-07, NFR-08.
 
-**Reihenfolge-Empfehlung:** Zuerst die Abdeckungsprüfung der Grenzdaten für beide Pilotbücher (FR-30). Erst wenn klar ist, wie viel selbst gezeichnet werden muss, ist der MVP-Aufwand schätzbar.
+**Interne Reihenfolge (Empfehlung, keine Veröffentlichung in Teilen):** Funktionen zuerst an einem Buch mit vielen Grenzänderungen fertig bauen (Könige), dann die Daten für alle übrigen Bücher erfassen. So werden Schema-Fehler entdeckt, bevor 73 Bücher erfasst sind.
 
 ---
 
@@ -309,6 +335,7 @@ Enthalten: FR-01 bis FR-04, FR-06 bis FR-08, FR-10 bis FR-13, FR-17, FR-20 bis F
 | Deuterokanonische Bücher ohne Textquelle (E-10) | 7 Bücher + Zusätze ohne Volltext, darunter die für die Karte besonders ergiebigen Makkabäerbücher | FR-43 als regulärer Anzeigemodus; Allioli-Aufbereitung parallel |
 | Falsche Elberfelder-Fassung bezogen (revidiert statt 1905) | Urheberrechtsverstoß | Fassung bei der Beschaffung verifizieren (FR-40) |
 | Gemischte Übersetzungen, abweichende Verszählung | Falsche Stellenauflösung bei den Psalmen | Zählungstabelle masoretisch ↔ Vulgata (FR-41, FR-44) |
+| Umfang ganze Bibel inkl. Overlay ohne Pilot | Hoher Erfassungsaufwand (Ereignisse, Orte für deuterokanonische Bücher, Dutzende Kartenstände, Allioli-Aufbereitung); Release-Termin schwer planbar | Kartenstände wiederverwenden (FR-34); interne Reihenfolge; Aufwand nach den ersten Büchern neu schätzen |
 | Grenzdaten für die Antike lückenhaft – **jetzt MVP-kritisch** | Römische Provinzen (Apg) und kanaanäische Stadtstaaten (Gen) fehlen voraussichtlich in Cliopatria; MVP-Aufwand unklar | Abdeckungsprüfung vor Terminzusage; Eigenzeichnung als `schematic` |
 | Spätere Kommerzialisierung (Werbung, Bezahlfunktion) | GISCO-Grenzen (nur nicht-kommerziell) müssten ersetzt werden | Feld `commercial_use` je Quelle; vor jeder Monetarisierung Quellen prüfen |
 | Ortsdaten nur für protestantischen Kanon (OpenBible) | Orte der deuterokanonischen Bücher fehlen | Eigenerfassung, v. a. 1/2 Makkabäer |
@@ -325,6 +352,7 @@ Enthalten: FR-01 bis FR-04, FR-06 bis FR-08, FR-10 bis FR-13, FR-17, FR-20 bis F
 |---|---|---|
 | 0.1 | 2026-12-08 | Erstentwurf aus der ersten Anforderungsrunde; 45 Backlog-Items abgeleitet |
 | 0.2 | 2026-12-08 | Entscheidungen E-01 (Elberfelder 1905), E-02 (Variante B), E-03 (katholisch 73) eingearbeitet; FR-44 neu als Blocker; Ereignis-Schema um `pericope_id` und `inherit_confidence` erweitert; 46 Backlog-Items |
+| 0.6 | 2026-12-08 | Kein Pilot, alle 73 Bücher; Hybrid-Übersetzung entschieden; neu FR-09 Aufenthalte (#52), FR-25 Buchansicht (#53), FR-34 Kartenstände (#54), FR-18 Ereignissymbole (#55); Mehrfach-Ereignisse am Ort chronologisch; Mock-up abgelegt |
 | 0.5 | 2026-12-08 | Mobile first als Abnahmeregel (NFR-08, #50); Erzählstränge (FR-08, #51); Startansicht; Granularität Schlüsselereignisse; Routen ins MVP; Königszeit als Overlay-Schwerpunkt; FR-04 an Erzählstränge angepasst; Pilotumfang zur Entscheidung |
 | 0.4 | 2026-12-08 | Lizenzpolitik festgelegt (kostenlos und rechtmäßig, NC zulässig); Basiskarte Eurostat GISCO, EU-Sicht auf Grenzen; Chronologie katholisch statt orthodox |
 | 0.3 | 2026-12-08 | Zielgruppe festgelegt; Datierung = Spanne, orthodoxe Chronologie; Grenzen-Overlay ins MVP; FR-17 Basiskarte (deutsch, lateinisch) neu (#48); NFR-07 Lizenzpolitik neu (#49); neue offene Punkte E-12, E-13, E-16 |
