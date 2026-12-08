@@ -16,13 +16,14 @@ Arbeite nur an Dingen, für die es ein Issue gibt. Fehlt eines, frage nach, stat
 Umgesetzt wird **ausschließlich Issue für Issue**, in der festgelegten Reihenfolge – nicht nach eigenem Ermessen, nicht mehrere Dinge gleichzeitig.
 
 1. **Reihenfolge:** Meilensteine nacheinander (M0 → M1 → M2 → M3 → M4). Innerhalb eines Meilensteins zuerst Issues, deren Abhängigkeiten (Zeile „Abhängig von" im Issue) erledigt sind. Issues im Meilenstein „Später" werden nicht angefasst.
-2. **Ein Issue = ein Branch = ein Pull Request.** Branch-Name `<issue-nummer>-<kurzname>`, z. B. `57-projektgeruest`. Pull Request verlinkt das Issue (`Closes #57`).
+2. **Ein Issue = ein Branch = ein Pull Request.** Branch von `dev` abzweigen, Name `<issue-nummer>-<kurzname>`, z. B. `57-projektgeruest`. Pull Request **gegen `dev`**, verlinkt das Issue (`Closes #57`).
+   **`main` wird bis zum Release nicht verändert** – ein Merge nach `main` rollt auf biblego.info aus und würde einen unfertigen Stand veröffentlichen. `dev` → `main` nur mit R-01 (#66) und nur auf ausdrückliche Anweisung des Stakeholders.
 3. **Vor dem Start:** Issue, betroffene Abschnitte in `docs/ANFORDERUNGEN.md`, ADR und Schema lesen. Ist etwas unklar oder widersprüchlich, **nachfragen statt annehmen** – die Frage als Kommentar ins Issue schreiben und auf Antwort warten.
 4. **Umfang:** genau das, was die Akzeptanzkriterien verlangen. Nichts vorziehen, was ein späteres Issue regelt; keine Funktionen ohne Issue. Fällt dabei etwas Nötiges auf, das nirgends steht: neues Issue vorschlagen, nicht nebenbei einbauen.
 5. **Kleine Schritte:** Innerhalb eines Issues in nachvollziehbaren Commits arbeiten; jeder Commit baut und besteht die Prüfungen.
 6. **Abschluss:** Im Pull Request jedes Akzeptanzkriterium abhaken und kurz belegen (Test, Screenshot im mobilen Viewport, Messwert). Erst wenn alle erfüllt sind und die CI grün ist, gilt das Issue als fertig.
 7. **Dann erst das nächste Issue.** Kein neues Issue beginnen, solange der Pull Request des vorigen offen ist – außer der Stakeholder sagt ausdrücklich etwas anderes.
-8. **Meilenstein-Abnahme:** Sind alle Issues eines Meilensteins erledigt, den Stand auf dev.biblego.info ausrollen und dem Stakeholder zur Abnahme melden. Er testet auf seinen Geräten (Galaxy S25, iPhone 15+). Der nächste Meilenstein beginnt erst nach seiner Freigabe.
+8. **Meilenstein-Abnahme:** Sind alle Issues eines Meilensteins erledigt, den Stand auf der **Staging-Adresse** (IONOS-Staging-Deployment des Branches `dev`) prüfen und dem Stakeholder mit Link zur Abnahme melden. Er testet auf seinen Geräten (Galaxy S25, iPhone 15+). Der nächste Meilenstein beginnt erst nach seiner Freigabe.
 
 ## Nicht verhandelbar
 
@@ -128,7 +129,7 @@ Automatisch geprüft (ESLint, CI):
 
 ## Build und Deployment (NFR-06)
 
-- Hosting: IONOS Deploy Now, statisch, kein Backend. Produktion `main` → biblego.info, Staging → dev.biblego.info.
+- Hosting: IONOS Deploy Now, statisch, kein Backend. **Produktion:** `main` → biblego.info (erst ab Release). **Staging:** Branch `dev` → automatisches IONOS-Staging-Deployment mit IONOS-Adresse (keine eigene Domain). Die `.htaccess` setzt dort automatisch `noindex`.
 - Build-Kette (Node 22): `npm ci` → `npm run validate` → `npm run build` → Ausgabe ausschließlich in `./dist`.
 - `npm run validate` prüft Schemata **und** alle Regeln aus `schema/README.md`, Abschnitt „Prüfungen". Ein Datenfehler bricht den Build ab.
 - Die von IONOS erzeugten Workflow-Dateien (`*-orchestration.yaml`, `deploy-to-ionos.yaml`) nicht ändern; nur die Build-Datei anpassen.

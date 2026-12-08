@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | **1.2 – Basis für die Umsetzung** |
+| **Version** | **1.4 – Basis für die Umsetzung** |
 | **Datum** | 2026-12-08 |
 | **Repository** | https://github.com/prostian/biblego |
 | **Stakeholder / Product Owner** | Markus |
@@ -156,7 +156,7 @@ Kein griechischer oder hebräischer Originaltext und keine zusätzliche Wort-fü
 | NFR-08 | #50 | **Mobile first als Abnahmeregel**; Referenzgeräte **Galaxy S25 und iPhone 15+**; Abnahme durch den Stakeholder je Meilenstein | M0 |
 | NFR-09 | #57 | Wartbarkeit und **Clean Code**: Vue mit `<script setup>`, kein globaler Store, Feature-Module, Lint-Grenzen, `knip` | M0 |
 | NFR-07 | #49 | Lizenzen: kostenlos und rechtmäßig; Seite bleibt nicht-kommerziell | M0 |
-| NFR-06 | #45 | IONOS Deploy Now, Workflows und `.htaccess` aus bibleland; Staging dev.biblego.info | M0 |
+| NFR-06 | #45 | IONOS Deploy Now, Workflows und `.htaccess` aus bibleland; Staging = IONOS-Staging-Deployment des Branches `dev`; `main` erst zum Release | M0 |
 | NFR-01 | #40 | **Leichtgewichtig:** flüssig ab **Galaxy S10 / iPhone 11** und auf ca. 6 Jahre alten Laptops; LCP < 2,5 s, JS < 150 kB, ≥ 30 fps; in der CI mit CPU-Drosselung geprüft | M0 |
 | NFR-03 | #42 | Browser: aktuelle und vorherige Hauptversion, WebGL2 erforderlich | M0 |
 | DOC-01 | #46 | Abgrenzung in `docs/scope.md` | M0 |
@@ -219,7 +219,8 @@ Verbindlich: **`schema/`** (JSON Schema Draft 2020-12) mit `schema/README.md`. B
 | Technik | Vue 3 + Vite + TypeScript, MapLibre GL JS 6 (ADR 0001) |
 | Abnahmegeräte | Samsung Galaxy S25 und iPhone 15 oder neuer (Test durch den Stakeholder) |
 | Mindestgeräte | ab Samsung Galaxy S10 und iPhone 11, Laptops ca. 6 Jahre alt; ältere werden nicht unterstützt; in der CI simuliert |
-| Abnahme | Stakeholder testet am Ende jedes Meilensteins auf dev.biblego.info mit beiden Geräten |
+| Abnahme | Stakeholder testet am Ende jedes Meilensteins auf der Staging-Adresse (Branch `dev`) mit beiden Geräten |
+| Branches | Entwicklung auf `dev` (Staging); `main` = biblego.info, erst mit dem Release (R-01) |
 | Link-Vorschau / Suchmaschinen-Seiten | später (#68) |
 | „Fehler melden" | nicht vorgesehen |
 | Wissensnetz, Personenseiten | später |
@@ -262,6 +263,8 @@ Siehe `docs/scope.md` (DOC-01, #46). Kurz: Suche, Link-Vorschau beim Teilen, Erz
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1–0.15 | 2026-12-08 | Erarbeitung in Abstimmungsrunden mit dem Stakeholder: Ziel, Zielgruppe, Kanon, Übersetzung, Datierung, Ortsvererbung, Overlay, Basiskarte, Lizenzen, Recht, Offline, Hosting, Nachfolge von bibleland, Datenmodell (PR #58), Architektur (ADR 0001, Vue 3) |
-| **1.2** | 2026-12-08 | Leichtgewichtigkeit als Leitprinzip; Mindestgeräte Galaxy S10, iPhone 11, ältere Laptops; Prüfung per CPU-Drosselung in der CI |
+| **1.4** | 2026-12-08 | Staging über IONOS-Staging-Deployment des Branches `dev` statt dev.biblego.info; `main` bis zum Release unverändert; Lizenzinhaber Markus Tuma |
+| 1.3 | 2026-12-08 | Klärungen aus der Durchsicht durch Claude Code: Urgeschichte präzisiert (Gen 1,1–11,26), Prüfregeln in Datensatz- und Vollständigkeitsregeln getrennt, Ankerpunkte über Bibelstellen definiert, Laufzeit-Leistungstests in eigenes Issue, Quellenseite zu NFR-11 |
+| 1.2 | 2026-12-08 | Leichtgewichtigkeit als Leitprinzip; Mindestgeräte Galaxy S10, iPhone 11, ältere Laptops; Prüfung per CPU-Drosselung in der CI |
 | 1.1 | 2026-12-08 | Referenzgeräte Galaxy S25 und iPhone 15+; Abnahme je Meilenstein durch den Stakeholder; Link-Vorschau später (#68); keine Fehlermeldefunktion |
 | 1.0 | 2026-12-08 | Bereinigte Fassung als Basis für die Umsetzung: alle Annahmen bestätigt, alle Issues auf Endstand konsolidiert, Meilensteine M0–M4 und „Später" zugeordnet, überholte Varianten entfernt (FR-43 und FR-53 entfallen, FR-60 ohne Code), R-01 (#66) ergänzt |

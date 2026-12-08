@@ -26,21 +26,6 @@
             "dataset": "openbible-geocoding"
           }
         ]
-      },
-      {
-        "id": "urfa",
-        "lat": 37.159,
-        "lon": 38.796,
-        "confidence": "disputed",
-        "label": {
-          "de": "Şanlıurfa (nördliche Lokalisierung)"
-        },
-        "sources": [
-          {
-            "type": "own",
-            "note": "Beispieldatensatz – Belege vor Übernahme ergänzen"
-          }
-        ]
       }
     ],
     "modern_name": {
