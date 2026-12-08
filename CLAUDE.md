@@ -40,6 +40,34 @@ Claude Code erstellt den Erstbestand allein, ohne menschliche Redaktion. Deshalb
 - Ordner: `src/app`, `src/features/<feature>`, `src/map`, `src/domain`, `src/data`, `src/ui`. Features importieren nie aus anderen Features; `domain/` ohne UI- und Browser-Abhängigkeiten.
 - Abgeleitete Felder (geerbter Ort, Reihenfolge, Kartenstand, Nummerierung) werden im Build berechnet, nicht im Browser.
 
+## Clean Code und so wenig Code wie möglich
+
+Ziel ist der **kürzeste gut lesbare** Code. bibleland wurde unwartbar, weil Code schneller wuchs als nötig. Deshalb:
+
+- **Erst prüfen, dann schreiben.** Kann es die Plattform, Vue, MapLibre oder eine bestehende Funktion im Repo schon? Dann das verwenden, nichts nachbauen.
+- **Nichts auf Vorrat (YAGNI).** Keine Abstraktion, Option, Konfiguration oder Erweiterungsstelle, die kein Issue verlangt.
+- **Einfach vor clever (KISS).** Die direkteste Lösung, die die Akzeptanzkriterien erfüllt. Aber kein Code-Golf: keine verschachtelten Ternaries, keine schwer lesbaren Einzeiler.
+- **Eine Aufgabe je Funktion und Komponente.** Funktionen möglichst unter 30 Zeilen; früh zurückkehren statt tief verschachteln.
+- **Keine Duplikation (DRY) – mit Augenmaß.** Gemeinsames erst ab der dritten Wiederholung herausziehen; zwei ähnliche Stellen sind billiger als eine falsche Abstraktion.
+- **Namen statt Kommentare.** Bezeichner erklären das *Was*; Kommentare nur für das *Warum*.
+- **Kein toter Code:** keine auskommentierten Blöcke, keine ungenutzten Funktionen, Exporte, Abhängigkeiten oder Dateien.
+- **Beim Ändern vereinfachen.** Bestehenden Code verbessern, statt daneben neuen zu bauen. Ein guter Pull Request entfernt oft mehr Zeilen, als er hinzufügt.
+- **Vor dem Commit selbst prüfen:** Geht das kürzer, ohne an Lesbarkeit zu verlieren? Wenn ja, kürzen.
+
+Automatisch geprüft (ESLint, CI):
+
+| Regel | Grenze |
+|---|---|
+| `max-lines` je Datei (auch `.vue`) | 250 |
+| `max-lines-per-function` | 40 |
+| `complexity` | 10 |
+| `max-depth` | 3 |
+| `max-params` | 3 (sonst ein Objekt übergeben) |
+| `no-nested-ternary` | verboten |
+| Ungenutzter Code, Exporte, Abhängigkeiten | `knip` in CI, Fehler bricht den Build |
+
+Überschreiten ist nur mit Begründung im Pull Request zulässig.
+
 ## Wartbarkeit (NFR-09)
 
 - Code nach **Feature-Modulen** gliedern (Karte, Timeline, Buchansicht, Erzählstrang, Detail, Suche), nicht nach Dateityp. Ein Modul muss entfernbar sein, ohne andere zu brechen.

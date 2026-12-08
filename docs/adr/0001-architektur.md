@@ -112,6 +112,7 @@ Regeln, per ESLint erzwungen:
 | Schrift | Playwright + Regex | kein nichtlateinisches Label in der Kartenansicht Naher Osten (FR-17) |
 | Performance | Lighthouse CI, mobil | Werte aus NFR-01 |
 | Stil | ESLint mit `eslint-plugin-vue`, Prettier, TypeScript `strict`, `vue-tsc` | nur `<script setup>` |
+| Code-Umfang | ESLint (`max-lines` 250, `max-lines-per-function` 40, `complexity` 10, `max-depth` 3, `max-params` 3, `no-nested-ternary`), `knip` | ungenutzter Code und ungenutzte Abhängigkeiten brechen den Build |
 
 ### 7. Browser-Support (NFR-03)
 
