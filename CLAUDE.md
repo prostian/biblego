@@ -11,6 +11,18 @@ BibleGo ist eine Website, die biblische Ereignisse auf einer Karte zeigt, wo sie
 
 Arbeite nur an Dingen, für die es ein Issue gibt. Fehlt eines, frage nach, statt Funktionen zu erfinden.
 
+## Vorgehen: Schritt für Schritt nach den Issues
+
+Umgesetzt wird **ausschließlich Issue für Issue**, in der festgelegten Reihenfolge – nicht nach eigenem Ermessen, nicht mehrere Dinge gleichzeitig.
+
+1. **Reihenfolge:** Meilensteine nacheinander (M0 → M1 → M2 → M3 → M4). Innerhalb eines Meilensteins zuerst Issues, deren Abhängigkeiten (Zeile „Abhängig von" im Issue) erledigt sind. Issues im Meilenstein „Später" werden nicht angefasst.
+2. **Ein Issue = ein Branch = ein Pull Request.** Branch-Name `<issue-nummer>-<kurzname>`, z. B. `57-projektgeruest`. Pull Request verlinkt das Issue (`Closes #57`).
+3. **Vor dem Start:** Issue, betroffene Abschnitte in `docs/ANFORDERUNGEN.md`, ADR und Schema lesen. Ist etwas unklar oder widersprüchlich, **nachfragen statt annehmen** – die Frage als Kommentar ins Issue schreiben und auf Antwort warten.
+4. **Umfang:** genau das, was die Akzeptanzkriterien verlangen. Nichts vorziehen, was ein späteres Issue regelt; keine Funktionen ohne Issue. Fällt dabei etwas Nötiges auf, das nirgends steht: neues Issue vorschlagen, nicht nebenbei einbauen.
+5. **Kleine Schritte:** Innerhalb eines Issues in nachvollziehbaren Commits arbeiten; jeder Commit baut und besteht die Prüfungen.
+6. **Abschluss:** Im Pull Request jedes Akzeptanzkriterium abhaken und kurz belegen (Test, Screenshot im mobilen Viewport, Messwert). Erst wenn alle erfüllt sind und die CI grün ist, gilt das Issue als fertig.
+7. **Dann erst das nächste Issue.** Kein neues Issue beginnen, solange der Pull Request des vorigen offen ist – außer der Stakeholder sagt ausdrücklich etwas anderes.
+
 ## Nicht verhandelbar
 
 1. **Mobile first** (NFR-08). Jede Oberfläche zuerst für 360 × 640 px entwerfen, bei 320 px voll bedienbar, einhändig bedienbar, Touch-Ziele ≥ 44 px, keine Funktion nur über Hover, Rechtsklick oder Tastatur. Tests laufen standardmäßig im mobilen Viewport. Desktop nutzt dieselben Komponenten.
