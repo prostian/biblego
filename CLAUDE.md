@@ -18,7 +18,18 @@ Arbeite nur an Dingen, für die es ein Issue gibt. Fehlt eines, frage nach, stat
 3. **Kartenbeschriftung deutsch und nur lateinische Schrift** (FR-17). Namensfeld-Fallback `name:de` → `name:latin` → `name:en`, **nie** der lokale Name. Keine Verwaltungsgrenzen unterhalb der Staatsebene.
 4. **Zeitangaben sind Spannen**, katholische Chronologie (FR-03). Keine Scheingenauigkeit: Unsicheres wird als unsicher angezeigt.
 5. **Bibeltext:** Elberfelder 1905 für 66 Bücher, Allioli/Arndt 1914 für die deuterokanonischen Bücher und die Zusätze zu Ester/Daniel (FR-40, FR-44). 73 Bücher.
-6. **URL-Pfade auf Deutsch**: `/ereignis/<id>`, `/ort/<id>`, `/buch/<id>`, `/erzaehlung/<id>`. Alte bibleland-Pfade dürfen nie 404 liefern (FR-15).
+6. **Keine Anfragen an fremde Server** (NFR-11). Schriften, Kacheln, Relief, Symbole und Bibeltext kommen von biblego.info. Keine Cookies, kein Cookie-Banner.
+7. **Gestaltung: klassischer Bibelatlas** (NFR-10): Papierton, Schummerung, Serifenschrift für Karte und Überschriften. Lesbarkeit geht vor Anmutung.
+8. **URL-Pfade auf Deutsch**: `/ereignis/<id>`, `/ort/<id>`, `/buch/<id>`, `/erzaehlung/<id>`. Alte bibleland-Pfade dürfen nie 404 liefern (FR-15).
+
+## Inhalte erstellen (FR-55)
+
+Claude Code erstellt den Erstbestand allein, ohne menschliche Redaktion. Deshalb gilt:
+- Zusammenfassungen geben nur wieder, was der Text erzählt. Keine Deutung, keine Wertung, keine Aussage über Historizität.
+- Jede Koordinate, Datierung und Grenze hat einen Beleg. Was sich nicht belegen lässt, wird `unknown` bzw. `undatable` – nie geschätzt.
+- Nur Schlüsselereignisse (FR-01). Parallelberichte sind ein Ereignis mit mehreren Stellen.
+- Je Ereignis: Versspanne der Handlung in `refs`, Schlüsselvers in `key_verse`.
+- Erfassung buchweise, je Buch ein Pull Request mit Bericht (Anzahl, offene `unknown`-Fälle, Abweichungen zu OpenBible).
 
 ## Wartbarkeit (NFR-09)
 
