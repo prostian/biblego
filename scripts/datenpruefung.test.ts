@@ -22,9 +22,9 @@ test("Beispieldaten bestehen ohne Befund", () => {
   expect(checkDataset(loadDataset("data/examples"))).toEqual([]);
 });
 
-test("leerer Bestand besteht", () => {
+test("leerer Bestand besteht, auch mit Vollständigkeitsregeln", () => {
   const emptyDir = mkdtempSync(join(tmpdir(), "biblego-"));
-  expect(checkDataset(loadDataset(emptyDir))).toEqual([]);
+  expect(checkDataset(loadDataset(emptyDir), true)).toEqual([]);
 });
 
 test.each([

@@ -1,13 +1,13 @@
 import { checkDataset, loadDataset, type Finding } from "./datenpruefung.ts";
 
-function check(dir: string): Finding[] {
-  return checkDataset(loadDataset(dir)).map((finding) => ({
+function check(dir: string, complete: boolean): Finding[] {
+  return checkDataset(loadDataset(dir), complete).map((finding) => ({
     ...finding,
     file: `${dir}/${finding.file}`,
   }));
 }
 
-const findings = [...check("data/examples"), ...check("data")];
+const findings = [...check("data/examples", false), ...check("data", true)];
 for (const { warning, file, path, message } of findings) {
   console.log(`${warning ? "Warnung" : "Fehler"}  ${file}#${path}  ${message}`);
 }
