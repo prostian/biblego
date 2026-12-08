@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | 0.6 (Entwurf) |
+| **Version** | 0.7 (Entwurf) |
 | **Datum** | 2026-12-08 |
 | **Repository** | https://github.com/prostian/biblego |
 | **Stakeholder / Product Owner** | Markus |
@@ -11,6 +11,8 @@
 ---
 
 ## 1. Projektziel
+
+> **Vorgänger:** BibleGo **ersetzt bibleland** (github.com/prostian/bibleland, biblego.info). Die Idee ist dieselbe. bibleland ist nicht mehr gut änderbar, Mobile first war dort nicht mehr nachrüstbar. BibleGo wird per Requirements Engineering neu aufgebaut; die Daten von bibleland sind Startbestand (FR-54), der Code wird nicht übernommen. Lehren daraus: NFR-09.
 
 Eine Website, die eine Weltkarte zeigt und darauf markiert, **wo laut biblischer Erzählung welches Ereignis stattgefunden hat**. Ergänzt um eine Timeline, einen Filter nach biblischen Büchern, die Anzeige der zugehörigen Bibelstellen und ein Overlay der damaligen politischen Grenzen.
 
@@ -138,6 +140,7 @@ Datenhaltung statisch, keine Serverlogik (siehe NFR-06).
 
 | ID | Anforderung | MVP |
 |---|---|---|
+| FR-54 | **Datenübernahme aus bibleland** (322 Ereignisse, 175 Orte, 11 Reisen, 11 Grenzepochen) mit Umbau | ja |
 | FR-50 | Datenerfassung **gesamte Bibel, 73 Bücher**, Schlüsselereignisse; Parallelberichte als ein Ereignis | ja |
 | FR-51 | Schema-Validierung in CI | – |
 | FR-52 | Beitrags-Workflow für neue Ereignisse | – |
@@ -155,6 +158,7 @@ Datenhaltung statisch, keine Serverlogik (siehe NFR-06).
 | NFR-04 | Schlechte Verbindung | Geladene Daten bleiben nutzbar; keine weiße Seite bei fehlenden Tiles |
 | NFR-05 | Mehrsprachigkeit | Datenmodell i18n-fähig von Anfang an; UI Deutsch zuerst |
 | NFR-06 | Hosting | Statisch über CDN, kein Backend; Deploy bei Push auf `main` |
+| NFR-09 | Wartbarkeit | Mobile first ab Commit 1; Feature-Module; Daten getrennt vom Code; Größengrenzen; Kartenbibliothek hinter eigener Schnittstelle; Regeln in `CLAUDE.md` |
 | NFR-08 | Mobile first als Abnahmeregel | Definition of Done für jedes UI-Issue; Referenzgeräte; CI testet mobil als Standard |
 | NFR-07 | Lizenzpolitik | Alle Daten kostenlos und rechtmäßig nutzbar; NC zulässig, solange die Seite nicht-kommerziell bleibt; nichts Kostenpflichtiges; Quellenseite in der App; CI prüft Lizenz je Datei |
 
@@ -294,6 +298,9 @@ Aufgenommen wird ein Ereignis, wenn mindestens eines zutrifft: eine Hauptperson 
 
 | ID | Thema | Blockiert | Optionen |
 |---|---|---|---|
+| **E-25** | Herkunft der bibleland-Daten (FR-54) | NFR-07 | selbst/KI-erstellt → frei · aus Atlanten/Webseiten übernommen → Einzelprüfung |
+| **E-26** | Personen und Wissensnetz aus bibleland | Umfang | übernehmen · später · streichen |
+| **E-27** | biblego.info und alte Links | Hosting | Annahme: BibleGo übernimmt die Domain, alte Links werden weitergeleitet |
 | **E-24** | Annahmen zur Bestätigung | – | Bücher ohne Overlay: Hiob, Ps, Spr, Koh, Hld, Weish, Sir, Klgl · Veröffentlichung erst mit allen 73 Büchern · Briefe: Abfassungsort + Empfänger + erwähnte Reisen · Liste am Ort folgt aktivem Buchfilter · keine Verwaltungsgrenzen unterhalb der Staatsebene · Ereignissymbole wie im Mock-up |
 | **E-05** | Grenzdatenquelle (FR-30) – **jetzt kritischer Pfad**, Abdeckung für Pilotbücher unklar | FR-31, FR-32, MVP | Cliopatria (CC BY-SA, empfohlen) · historical-basemaps (GPL-3.0) · OpenHistoricalMap · Euratlas (kommerziell) |
 | **E-09** | Weitere Sprachen (NFR-05) | Datenmodell | nur Deutsch · + Englisch · + nicht-lateinische Schriften |
@@ -335,6 +342,7 @@ Funktionsumfang: FR-01 bis FR-09, FR-10 bis FR-13, FR-17, FR-20 bis FR-22, FR-25
 | Deuterokanonische Bücher ohne Textquelle (E-10) | 7 Bücher + Zusätze ohne Volltext, darunter die für die Karte besonders ergiebigen Makkabäerbücher | FR-43 als regulärer Anzeigemodus; Allioli-Aufbereitung parallel |
 | Falsche Elberfelder-Fassung bezogen (revidiert statt 1905) | Urheberrechtsverstoß | Fassung bei der Beschaffung verifizieren (FR-40) |
 | Gemischte Übersetzungen, abweichende Verszählung | Falsche Stellenauflösung bei den Psalmen | Zählungstabelle masoretisch ↔ Vulgata (FR-41, FR-44) |
+| Wiederholung der bibleland-Probleme | Neubau wird erneut unwartbar | NFR-09, NFR-08, Umfang nur über Issues |
 | Umfang ganze Bibel inkl. Overlay ohne Pilot | Hoher Erfassungsaufwand (Ereignisse, Orte für deuterokanonische Bücher, Dutzende Kartenstände, Allioli-Aufbereitung); Release-Termin schwer planbar | Kartenstände wiederverwenden (FR-34); interne Reihenfolge; Aufwand nach den ersten Büchern neu schätzen |
 | Grenzdaten für die Antike lückenhaft – **jetzt MVP-kritisch** | Römische Provinzen (Apg) und kanaanäische Stadtstaaten (Gen) fehlen voraussichtlich in Cliopatria; MVP-Aufwand unklar | Abdeckungsprüfung vor Terminzusage; Eigenzeichnung als `schematic` |
 | Spätere Kommerzialisierung (Werbung, Bezahlfunktion) | GISCO-Grenzen (nur nicht-kommerziell) müssten ersetzt werden | Feld `commercial_use` je Quelle; vor jeder Monetarisierung Quellen prüfen |
@@ -352,6 +360,7 @@ Funktionsumfang: FR-01 bis FR-09, FR-10 bis FR-13, FR-17, FR-20 bis FR-22, FR-25
 |---|---|---|
 | 0.1 | 2026-12-08 | Erstentwurf aus der ersten Anforderungsrunde; 45 Backlog-Items abgeleitet |
 | 0.2 | 2026-12-08 | Entscheidungen E-01 (Elberfelder 1905), E-02 (Variante B), E-03 (katholisch 73) eingearbeitet; FR-44 neu als Blocker; Ereignis-Schema um `pericope_id` und `inherit_confidence` erweitert; 46 Backlog-Items |
+| 0.7 | 2026-12-08 | BibleGo als Nachfolger von bibleland; FR-54 Datenübernahme (#56), NFR-09 Wartbarkeit (#57) |
 | 0.6 | 2026-12-08 | Kein Pilot, alle 73 Bücher; Hybrid-Übersetzung entschieden; neu FR-09 Aufenthalte (#52), FR-25 Buchansicht (#53), FR-34 Kartenstände (#54), FR-18 Ereignissymbole (#55); Mehrfach-Ereignisse am Ort chronologisch; Mock-up abgelegt |
 | 0.5 | 2026-12-08 | Mobile first als Abnahmeregel (NFR-08, #50); Erzählstränge (FR-08, #51); Startansicht; Granularität Schlüsselereignisse; Routen ins MVP; Königszeit als Overlay-Schwerpunkt; FR-04 an Erzählstränge angepasst; Pilotumfang zur Entscheidung |
 | 0.4 | 2026-12-08 | Lizenzpolitik festgelegt (kostenlos und rechtmäßig, NC zulässig); Basiskarte Eurostat GISCO, EU-Sicht auf Grenzen; Chronologie katholisch statt orthodox |
