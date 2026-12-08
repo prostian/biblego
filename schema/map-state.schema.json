@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://biblego.info/schema/map-state.schema.json",
+  "title": "Kartenstand (FR-34)",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "polity_ids"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "title": {
+      "$ref": "common.schema.json#/$defs/i18nText"
+    },
+    "valid_from": {
+      "$ref": "common.schema.json#/$defs/year"
+    },
+    "valid_from_event": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "polity_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/id"
+      }
+    },
+    "note": {
+      "$ref": "common.schema.json#/$defs/i18nText"
+    }
+  },
+  "anyOf": [
+    {
+      "required": [
+        "valid_from"
+      ]
+    },
+    {
+      "required": [
+        "valid_from_event"
+      ]
+    }
+  ],
+  "additionalProperties": false
+}

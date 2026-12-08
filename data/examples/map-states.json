@@ -1,0 +1,14 @@
+[
+  {
+    "id": "assyrische-vorherrschaft-720",
+    "title": {
+      "de": "Assyrische Vorherrschaft (um 720 v. Chr.)"
+    },
+    "valid_from": -722,
+    "valid_from_event": "fall-samarias",
+    "polity_ids": [
+      "assyrien-720",
+      "juda-720"
+    ]
+  }
+]

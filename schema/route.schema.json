@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://biblego.info/schema/route.schema.json",
+  "title": "Route: Reise oder Feldzug (FR-07)",
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "certainty"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "kind": {
+      "enum": [
+        "journey",
+        "campaign"
+      ]
+    },
+    "certainty": {
+      "enum": [
+        "secure",
+        "probable",
+        "reconstructed"
+      ],
+      "description": "Verlauf zwischen den Stationen; reconstructed = gestrichelt"
+    },
+    "geometry": {
+      "type": "object",
+      "description": "Optional GeoJSON LineString; fehlt er, wird die Linie aus den Stationen des Erzählstrangs gebildet",
+      "required": [
+        "type",
+        "coordinates"
+      ],
+      "properties": {
+        "type": {
+          "const": "LineString"
+        },
+        "coordinates": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "$ref": "common.schema.json#/$defs/lon"
+              },
+              {
+                "$ref": "common.schema.json#/$defs/lat"
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/sourceRef"
+      }
+    }
+  },
+  "additionalProperties": false
+}

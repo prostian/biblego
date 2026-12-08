@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://biblego.info/schema/polity.schema.json",
+  "title": "Politische Einheit in einer Zeitscheibe (FR-31)",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "kind",
+    "confidence",
+    "geometry",
+    "sources"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "name": {
+      "$ref": "common.schema.json#/$defs/i18nText"
+    },
+    "kind": {
+      "enum": [
+        "empire",
+        "kingdom",
+        "province",
+        "city-state",
+        "tribal-area",
+        "influence"
+      ]
+    },
+    "confidence": {
+      "enum": [
+        "attested",
+        "reconstructed",
+        "schematic"
+      ]
+    },
+    "geometry": {
+      "type": "object",
+      "required": [
+        "type",
+        "coordinates"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "Polygon",
+            "MultiPolygon"
+          ]
+        },
+        "coordinates": {
+          "type": "array"
+        }
+      }
+    },
+    "label_point": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "$ref": "common.schema.json#/$defs/lon"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/lat"
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "style_group": {
+      "type": "string",
+      "description": "Gleiche Einheit über Zeitscheiben hinweg gleich gefärbt, z. B. 'assyrien'"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "common.schema.json#/$defs/sourceRef"
+      }
+    },
+    "legacy_id": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

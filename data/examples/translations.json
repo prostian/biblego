@@ -1,0 +1,40 @@
+[
+  {
+    "id": "elb1905",
+    "name": "Elberfelder 1905",
+    "year": 1905,
+    "source_id": "elberfelder-1905",
+    "coverage": [
+      "gen",
+      "2koen"
+    ],
+    "versification": "masoretic"
+  },
+  {
+    "id": "allioli1914",
+    "name": "Allioli/Arndt 1914",
+    "year": 1914,
+    "source_id": "allioli-arndt-1914",
+    "coverage": [
+      "tob"
+    ],
+    "partial_coverage": [
+      {
+        "book": "dan",
+        "refs": [
+          {
+            "book": "dan",
+            "chapter": 13,
+            "versification": "vulgate"
+          },
+          {
+            "book": "dan",
+            "chapter": 14,
+            "versification": "vulgate"
+          }
+        ]
+      }
+    ],
+    "versification": "vulgate"
+  }
+]

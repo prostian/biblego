@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://biblego.info/schema/book.schema.json",
+  "title": "Buch (FR-06, FR-25)",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "abbr",
+    "testament",
+    "canonical_order",
+    "chapters",
+    "deuterocanonical",
+    "overlay",
+    "time_span"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "name": {
+      "$ref": "common.schema.json#/$defs/i18nText"
+    },
+    "alt_names": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "abbr": {
+      "type": "string",
+      "description": "Deutsche Abkürzung, z. B. '1Mo'"
+    },
+    "testament": {
+      "enum": [
+        "at",
+        "nt"
+      ]
+    },
+    "section": {
+      "type": "string"
+    },
+    "canonical_order": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 73,
+      "description": "Reihenfolge im katholischen Kanon (73 Bücher)"
+    },
+    "chapters": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "deuterocanonical": {
+      "type": "boolean"
+    },
+    "translation": {
+      "$ref": "common.schema.json#/$defs/id",
+      "description": "Übersetzung des Volltexts (FR-40/FR-44)"
+    },
+    "overlay": {
+      "type": "boolean",
+      "description": "false für Bücher ohne bestimmbaren Ort/Zeit (z. B. Hiob)"
+    },
+    "time_span": {
+      "oneOf": [
+        {
+          "$ref": "common.schema.json#/$defs/dateSpan"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Zeitspanne für die Buchansicht (FR-25); null = zeitlich nicht einzuordnen"
+    },
+    "legacy_id": {
+      "type": "string",
+      "description": "ID in bibleland (FR-54)"
+    }
+  },
+  "additionalProperties": false
+}

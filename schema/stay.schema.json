@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://biblego.info/schema/stay.schema.json",
+  "title": "Aufenthalt (FR-09)",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "place_id",
+    "start_event"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "title": {
+      "$ref": "common.schema.json#/$defs/i18nText"
+    },
+    "person_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/id"
+      }
+    },
+    "place_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "start_event": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "end_event": {
+      "oneOf": [
+        {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "null = bis Buchende"
+    },
+    "continues_in": {
+      "oneOf": [
+        {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Buch, in dem der Aufenthalt fortgesetzt wird"
+    }
+  },
+  "additionalProperties": false
+}

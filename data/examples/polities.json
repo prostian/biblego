@@ -1,0 +1,102 @@
+[
+  {
+    "id": "assyrien-720",
+    "name": {
+      "de": "Assyrisches Reich"
+    },
+    "kind": "empire",
+    "confidence": "schematic",
+    "style_group": "assyrien",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            35.7,
+            36.9
+          ],
+          [
+            43.5,
+            37.5
+          ],
+          [
+            45.5,
+            33.0
+          ],
+          [
+            47.5,
+            30.5
+          ],
+          [
+            44.0,
+            31.5
+          ],
+          [
+            38.5,
+            34.0
+          ],
+          [
+            35.0,
+            33.0
+          ],
+          [
+            35.7,
+            36.9
+          ]
+        ]
+      ]
+    },
+    "label_point": [
+      41.5,
+      35.0
+    ],
+    "sources": [
+      {
+        "type": "own",
+        "note": "Schematisch, aus bibleland übernommen (KI-erstellt, ungeprüft)"
+      }
+    ]
+  },
+  {
+    "id": "juda-720",
+    "name": {
+      "de": "Juda"
+    },
+    "kind": "kingdom",
+    "confidence": "schematic",
+    "style_group": "juda",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            34.6,
+            31.9
+          ],
+          [
+            35.5,
+            31.9
+          ],
+          [
+            35.5,
+            30.9
+          ],
+          [
+            34.6,
+            31.1
+          ],
+          [
+            34.6,
+            31.9
+          ]
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "type": "own",
+        "note": "Schematisch, aus bibleland übernommen (KI-erstellt, ungeprüft)"
+      }
+    ]
+  }
+]
