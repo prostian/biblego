@@ -1,5 +1,38 @@
 [
   {
+    "id": "turmbau-zu-babel",
+    "title": {
+      "de": "Turmbau zu Babel"
+    },
+    "refs": [
+      {
+        "book": "gen",
+        "chapter": 11,
+        "verse_from": 1,
+        "verse_to": 9
+      }
+    ],
+    "key_verse": {
+      "book": "gen",
+      "chapter": 11,
+      "verse_from": 9
+    },
+    "primary_book": "gen",
+    "category": "gruendung-zerstoerung",
+    "kind": "narrative",
+    "date": {
+      "earliest": -2150,
+      "latest": -2101,
+      "precision": "symbolic",
+      "display": {
+        "de": "symbolisch, vor Abraham"
+      }
+    },
+    "place_id": "babel",
+    "place_origin": "explicit",
+    "story_id": "urgeschichte"
+  },
+  {
     "id": "terach-auszug-ur",
     "title": {
       "de": "Terach zieht mit Abram aus Ur"

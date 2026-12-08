@@ -54,8 +54,10 @@
             "generation",
             "century",
             "era",
+            "symbolic",
             "undatable"
-          ]
+          ],
+          "description": "symbolic = nur zur Einordnung in die Timeline gesetzt, nicht historisch datiert (Urgeschichte Gen 1–11, FR-03). In der UI als „symbolisch“ zu kennzeichnen."
         },
         "display": {
           "$ref": "#/$defs/i18nText"

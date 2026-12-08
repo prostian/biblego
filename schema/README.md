@@ -27,7 +27,7 @@ Beispieldaten, die gegen alle Schemata validieren: `data/examples/`.
 - **IDs** sind kleingeschriebene Slugs (`fall-samarias`) und ändern sich nie.
 - **Deutsch ist Pflicht** in jedem Anzeigetext und nur in **lateinischer Schrift** zulässig (FR-17). Hebräisch, Griechisch, Arabisch werden abgelehnt.
 - **Jahre** ohne Jahr 0: `-1` = 1 v. Chr., `1` = 1 n. Chr.
-- **Zeitangaben sind Spannen** (`earliest`/`latest`) mit `precision`. `undatable` hat keine Jahre (Gen 1–11). Schema: `katholisch`.
+- **Zeitangaben sind Spannen** (`earliest`/`latest`) mit `precision`. `undatable` hat keine Jahre. Gen 1–11 ist `symbolic`: Jahre nur zur Einordnung in die Timeline, in der UI als „symbolisch“ gekennzeichnet. Schema: `katholisch`.
 - **Orte** haben Kandidaten mit Beleg; `unknown` hat keine Koordinate (kein Platzhalter 0/0).
 - **Ereignis mit `place_origin: explicit`** braucht einen Ort. Geerbte Orte werden **berechnet**, nicht gespeichert (FR-04).
 - **Parallelberichte** sind ein Ereignis mit mehreren `refs`.
@@ -38,7 +38,7 @@ Beispieldaten, die gegen alle Schemata validieren: `data/examples/`.
 
 1. **Referenzen:** jede `place_id`, `story_id`, `stay_id`, `map_state_id`, `person_ids`, `primary_book`, `refs[].book`, `event_ids`, `polity_ids`, `route_id`, `start_event`, `end_event`, `valid_from_event`, `translation`, `source_id`, `dataset` existiert.
 2. **Spannen:** `earliest <= latest`.
-3. **Katholische Ankerpunkte (FR-03):** Ereignisse der Abrahamsgeschichte liegen im 21.–20. Jh. v. Chr., der Auszug im 13. Jh. v. Chr., die Salbung Davids um 1000 v. Chr.; Gen 1–11 ist `undatable`. Kein Ereignis widerspricht der Reihenfolge Abraham → Auszug → David.
+3. **Katholische Ankerpunkte (FR-03):** Ereignisse der Abrahamsgeschichte liegen im 21.–20. Jh. v. Chr., der Auszug im 13. Jh. v. Chr., die Salbung Davids um 1000 v. Chr.; Gen 1–11 ist `symbolic` und liegt zwischen 2200 und 2101 v. Chr., also vor dem ersten Abraham-Ereignis. Kein Ereignis widerspricht der Reihenfolge Abraham → Auszug → David.
 4. **Bibelstellen** liegen innerhalb der Kapitelzahl des Buchs; `vulgate`-Zählung nur in Bereichen, die eine Übersetzung mit `partial_coverage` abdeckt.
 5. **Schlüsselvers:** `key_verse` liegt innerhalb einer der `refs` des Ereignisses.
 6. **Erzählstränge:** jedes Ereignis gehört zu genau einem primären Strang (`story_id`) und steht in dessen `event_ids`.

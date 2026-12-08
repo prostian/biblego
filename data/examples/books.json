@@ -16,9 +16,11 @@
     "translation": "elb1905",
     "overlay": true,
     "time_span": {
-      "precision": "undatable",
+      "earliest": -2200,
+      "latest": -1550,
+      "precision": "era",
       "display": {
-        "de": "Urgeschichte undatiert; Vätergeschichte ca. 21.–16. Jh. v. Chr."
+        "de": "Urgeschichte symbolisch ab ca. 2200 v. Chr.; Vätergeschichte ca. 21.–16. Jh. v. Chr."
       }
     },
     "legacy_id": "gen"

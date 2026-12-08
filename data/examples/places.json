@@ -184,5 +184,37 @@
     "type": "city",
     "confidence": "unknown",
     "candidates": []
+  },
+  {
+    "id": "babel",
+    "name": {
+      "de": "Babel"
+    },
+    "aliases": [
+      "Babylon"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "babylon-ruinen",
+    "candidates": [
+      {
+        "id": "babylon-ruinen",
+        "lat": 32.5363,
+        "lon": 44.4209,
+        "confidence": "probable",
+        "label": {
+          "de": "Ruinen von Babylon (Irak)"
+        },
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Irak"
+    }
   }
 ]
