@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| **Version** | 0.4 (Entwurf) |
+| **Version** | 0.5 (Entwurf) |
 | **Datum** | 2026-12-08 |
 | **Repository** | https://github.com/prostian/biblego |
 | **Stakeholder / Product Owner** | Markus |
-| **Status** | Zielgruppe, Datierung, Overlay-Umfang, Basiskarte und Lizenzgrundsatz festgelegt. Offen: E-10, E-11, E-05/Abdeckung Overlay (siehe §7). |
+| **Status** | Zielgruppe, Datierung, Overlay-Umfang, Basiskarte und Lizenzgrundsatz festgelegt. Offen: E-10, E-05/Abdeckung Overlay, E-18 Pilotumfang, Bestätigung FR-04-Anpassung (siehe §7). |
 
 ---
 
@@ -16,7 +16,7 @@ Eine Website, die eine Weltkarte zeigt und darauf markiert, **wo laut biblischer
 
 **Leitprinzipien aus der Stakeholder-Vorgabe:**
 
-1. **Mobile first** – nicht „responsiv auch auf dem Handy", sondern vom Handy aus entworfen.
+1. **Mobile first** – nicht „responsiv auch auf dem Handy", sondern vom Handy aus entworfen. Hauptnutzung erfolgt am Handy. Mobile first ist **Abnahmeregel für jedes Feature** (NFR-08): zuerst für 360 px entworfen, bei 320 px voll bedienbar, einhändig, ohne Hover, auf echten Geräten getestet.
 2. **„Laut Erzählung"** – die Website gibt wieder, was der Text sagt, und markiert, wo das historisch unsicher oder umstritten ist. Sie entscheidet keine Streitfragen stillschweigend.
 3. **Freie Daten** – alle verwendeten Daten (Bibeltext, Karte, Orte, Grenzen) sind frei verwendbar; nichts Kommerzielles, nichts mit Nutzungsbeschränkung (NFR-07).
 4. **Lesbar auf Deutsch** – alle Kartenbeschriftungen deutsch und in lateinischer Schrift (FR-17).
@@ -30,6 +30,12 @@ Eine Website, die eine Weltkarte zeigt und darauf markiert, **wo laut biblischer
 Folgen für die Anforderungen:
 - Die Nutzer kennen die Erzählungen. Die Seite muss sie nicht nacherzählen, sondern **verorten**: wo, wann, unter welcher Herrschaft
 - Einstieg über bekannte Erzählungen und Bibelstellen ist wichtiger als ein geführter Rundgang (FR-16 Suche gewinnt an Gewicht)
+
+**Hauptnutzungen (entschieden):**
+1. **Erzählung verfolgen** – Reise Abrahams, Reisen des Paulus, Feldzüge (FR-08 Erzählstränge, FR-07 Routen)
+2. **Nachschlagen** – wo fand ein Ereignis statt, und wie sahen die Grenzen damals aus? Wichtigster Anwendungsfall: **die Königebücher** mit ihren vielen Kriegen und Grenzänderungen
+
+**Startansicht (entschieden):** Karte mit allen Ereignissen. Buchauswahl oder Einstiegserzählung als Startseite sind vorerst ausgeschlossen.
 - Hauptgerät ist das Handy, typischer Moment: beim oder nach dem Lesen nachschlagen
 - Keine Anmeldung, keine Hürde
 - Fachwissenschaftliche Tiefe (Quellenapparat, Alternativlokalisierungen) bleibt verfügbar, ist aber nicht der Vordergrund
@@ -66,20 +72,21 @@ Datenhaltung statisch, keine Serverlogik (siehe NFR-06).
 
 | ID | Anforderung | MVP |
 |---|---|---|
-| FR-01 | Ereignis-Entität definieren (Schema als einzige Wahrheitsquelle) | ja |
+| FR-01 | Ereignis-Entität — **entschieden: nur Schlüsselereignisse** (Ortswechsel, Schlacht, Herrschaftswechsel), nicht jede Erzähleinheit | ja |
 | FR-02 | Ort-Entität mit Alias- und Unsicherheitsmodell (mehrere Koordinaten-Kandidaten je Ort) | ja |
 | FR-03 | Datierungsmodell — **entschieden: immer Spanne, katholische Chronologie** (Ankerpunkte Martyrologium Romanum) | ja |
-| FR-04 | Ortsvererbung für Erzählungen ohne Ortsangabe — **entschieden: Variante B** (Perikope + Buchende) | ja |
+| FR-04 | Ortsvererbung — Abbruch am **Ende des Erzählstrangs** oder Buchende (angepasst, Bestätigung offen) | ja |
 | FR-05 | Quellen- und Belegmodell | – |
 | FR-06 | Kanon-Umfang und Buchregister — **entschieden: katholisch, 73 Bücher** | ja |
-| FR-07 | Reiserouten als Geometrie | – |
+| FR-07 | Reiserouten und Feldzüge als Geometrie, mit Richtung | ja |
+| FR-08 | **Erzählstränge verfolgen** (Folge-Modus mit Vor/Zurück, Overlay wechselt mit) | ja |
 
 ### 4.2 Interaktive Karte
 
 | ID | Anforderung | MVP |
 |---|---|---|
 | FR-10 | Kartenstack und Kartengrundlage festlegen | ja |
-| FR-11 | Mobile-first Grundlayout (Karte vollflächig, Bottom Sheet dreistufig) | ja |
+| FR-11 | Mobile-first Grundlayout; **Startansicht = Karte mit allen Ereignissen** | ja |
 | FR-12 | Marker, Clustering und Darstellung bei vielen Ereignissen | ja |
 | FR-13 | Ereignis-Detailansicht | ja |
 | FR-14 | Unsicherheit visuell kennzeichnen | – |
@@ -102,7 +109,7 @@ Datenhaltung statisch, keine Serverlogik (siehe NFR-06).
 | ID | Anforderung | MVP |
 |---|---|---|
 | FR-30 | Datenquelle für historische Grenzen evaluieren (**kritischer Pfad**) | ja |
-| FR-31 | Zeitscheiben-Modell für politische Einheiten, deutsche Namen Pflicht | ja |
+| FR-31 | Zeitscheiben-Modell, deutsche Namen Pflicht; **ereignisgenaue Grenzzustände für die Königszeit** | ja |
 | FR-32 | Overlay-Rendering, Legende und Transparenz | ja |
 | FR-33 | Overlay an Erzählung und Timeline koppeln | ja |
 
@@ -137,6 +144,7 @@ Datenhaltung statisch, keine Serverlogik (siehe NFR-06).
 | NFR-04 | Schlechte Verbindung | Geladene Daten bleiben nutzbar; keine weiße Seite bei fehlenden Tiles |
 | NFR-05 | Mehrsprachigkeit | Datenmodell i18n-fähig von Anfang an; UI Deutsch zuerst |
 | NFR-06 | Hosting | Statisch über CDN, kein Backend; Deploy bei Push auf `main` |
+| NFR-08 | Mobile first als Abnahmeregel | Definition of Done für jedes UI-Issue; Referenzgeräte; CI testet mobil als Standard |
 | NFR-07 | Lizenzpolitik | Alle Daten kostenlos und rechtmäßig nutzbar; NC zulässig, solange die Seite nicht-kommerziell bleibt; nichts Kostenpflichtiges; Quellenseite in der App; CI prüft Lizenz je Datei |
 
 ---
@@ -153,7 +161,7 @@ Datenhaltung statisch, keine Serverlogik (siehe NFR-06).
   "refs": [{ "book": "gen", "chapter": 12, "verse_from": 1, "verse_to": 9 }],
   "book": "gen",
   "narrative_order": 120,
-  "pericope_id": "gen-12-01-09-berufung-abrams",
+  "story_id": "reise-abrahams",
   "place_id": "sichem",
   "place_origin": "explicit",          // explicit | inherited | unknown
   "inherit_confidence": null,          // nur bei place_origin = inherited
@@ -205,22 +213,33 @@ Datenhaltung statisch, keine Serverlogik (siehe NFR-06).
 }
 ```
 
-### 6.4 Regel: Ortsvererbung (FR-04)
+### 6.4 Erzählstrang (`story`)
 
-**Entschieden: Variante B** – Abbruch an Perikopengrenze und Buchende, *nicht* am Kapitelende.
+```jsonc
+{
+  "id": "paulus-1-missionsreise",
+  "title": { "de": "Erste Missionsreise des Paulus" },
+  "kind": "journey",            // journey | campaign | life | episode
+  "event_ids": ["..."],
+  "route_id": "route-paulus-1",
+  "books": ["act"]
+}
+```
+
+### 6.5 Regel: Ortsvererbung (FR-04)
 
 1. Explizit genannter Ort → `place_origin = explicit`
-2. Kein Ort → erbt vom vorhergehenden Ereignis in `narrative_order` → `place_origin = inherited`
+2. Kein Ort → erbt vom vorhergehenden Ereignis desselben Erzählstrangs → `place_origin = inherited`
 3. Vererbung endet beim nächsten expliziten Ort
-4. Vererbung endet an **Perikopengrenze** und **Buchende**
-5. Kein Vorgänger innerhalb derselben Perikope → `place_origin = unknown`
-6. Eine Kapitelgrenze beendet die Vererbung **nicht**, senkt aber `inherit_confidence` um eine Stufe
+4. Vererbung endet am **Ende des Erzählstrangs** und am **Buchende** (angepasst, weil Perikopen nicht mehr flächendeckend erfasst werden; Bestätigung offen)
+5. Kein Vorgänger → `place_origin = unknown`
+6. Eine Kapitelgrenze beendet die Vererbung nicht, senkt aber `inherit_confidence`
 
-Begründung für den Abbruch an der Perikope statt am Kapitel: Kapitel- und Verseinteilungen sind mittelalterliche Hinzufügungen und folgen nicht dem Erzählfluss. Durchgehende Erzählungen über Kapitelgrenzen – Josefsgeschichte (Gen 39–41), Passionserzählung, Seereise nach Rom (Apg 27–28) – wären sonst fälschlich als „Ort unbekannt" abgebrochen.
+Die Vererbung ist als **Funktion über die Daten** implementiert, nicht als eingetragener Wert.
 
-Die Vererbung ist als **Funktion über die Daten** zu implementieren, nicht als manuell eingetragener Wert – sonst ist sie bei Datenkorrekturen inkonsistent.
+### 6.6 Erfassungsregel für Schlüsselereignisse
 
-> **Folge:** Das Ereignis braucht ein Pflichtfeld `pericope_id`. Perikopen sind Erzählabschnitte und **nicht** aus Kapitel/Vers ableitbar – die Einteilung ist eine eigene Datenquelle (offen, E-11).
+Aufgenommen wird ein Ereignis, wenn mindestens eines zutrifft: eine Hauptperson wechselt den Ort · ein politisches oder militärisches Ereignis verändert Herrschaft oder Grenzen · das Ereignis ist allgemein bekannt und ortsgebunden. Reden, Gleichnisse, Genealogien und Gesetzestexte ohne geografische Bedeutung werden nicht erfasst.
 
 ---
 
@@ -231,7 +250,10 @@ Die Vererbung ist als **Funktion über die Daten** zu implementieren, nicht als 
 | ID | Thema | Entscheidung |
 |---|---|---|
 | **E-01** | Bibelübersetzung (FR-40) | **Elberfelder 1905 (unrevidiert)**, Public Domain, maschinenlesbar über eBible.org (`deuelo`). Kriterium war Lizenzfreiheit. Zwei bewusst akzeptierte Folgen: die Elberfelder stammt aus der Brüderbewegung und ist damit ebenfalls protestantisch (ursprüngliche Vorgabe „keine protestantische Übersetzung" aufgegeben); sie umfasst nur 66 Bücher → E-10. Achtung: nur die **unrevidierte** Fassung ist gemeinfrei, die Revidierte Elberfelder (1985/2006) ist geschützt |
-| **E-02** | Abbruchregel Ortsvererbung (FR-04) | **Variante B**: Perikopengrenze + Buchende; Kapitelgrenze senkt nur die Sicherheit |
+| **E-02** | Abbruchregel Ortsvererbung (FR-04) | Ursprünglich Variante B (Perikope). **Angepasst:** Ende des Erzählstrangs oder Buchende; Kapitelgrenze senkt nur die Sicherheit (Bestätigung offen) |
+| **E-19** | Granularität (FR-01) | **Schlüsselereignisse**, nicht jede Erzähleinheit |
+| **E-20** | Startansicht (FR-11) | **Karte mit allen Ereignissen** |
+| **E-21** | Mobile first (NFR-08) | **Abnahmeregel für jedes Feature** |
 | **E-03** | Kanon-Umfang (FR-06) | **Katholisch, 73 Bücher** |
 | **E-07** | Filtersemantik (FR-20) | **Annahme bestätigt (implizit): Einschluss** – ausgewählte Bücher werden angezeigt. Bei Widerspruch bitte melden |
 | **E-04** | Datierung (FR-03) | **Immer Spanne; katholische Chronologie.** Ankerpunkte aus der Weihnachtsverkündigung des Martyrologium Romanum (aktuelle Fassung): Urgeschichte undatierbar, Abraham 21. Jh. v. Chr., Auszug 13. Jh. v. Chr., David um 1000 v. Chr. Dazwischen Spannen der katholischen Bibelwissenschaft mit Einzelbeleg (Annahme) |
@@ -246,9 +268,8 @@ Die Vererbung ist als **Funktion über die Daten** zu implementieren, nicht als 
 | ID | Thema | Blockiert | Optionen |
 |---|---|---|---|
 | **E-10** | **Textquelle deuterokanonische Bücher** (FR-44) – neuer Blocker aus E-01 + E-03: 73 Bücher beschlossen, Übersetzung deckt 66 ab | FR-41, FR-42, MVP | (A) Hybrid Elberfelder 1905 + Allioli/Arndt 1914 · (B) durchgehend Allioli/Arndt · (C) MVP: nur Referenz + Link (FR-43), Empfehlung · (D) Luther-Apokryphen |
-| **E-11** | Quelle der Perikopen-Einteilung (FR-04) | FR-50 | etablierte freie Gliederung übernehmen · eigene Einteilung im Pilotdatensatz |
+| **E-18** | **Pilotumfang** (FR-50): Königebücher sind der wichtigste Overlay-Fall, fehlen aber im bisherigen Pilot | MVP | A: 1/2 Könige + Apg (Empfehlung) · B: Gen + Kön + Apg · C: Gen + Apg |
 | **E-05** | Grenzdatenquelle (FR-30) – **jetzt kritischer Pfad**, Abdeckung für Pilotbücher unklar | FR-31, FR-32, MVP | Cliopatria (CC BY-SA, empfohlen) · historical-basemaps (GPL-3.0) · OpenHistoricalMap · Euratlas (kommerziell) |
-| **E-06** | Pilotumfang (FR-50) | – | 1. Mose + Apostelgeschichte (Vorschlag) oder andere Bücher |
 | **E-09** | Weitere Sprachen (NFR-05) | Datenmodell | nur Deutsch · + Englisch · + nicht-lateinische Schriften |
 
 ---
@@ -273,9 +294,9 @@ Siehe Issue DOC-01. Entwurf – nicht im Scope:
 
 ## 9. MVP-Abgrenzung
 
-**Ziel des MVP:** ein belastbarer Durchstich über zwei Bücher (1. Mose, Apostelgeschichte), der jede Mechanik des Datenmodells **einschließlich Grenzen-Overlay** mindestens einmal durchläuft.
+**Ziel des MVP:** ein belastbarer Durchstich über zwei bis drei Bücher (Umfang offen, E-18), der jede Mechanik **einschließlich Grenzen-Overlay und Erzählsträngen** mindestens einmal durchläuft.
 
-Enthalten: FR-01 bis FR-04, FR-06, FR-10 bis FR-13, FR-17, FR-20 bis FR-22, **FR-30 bis FR-33**, FR-40, FR-42, FR-43, FR-44, FR-50, NFR-01, NFR-07.
+Enthalten: FR-01 bis FR-04, FR-06 bis FR-08, FR-10 bis FR-13, FR-17, FR-20 bis FR-22, **FR-30 bis FR-33**, FR-40, FR-42, FR-43, FR-44, FR-50, NFR-01, NFR-07, NFR-08.
 
 **Reihenfolge-Empfehlung:** Zuerst die Abdeckungsprüfung der Grenzdaten für beide Pilotbücher (FR-30). Erst wenn klar ist, wie viel selbst gezeichnet werden muss, ist der MVP-Aufwand schätzbar.
 
@@ -304,5 +325,6 @@ Enthalten: FR-01 bis FR-04, FR-06, FR-10 bis FR-13, FR-17, FR-20 bis FR-22, **FR
 |---|---|---|
 | 0.1 | 2026-12-08 | Erstentwurf aus der ersten Anforderungsrunde; 45 Backlog-Items abgeleitet |
 | 0.2 | 2026-12-08 | Entscheidungen E-01 (Elberfelder 1905), E-02 (Variante B), E-03 (katholisch 73) eingearbeitet; FR-44 neu als Blocker; Ereignis-Schema um `pericope_id` und `inherit_confidence` erweitert; 46 Backlog-Items |
+| 0.5 | 2026-12-08 | Mobile first als Abnahmeregel (NFR-08, #50); Erzählstränge (FR-08, #51); Startansicht; Granularität Schlüsselereignisse; Routen ins MVP; Königszeit als Overlay-Schwerpunkt; FR-04 an Erzählstränge angepasst; Pilotumfang zur Entscheidung |
 | 0.4 | 2026-12-08 | Lizenzpolitik festgelegt (kostenlos und rechtmäßig, NC zulässig); Basiskarte Eurostat GISCO, EU-Sicht auf Grenzen; Chronologie katholisch statt orthodox |
 | 0.3 | 2026-12-08 | Zielgruppe festgelegt; Datierung = Spanne, orthodoxe Chronologie; Grenzen-Overlay ins MVP; FR-17 Basiskarte (deutsch, lateinisch) neu (#48); NFR-07 Lizenzpolitik neu (#49); neue offene Punkte E-12, E-13, E-16 |
