@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | **1.0 – Basis für die Umsetzung** |
+| **Version** | **1.1 – Basis für die Umsetzung** |
 | **Datum** | 2026-12-08 |
 | **Repository** | https://github.com/prostian/biblego |
 | **Stakeholder / Product Owner** | Markus |
@@ -100,6 +100,7 @@ Meilensteine: **M0** Gerüst · **M1** Karte und Daten · **M2** Navigation · *
 | FR-15 | #20 | Deutsche URL-Pfade; alte bibleland-Links liefern nie 404 | M1 |
 | FR-18 | #55 | Ereigniskategorien mit Symbolen wie im Mock-up | M1 |
 | FR-16 | #21 | Suche | Später |
+| FR-19 | #68 | Link-Vorschau beim Teilen, eigene Seiten je Ereignis | Später |
 
 ### 4.3 Timeline und Buchfilter (Epic #3)
 
@@ -151,7 +152,7 @@ Kein griechischer oder hebräischer Originaltext und keine zusätzliche Wort-fü
 
 | ID | Issue | Inhalt | Meilenstein |
 |---|---|---|---|
-| NFR-08 | #50 | **Mobile first als Abnahmeregel**; Referenzgeräte **Galaxy S21 und iPhone 12** (Untergrenze) | M0 |
+| NFR-08 | #50 | **Mobile first als Abnahmeregel**; Referenzgeräte **Galaxy S25 und iPhone 15+**; Abnahme durch den Stakeholder je Meilenstein | M0 |
 | NFR-09 | #57 | Wartbarkeit und **Clean Code**: Vue mit `<script setup>`, kein globaler Store, Feature-Module, Lint-Grenzen, `knip` | M0 |
 | NFR-07 | #49 | Lizenzen: kostenlos und rechtmäßig; Seite bleibt nicht-kommerziell | M0 |
 | NFR-06 | #45 | IONOS Deploy Now, Workflows und `.htaccess` aus bibleland; Staging dev.biblego.info | M0 |
@@ -215,7 +216,10 @@ Verbindlich: **`schema/`** (JSON Schema Draft 2020-12) mit `schema/README.md`. B
 | Statistik | IONOS-Besucherstatistik, kein Code |
 | Hosting | IONOS Deploy Now, Workflow aus bibleland |
 | Technik | Vue 3 + Vite + TypeScript, MapLibre GL JS 6 (ADR 0001) |
-| Referenzgeräte | Samsung Galaxy S21 und iPhone 12 (Untergrenze) |
+| Referenzgeräte | Samsung Galaxy S25 und iPhone 15 oder neuer; andere Modelle ohne Zusage |
+| Abnahme | Stakeholder testet am Ende jedes Meilensteins auf dev.biblego.info mit beiden Geräten |
+| Link-Vorschau / Suchmaschinen-Seiten | später (#68) |
+| „Fehler melden" | nicht vorgesehen |
 | Wissensnetz, Personenseiten | später |
 
 ### Noch zu klären (blockiert nicht den Start)
@@ -231,7 +235,7 @@ Verbindlich: **`schema/`** (JSON Schema Draft 2020-12) mit `schema/README.md`. B
 
 ## 8. Nicht im ersten Release
 
-Siehe `docs/scope.md` (DOC-01, #46). Kurz: Suche, Erzählreihenfolge-Modus, eigene Listenansicht, Erfassung ohne Code, Personenseiten, Wissensnetz, Offline-Komplettdownload, weitere Sprachen. Nicht vorgesehen: Nutzerkonten, Kommentare, Deutungen, Urtext, App-Store-Apps, Werbung, Tracking.
+Siehe `docs/scope.md` (DOC-01, #46). Kurz: Suche, Link-Vorschau beim Teilen, Erzählreihenfolge-Modus, eigene Listenansicht, Erfassung ohne Code, Personenseiten, Wissensnetz, Offline-Komplettdownload, weitere Sprachen. Nicht vorgesehen: Nutzerkonten, Kommentare, „Fehler melden", Deutungen, Urtext, App-Store-Apps, Werbung, Tracking.
 
 ---
 
@@ -256,4 +260,5 @@ Siehe `docs/scope.md` (DOC-01, #46). Kurz: Suche, Erzählreihenfolge-Modus, eige
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1–0.15 | 2026-12-08 | Erarbeitung in Abstimmungsrunden mit dem Stakeholder: Ziel, Zielgruppe, Kanon, Übersetzung, Datierung, Ortsvererbung, Overlay, Basiskarte, Lizenzen, Recht, Offline, Hosting, Nachfolge von bibleland, Datenmodell (PR #58), Architektur (ADR 0001, Vue 3) |
-| **1.0** | 2026-12-08 | Bereinigte Fassung als Basis für die Umsetzung: alle Annahmen bestätigt, alle Issues auf Endstand konsolidiert, Meilensteine M0–M4 und „Später" zugeordnet, überholte Varianten entfernt (FR-43 und FR-53 entfallen, FR-60 ohne Code), R-01 (#66) ergänzt |
+| **1.1** | 2026-12-08 | Referenzgeräte Galaxy S25 und iPhone 15+; Abnahme je Meilenstein durch den Stakeholder; Link-Vorschau später (#68); keine Fehlermeldefunktion |
+| 1.0 | 2026-12-08 | Bereinigte Fassung als Basis für die Umsetzung: alle Annahmen bestätigt, alle Issues auf Endstand konsolidiert, Meilensteine M0–M4 und „Später" zugeordnet, überholte Varianten entfernt (FR-43 und FR-53 entfallen, FR-60 ohne Code), R-01 (#66) ergänzt |
