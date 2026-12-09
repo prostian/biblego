@@ -36,6 +36,7 @@ Umgesetzt wird **ausschließlich Issue für Issue**, in der festgelegten Reihenf
 6. **Keine Anfragen an fremde Server** (NFR-11). Schriften, Kacheln, Relief, Symbole und Bibeltext kommen von biblego.info. Keine Cookies, kein Cookie-Banner.
 7. **Gestaltung: klassischer Bibelatlas** (NFR-10): Papierton, Schummerung, Serifenschrift für Karte und Überschriften. Lesbarkeit geht vor Anmutung.
 8. **URL-Pfade auf Deutsch**: `/ereignis/<id>`, `/ort/<id>`, `/buch/<id>`, `/erzaehlung/<id>`. Alte bibleland-Pfade dürfen nie 404 liefern (FR-15).
+9. **Anrede: Die Seite duzt.** Wo es ohne Anrede kürzer geht („Ort wählen“), ohne Anrede.
 
 ## Inhalte erstellen (FR-55)
 
