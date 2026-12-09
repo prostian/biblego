@@ -14,6 +14,7 @@
     "canonical_order": 1,
     "chapters": 50,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "gen"
   },
@@ -32,6 +33,7 @@
     "canonical_order": 2,
     "chapters": 40,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "ex"
   },
@@ -50,6 +52,7 @@
     "canonical_order": 3,
     "chapters": 27,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "lev"
   },
@@ -68,6 +71,7 @@
     "canonical_order": 4,
     "chapters": 36,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "num"
   },
@@ -86,6 +90,7 @@
     "canonical_order": 5,
     "chapters": 34,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "dtn"
   },
@@ -99,6 +104,7 @@
     "canonical_order": 6,
     "chapters": 24,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "jos"
   },
@@ -112,6 +118,7 @@
     "canonical_order": 7,
     "chapters": 21,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "ri"
   },
@@ -128,6 +135,7 @@
     "canonical_order": 8,
     "chapters": 4,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "rut"
   },
@@ -141,6 +149,7 @@
     "canonical_order": 9,
     "chapters": 31,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "1sam"
   },
@@ -154,6 +163,7 @@
     "canonical_order": 10,
     "chapters": 24,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "2sam"
   },
@@ -167,6 +177,7 @@
     "canonical_order": 11,
     "chapters": 22,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "1koen"
   },
@@ -180,6 +191,7 @@
     "canonical_order": 12,
     "chapters": 25,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "2koen"
   },
@@ -196,6 +208,7 @@
     "canonical_order": 13,
     "chapters": 29,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "1chr"
   },
@@ -212,6 +225,7 @@
     "canonical_order": 14,
     "chapters": 36,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "2chr"
   },
@@ -225,6 +239,7 @@
     "canonical_order": 15,
     "chapters": 10,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "esr"
   },
@@ -238,6 +253,7 @@
     "canonical_order": 16,
     "chapters": 13,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "neh"
   },
@@ -284,6 +300,7 @@
     "canonical_order": 19,
     "chapters": 16,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "est"
   },
@@ -333,6 +350,7 @@
     "canonical_order": 22,
     "chapters": 42,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": false,
     "legacy_id": "hiob"
   },
@@ -349,6 +367,7 @@
     "canonical_order": 23,
     "chapters": 150,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": false,
     "legacy_id": "ps"
   },
@@ -366,6 +385,7 @@
     "canonical_order": 24,
     "chapters": 31,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": false,
     "legacy_id": "spr"
   },
@@ -384,6 +404,7 @@
     "canonical_order": 25,
     "chapters": 12,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": false,
     "legacy_id": "pred"
   },
@@ -401,6 +422,7 @@
     "canonical_order": 26,
     "chapters": 8,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": false,
     "legacy_id": "hld"
   },
@@ -446,6 +468,7 @@
     "canonical_order": 29,
     "chapters": 66,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "jes"
   },
@@ -459,6 +482,7 @@
     "canonical_order": 30,
     "chapters": 52,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "jer"
   },
@@ -475,6 +499,7 @@
     "canonical_order": 31,
     "chapters": 5,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": false,
     "legacy_id": "klgl"
   },
@@ -507,6 +532,7 @@
     "canonical_order": 33,
     "chapters": 48,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "hes"
   },
@@ -520,6 +546,7 @@
     "canonical_order": 34,
     "chapters": 14,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "dan"
   },
@@ -533,6 +560,7 @@
     "canonical_order": 35,
     "chapters": 14,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "hos"
   },
@@ -546,6 +574,7 @@
     "canonical_order": 36,
     "chapters": 3,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "joel"
   },
@@ -559,6 +588,7 @@
     "canonical_order": 37,
     "chapters": 9,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "am"
   },
@@ -572,6 +602,7 @@
     "canonical_order": 38,
     "chapters": 1,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "obd"
   },
@@ -585,6 +616,7 @@
     "canonical_order": 39,
     "chapters": 4,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "jona"
   },
@@ -598,6 +630,7 @@
     "canonical_order": 40,
     "chapters": 7,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "mi"
   },
@@ -611,6 +644,7 @@
     "canonical_order": 41,
     "chapters": 3,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "nah"
   },
@@ -624,6 +658,7 @@
     "canonical_order": 42,
     "chapters": 3,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "hab"
   },
@@ -640,6 +675,7 @@
     "canonical_order": 43,
     "chapters": 3,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "zef"
   },
@@ -653,6 +689,7 @@
     "canonical_order": 44,
     "chapters": 2,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "hag"
   },
@@ -666,6 +703,7 @@
     "canonical_order": 45,
     "chapters": 14,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "sach"
   },
@@ -679,6 +717,7 @@
     "canonical_order": 46,
     "chapters": 4,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "mal"
   },
@@ -695,6 +734,7 @@
     "canonical_order": 47,
     "chapters": 28,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "mt"
   },
@@ -711,6 +751,7 @@
     "canonical_order": 48,
     "chapters": 16,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "mk"
   },
@@ -727,6 +768,7 @@
     "canonical_order": 49,
     "chapters": 24,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "lk"
   },
@@ -743,6 +785,7 @@
     "canonical_order": 50,
     "chapters": 21,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "joh"
   },
@@ -756,6 +799,7 @@
     "canonical_order": 51,
     "chapters": 28,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "apg"
   },
@@ -772,6 +816,7 @@
     "canonical_order": 52,
     "chapters": 16,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "roem"
   },
@@ -788,6 +833,7 @@
     "canonical_order": 53,
     "chapters": 16,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "1kor"
   },
@@ -804,6 +850,7 @@
     "canonical_order": 54,
     "chapters": 13,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "2kor"
   },
@@ -820,6 +867,7 @@
     "canonical_order": 55,
     "chapters": 6,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "gal"
   },
@@ -836,6 +884,7 @@
     "canonical_order": 56,
     "chapters": 6,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "eph"
   },
@@ -852,6 +901,7 @@
     "canonical_order": 57,
     "chapters": 4,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "phil"
   },
@@ -868,6 +918,7 @@
     "canonical_order": 58,
     "chapters": 4,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "kol"
   },
@@ -884,6 +935,7 @@
     "canonical_order": 59,
     "chapters": 5,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "1thess"
   },
@@ -900,6 +952,7 @@
     "canonical_order": 60,
     "chapters": 3,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "2thess"
   },
@@ -916,6 +969,7 @@
     "canonical_order": 61,
     "chapters": 6,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "1tim"
   },
@@ -932,6 +986,7 @@
     "canonical_order": 62,
     "chapters": 4,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "2tim"
   },
@@ -948,6 +1003,7 @@
     "canonical_order": 63,
     "chapters": 3,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "tit"
   },
@@ -964,6 +1020,7 @@
     "canonical_order": 64,
     "chapters": 1,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "phlm"
   },
@@ -980,6 +1037,7 @@
     "canonical_order": 65,
     "chapters": 13,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "hebr"
   },
@@ -996,6 +1054,7 @@
     "canonical_order": 66,
     "chapters": 5,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "jak"
   },
@@ -1012,6 +1071,7 @@
     "canonical_order": 67,
     "chapters": 5,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "1petr"
   },
@@ -1028,6 +1088,7 @@
     "canonical_order": 68,
     "chapters": 3,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "2petr"
   },
@@ -1044,6 +1105,7 @@
     "canonical_order": 69,
     "chapters": 5,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "1joh"
   },
@@ -1060,6 +1122,7 @@
     "canonical_order": 70,
     "chapters": 1,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "2joh"
   },
@@ -1076,6 +1139,7 @@
     "canonical_order": 71,
     "chapters": 1,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "3joh"
   },
@@ -1092,6 +1156,7 @@
     "canonical_order": 72,
     "chapters": 1,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "jud"
   },
@@ -1109,6 +1174,7 @@
     "canonical_order": 73,
     "chapters": 22,
     "deuterocanonical": false,
+    "translation": "elb1905",
     "overlay": true,
     "legacy_id": "offb"
   }

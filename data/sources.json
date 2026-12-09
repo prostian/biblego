@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "id": "elberfelder-1905",
+    "title": "Elberfelder Bibel 1905 (unrevidiert)",
+    "url": "https://ebible.org/find/details.php?id=deuelo",
+    "license": "public-domain",
+    "commercial_use": true,
+    "attribution": "Bibeltext: Elberfelder Bibel 1905 (unrevidiert), gemeinfrei, über eBible.org",
+    "version": "eBible.org deuelo, Stand 2023-09-19",
+    "retrieved": "2026-12-09",
+    "note": "Als unrevidierte Fassung per Stichprobe geprüft (#31)"
+  }
+]

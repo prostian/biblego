@@ -56,9 +56,10 @@
     },
     "versification": {
       "enum": [
-        "masoretic",
+        "kjv",
         "vulgate"
-      ]
+      ],
+      "description": "Verszählung des Textes: kjv = englische Zählung (Elberfelder 1905), vulgate = Vulgata-Zählung (Allioli/Arndt)"
     }
   },
   "additionalProperties": false

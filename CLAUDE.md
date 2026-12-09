@@ -116,6 +116,8 @@ Automatisch geprüft (ESLint, CI):
 | `no-nested-ternary` | verboten |
 | Ungenutzter Code, Exporte, Abhängigkeiten | `knip` in CI, Fehler bricht den Build |
 
+Wird eine Grenze erreicht, wird nach Aufgaben aufgeteilt, nie gekürzt, nur um die Grenze einzuhalten.
+
 Überschreiten ist nur mit Begründung im Pull Request zulässig.
 
 ## Wartbarkeit (NFR-09)
