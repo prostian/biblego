@@ -15,9 +15,6 @@
     "chapters": 50,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "gen"
   },
   {
@@ -36,9 +33,6 @@
     "chapters": 40,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "ex"
   },
   {
@@ -57,9 +51,6 @@
     "chapters": 27,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "lev"
   },
   {
@@ -78,9 +69,6 @@
     "chapters": 36,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "num"
   },
   {
@@ -99,9 +87,6 @@
     "chapters": 34,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "dtn"
   },
   {
@@ -115,9 +100,6 @@
     "chapters": 24,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "jos"
   },
   {
@@ -131,9 +113,6 @@
     "chapters": 21,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "ri"
   },
   {
@@ -150,9 +129,6 @@
     "chapters": 4,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "rut"
   },
   {
@@ -166,9 +142,6 @@
     "chapters": 31,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "1sam"
   },
   {
@@ -182,9 +155,6 @@
     "chapters": 24,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "2sam"
   },
   {
@@ -198,9 +168,6 @@
     "chapters": 22,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "1koen"
   },
   {
@@ -214,9 +181,6 @@
     "chapters": 25,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "2koen"
   },
   {
@@ -233,9 +197,6 @@
     "chapters": 29,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "1chr"
   },
   {
@@ -252,9 +213,6 @@
     "chapters": 36,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "2chr"
   },
   {
@@ -268,9 +226,6 @@
     "chapters": 10,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "esr"
   },
   {
@@ -284,9 +239,6 @@
     "chapters": 13,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "neh"
   },
   {
@@ -302,10 +254,7 @@
     "canonical_order": 17,
     "chapters": 14,
     "deuterocanonical": true,
-    "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    }
+    "overlay": true
   },
   {
     "id": "jdt",
@@ -320,10 +269,7 @@
     "canonical_order": 18,
     "chapters": 16,
     "deuterocanonical": true,
-    "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    }
+    "overlay": true
   },
   {
     "id": "est",
@@ -339,9 +285,6 @@
     "chapters": 16,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "est"
   },
   {
@@ -358,10 +301,7 @@
     "canonical_order": 20,
     "chapters": 16,
     "deuterocanonical": true,
-    "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    }
+    "overlay": true
   },
   {
     "id": "2makk",
@@ -377,10 +317,7 @@
     "canonical_order": 21,
     "chapters": 15,
     "deuterocanonical": true,
-    "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    }
+    "overlay": true
   },
   {
     "id": "hiob",
@@ -397,9 +334,6 @@
     "chapters": 42,
     "deuterocanonical": false,
     "overlay": false,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "hiob"
   },
   {
@@ -416,9 +350,6 @@
     "chapters": 150,
     "deuterocanonical": false,
     "overlay": false,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "ps"
   },
   {
@@ -436,9 +367,6 @@
     "chapters": 31,
     "deuterocanonical": false,
     "overlay": false,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "spr"
   },
   {
@@ -457,9 +385,6 @@
     "chapters": 12,
     "deuterocanonical": false,
     "overlay": false,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "pred"
   },
   {
@@ -477,9 +402,6 @@
     "chapters": 8,
     "deuterocanonical": false,
     "overlay": false,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "hld"
   },
   {
@@ -496,10 +418,7 @@
     "canonical_order": 27,
     "chapters": 19,
     "deuterocanonical": true,
-    "overlay": false,
-    "time_span": {
-      "precision": "undatable"
-    }
+    "overlay": false
   },
   {
     "id": "sir",
@@ -515,10 +434,7 @@
     "canonical_order": 28,
     "chapters": 51,
     "deuterocanonical": true,
-    "overlay": false,
-    "time_span": {
-      "precision": "undatable"
-    }
+    "overlay": false
   },
   {
     "id": "jes",
@@ -531,9 +447,6 @@
     "chapters": 66,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "jes"
   },
   {
@@ -547,9 +460,6 @@
     "chapters": 52,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "jer"
   },
   {
@@ -566,9 +476,6 @@
     "chapters": 5,
     "deuterocanonical": false,
     "overlay": false,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "klgl"
   },
   {
@@ -584,10 +491,7 @@
     "canonical_order": 32,
     "chapters": 6,
     "deuterocanonical": true,
-    "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    }
+    "overlay": true
   },
   {
     "id": "hes",
@@ -604,9 +508,6 @@
     "chapters": 48,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "hes"
   },
   {
@@ -620,9 +521,6 @@
     "chapters": 14,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "dan"
   },
   {
@@ -636,9 +534,6 @@
     "chapters": 14,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "hos"
   },
   {
@@ -652,9 +547,6 @@
     "chapters": 3,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "joel"
   },
   {
@@ -668,9 +560,6 @@
     "chapters": 9,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "am"
   },
   {
@@ -684,9 +573,6 @@
     "chapters": 1,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "obd"
   },
   {
@@ -700,9 +586,6 @@
     "chapters": 4,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "jona"
   },
   {
@@ -716,9 +599,6 @@
     "chapters": 7,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "mi"
   },
   {
@@ -732,9 +612,6 @@
     "chapters": 3,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "nah"
   },
   {
@@ -748,9 +625,6 @@
     "chapters": 3,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "hab"
   },
   {
@@ -767,9 +641,6 @@
     "chapters": 3,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "zef"
   },
   {
@@ -783,9 +654,6 @@
     "chapters": 2,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "hag"
   },
   {
@@ -799,9 +667,6 @@
     "chapters": 14,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "sach"
   },
   {
@@ -815,9 +680,6 @@
     "chapters": 4,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "mal"
   },
   {
@@ -834,9 +696,6 @@
     "chapters": 28,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "mt"
   },
   {
@@ -853,9 +712,6 @@
     "chapters": 16,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "mk"
   },
   {
@@ -872,9 +728,6 @@
     "chapters": 24,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "lk"
   },
   {
@@ -891,9 +744,6 @@
     "chapters": 21,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "joh"
   },
   {
@@ -907,9 +757,6 @@
     "chapters": 28,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "apg"
   },
   {
@@ -926,9 +773,6 @@
     "chapters": 16,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "roem"
   },
   {
@@ -945,9 +789,6 @@
     "chapters": 16,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "1kor"
   },
   {
@@ -964,9 +805,6 @@
     "chapters": 13,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "2kor"
   },
   {
@@ -983,9 +821,6 @@
     "chapters": 6,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "gal"
   },
   {
@@ -1002,9 +837,6 @@
     "chapters": 6,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "eph"
   },
   {
@@ -1021,9 +853,6 @@
     "chapters": 4,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "phil"
   },
   {
@@ -1040,9 +869,6 @@
     "chapters": 4,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "kol"
   },
   {
@@ -1059,9 +885,6 @@
     "chapters": 5,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "1thess"
   },
   {
@@ -1078,9 +901,6 @@
     "chapters": 3,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "2thess"
   },
   {
@@ -1097,9 +917,6 @@
     "chapters": 6,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "1tim"
   },
   {
@@ -1116,9 +933,6 @@
     "chapters": 4,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "2tim"
   },
   {
@@ -1135,9 +949,6 @@
     "chapters": 3,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "tit"
   },
   {
@@ -1154,9 +965,6 @@
     "chapters": 1,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "phlm"
   },
   {
@@ -1173,9 +981,6 @@
     "chapters": 13,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "hebr"
   },
   {
@@ -1192,9 +997,6 @@
     "chapters": 5,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "jak"
   },
   {
@@ -1211,9 +1013,6 @@
     "chapters": 5,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "1petr"
   },
   {
@@ -1230,9 +1029,6 @@
     "chapters": 3,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "2petr"
   },
   {
@@ -1249,9 +1045,6 @@
     "chapters": 5,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "1joh"
   },
   {
@@ -1268,9 +1061,6 @@
     "chapters": 1,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "2joh"
   },
   {
@@ -1287,9 +1077,6 @@
     "chapters": 1,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "3joh"
   },
   {
@@ -1306,9 +1093,6 @@
     "chapters": 1,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "jud"
   },
   {
@@ -1326,9 +1110,6 @@
     "chapters": 22,
     "deuterocanonical": false,
     "overlay": true,
-    "time_span": {
-      "precision": "undatable"
-    },
     "legacy_id": "offb"
   }
 ]

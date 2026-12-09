@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://biblego.info/schema/book.schema.json",
-  "title": "Buch (FR-06, FR-25)",
+  "title": "Buch (FR-06)",
   "type": "object",
   "required": [
     "id",
@@ -11,8 +11,7 @@
     "canonical_order",
     "chapters",
     "deuterocanonical",
-    "overlay",
-    "time_span"
+    "overlay"
   ],
   "properties": {
     "id": {
@@ -60,17 +59,6 @@
     "overlay": {
       "type": "boolean",
       "description": "false für Bücher ohne bestimmbaren Ort/Zeit (z. B. Hiob)"
-    },
-    "time_span": {
-      "oneOf": [
-        {
-          "$ref": "common.schema.json#/$defs/dateSpan"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "description": "Zeitspanne für die Buchansicht (FR-25); null = zeitlich nicht einzuordnen"
     },
     "legacy_id": {
       "type": "string",

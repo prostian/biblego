@@ -7,7 +7,7 @@ Die Schemata sind verbindlich. Wer ein Feld braucht, das hier fehlt, ändert zue
 
 | Schema | Datendatei (Array) | Inhalt | Anforderung |
 |---|---|---|---|
-| `book.schema.json` | `data/books.json` | 73 Bücher, Zeitspanne, Overlay ja/nein | FR-06, FR-25 |
+| `book.schema.json` | `data/books.json` | 73 Bücher, Overlay ja/nein | FR-06 |
 | `place.schema.json` | `data/places.json` | Orte mit einer oder mehreren Lokalisierungen | FR-02 |
 | `event.schema.json` | `data/events.json` | Schlüsselereignisse | FR-01, FR-03, FR-04, FR-18 |
 | `story.schema.json` | `data/stories.json` | Erzählstränge (Reisen, Feldzüge, Lebenswege) | FR-08 |

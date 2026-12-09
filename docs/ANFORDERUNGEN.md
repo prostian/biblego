@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Version** | **1.4 – Basis für die Umsetzung** |
-| **Datum** | 2026-12-08 |
+| **Version** | **1.5 – Basis für die Umsetzung** |
+| **Datum** | 2026-12-09 |
 | **Repository** | https://github.com/prostian/biblego |
 | **Stakeholder / Product Owner** | Markus |
 | **Status** | Fachlich vollständig. Änderungen ab hier nur über neue Issues; dieses Dokument wird dann nachgezogen. |
@@ -81,7 +81,7 @@ Meilensteine: **M0** Gerüst · **M1** Karte und Daten · **M2** Navigation · *
 | FR-03 | #10 | Zeitangaben **immer Spannen**, **katholische Chronologie**; Urgeschichte **symbolisch 2200–2101 v. Chr.**, als „symbolisch" gekennzeichnet | M1 |
 | FR-04 | #11 | Ortsvererbung innerhalb des **Erzählstrangs**; endet am Strang- oder Buchende, nicht an Kapitelgrenzen | M1 |
 | FR-05 | #12 | Belegpflicht für Koordinaten, Datierungen, Grenzen | M1 |
-| FR-06 | #13 | **73 Bücher**; je Buch Zeitspanne und Overlay ja/nein | M1 |
+| FR-06 | #13 | **73 Bücher**; je Buch Overlay ja/nein | M1 |
 | FR-07 | #14 | Routen für Reisen und Feldzüge, Verlauf zwischen Stationen gestrichelt | M2 |
 | FR-08 | #51 | **Erzählstränge** mit Folge-Modus | M2 |
 | FR-09 | #52 | **Aufenthalte** in Timeline und Karte | M2 |
@@ -110,7 +110,7 @@ Meilensteine: **M0** Gerüst · **M1** Karte und Daten · **M2** Navigation · *
 | FR-20 | #22 | Buchfilter, Mehrfachauswahl, Einschluss | M2 |
 | FR-21 | #23 | Timeline, **chronologisch** | M2 |
 | FR-22 | #24 | Karte und Timeline gekoppelt | M2 |
-| FR-25 | #53 | Buchansicht: Zeitspanne, nummerierte Ereignisse, Vor/Zurück | M2 |
+| FR-25 | #53 | Buchansicht: Zeitspanne, nummerierte Ereignisse, Vor/Zurück. Die Zeitspanne wird im Build aus den Ereignissen des Buchs berechnet, bei Briefen aus dem Abfassungsereignis; Bücher ohne Ereignisse haben keine Zeitspanne | M2 |
 | FR-23 | #25 | Zusätzlicher Modus Erzählreihenfolge | Später |
 | FR-24 | #26 | Eigene Listenansicht ohne Karte | Später |
 
@@ -175,7 +175,7 @@ Verbindlich: **`schema/`** (JSON Schema Draft 2020-12) mit `schema/README.md`. B
 
 | Entität | Datei | Kern |
 |---|---|---|
-| Buch | `data/books.json` | 73 Bücher, Zeitspanne, Overlay ja/nein |
+| Buch | `data/books.json` | 73 Bücher, Overlay ja/nein |
 | Ort | `data/places.json` | Kandidaten mit Koordinate und Beleg, Sicherheitsstufe |
 | Ereignis | `data/events.json` | Schlüsselereignis, `refs` (Erzählspanne), `key_verse`, Spanne, Kategorie, Erzählstrang |
 | Erzählstrang | `data/stories.json` | geordnete Ereignisse, optional Route |
@@ -187,7 +187,7 @@ Verbindlich: **`schema/`** (JSON Schema Draft 2020-12) mit `schema/README.md`. B
 | Quelle | `data/sources.json` | Lizenz aus der Allowlist |
 | Übersetzung | `data/translations.json` | Abdeckung je Buch |
 
-**Abgeleitet im Build** (nicht gespeichert): geerbter Ort, chronologische Reihenfolge, gültiger Kartenstand je Ereignis, Nummerierung je Buch.
+**Abgeleitet im Build** (nicht gespeichert): geerbter Ort, chronologische Reihenfolge, gültiger Kartenstand je Ereignis, Nummerierung je Buch, Zeitspanne je Buch.
 
 ---
 
@@ -263,7 +263,8 @@ Siehe `docs/scope.md` (DOC-01, #46). Kurz: Suche, Link-Vorschau beim Teilen, Erz
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1–0.15 | 2026-12-08 | Erarbeitung in Abstimmungsrunden mit dem Stakeholder: Ziel, Zielgruppe, Kanon, Übersetzung, Datierung, Ortsvererbung, Overlay, Basiskarte, Lizenzen, Recht, Offline, Hosting, Nachfolge von bibleland, Datenmodell (PR #58), Architektur (ADR 0001, Vue 3) |
-| **1.4** | 2026-12-08 | Staging über IONOS-Staging-Deployment des Branches `dev` statt dev.biblego.info; `main` bis zum Release unverändert; Lizenzinhaber Markus Tuma |
+| **1.5** | 2026-12-09 | Zeitspanne je Buch wird im Build aus den Ereignissen berechnet (bei Briefen aus dem Abfassungsereignis) statt in `data/books.json` gespeichert; Bücher ohne Ereignisse haben keine Zeitspanne (FR-06, FR-25, #13) |
+| 1.4 | 2026-12-08 | Staging über IONOS-Staging-Deployment des Branches `dev` statt dev.biblego.info; `main` bis zum Release unverändert; Lizenzinhaber Markus Tuma |
 | 1.3 | 2026-12-08 | Klärungen aus der Durchsicht durch Claude Code: Urgeschichte präzisiert (Gen 1,1–11,26), Prüfregeln in Datensatz- und Vollständigkeitsregeln getrennt, Ankerpunkte über Bibelstellen definiert, Laufzeit-Leistungstests in eigenes Issue, Quellenseite zu NFR-11 |
 | 1.2 | 2026-12-08 | Leichtgewichtigkeit als Leitprinzip; Mindestgeräte Galaxy S10, iPhone 11, ältere Laptops; Prüfung per CPU-Drosselung in der CI |
 | 1.1 | 2026-12-08 | Referenzgeräte Galaxy S25 und iPhone 15+; Abnahme je Meilenstein durch den Stakeholder; Link-Vorschau später (#68); keine Fehlermeldefunktion |
