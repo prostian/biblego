@@ -22,7 +22,7 @@ Umgesetzt wird **ausschließlich Issue für Issue**, in der festgelegten Reihenf
 4. **Umfang:** genau das, was die Akzeptanzkriterien verlangen. Nichts vorziehen, was ein späteres Issue regelt; keine Funktionen ohne Issue. Fällt dabei etwas Nötiges auf, das nirgends steht: neues Issue vorschlagen, nicht nebenbei einbauen.
 5. **Kleine Schritte:** Innerhalb eines Issues in nachvollziehbaren Commits arbeiten; jeder Commit baut und besteht die Prüfungen.
 6. **Abschluss:** Im Pull Request jedes Akzeptanzkriterium abhaken und kurz belegen (Test, Screenshot im mobilen Viewport, Messwert). Erst wenn alle erfüllt sind und die CI grün ist, gilt das Issue als fertig.
-7. **Dann erst das nächste Issue.** Kein neues Issue beginnen, solange der Pull Request des vorigen offen ist – außer der Stakeholder sagt ausdrücklich etwas anderes.
+7. **Dann erst das nächste Issue.** Kein neues Issue beginnen, solange der Pull Request des vorigen offen ist – außer der Stakeholder sagt ausdrücklich etwas anderes. Pull Requests mergt nur der Stakeholder. Claude Code mergt nie selbst, auch nicht nach `dev`.
 8. **Meilenstein-Abnahme:** Sind alle Issues eines Meilensteins erledigt, den Stand auf der **Staging-Adresse** (IONOS-Staging-Deployment des Branches `dev`) prüfen und dem Stakeholder mit Link zur Abnahme melden. Er testet auf seinen Geräten (Galaxy S25, iPhone 15+). Der nächste Meilenstein beginnt erst nach seiner Freigabe.
 
 ## Nicht verhandelbar
@@ -138,7 +138,4 @@ Automatisch geprüft (ESLint, CI):
 
 ## Definition of Done für Pull Requests
 
-- [ ] Issue verlinkt, Akzeptanzkriterien erfüllt
-- [ ] Mobile-Checkliste aus NFR-08 erfüllt, Screenshot im mobilen Viewport angehängt
-- [ ] `npm run validate`, Lint, Typen, Unit- und E2E-Tests grün
-- [ ] Keine neue Datenquelle ohne Eintrag in `data/sources.json`
+Maßgeblich ist `docs/definition-of-done.md`.

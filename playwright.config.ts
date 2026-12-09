@@ -15,5 +15,6 @@ export default defineConfig({
       name: "mobil",
       use: { ...devices["Pixel 7"], viewport: { width: 360, height: 640 } },
     },
+    { name: "desktop", use: devices["Desktop Chrome"] },
   ],
 });
