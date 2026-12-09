@@ -2,7 +2,8 @@ import { createApp } from "vue";
 import App from "./App.vue";
 import WebglHinweis from "./WebglHinweis.vue";
 
-const canShowMap =
-  document.createElement("canvas").getContext("webgl2") !== null;
+// Only checks that WebGL2 exists: creating a context here would block the
+// main thread on startup. A context that cannot be created is handled by the map.
+const canShowMap = "WebGL2RenderingContext" in window;
 
 createApp(canShowMap ? App : WebglHinweis).mount("#app");

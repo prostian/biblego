@@ -9,7 +9,7 @@ test("ohne WebGL2 erscheint ein deutscher Hinweis statt einer weißen Seite", as
   page,
 }) => {
   await page.addInitScript(() => {
-    HTMLCanvasElement.prototype.getContext = () => null;
+    Reflect.deleteProperty(window, "WebGL2RenderingContext");
   });
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
