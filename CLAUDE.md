@@ -138,7 +138,4 @@ Automatisch geprüft (ESLint, CI):
 
 ## Definition of Done für Pull Requests
 
-- [ ] Issue verlinkt, Akzeptanzkriterien erfüllt
-- [ ] Mobile-Checkliste aus NFR-08 erfüllt, Screenshot im mobilen Viewport angehängt
-- [ ] `npm run validate`, Lint, Typen, Unit- und E2E-Tests grün
-- [ ] Keine neue Datenquelle ohne Eintrag in `data/sources.json`
+Maßgeblich ist `docs/definition-of-done.md`.

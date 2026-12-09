@@ -1,10 +1,8 @@
 # Definition of Done
 
-Gilt für jeden Pull Request. Die Checkliste steht auch in `.github/pull_request_template.md`.
+Gilt für jeden Pull Request. Dieses Dokument ist maßgeblich. Die Checkliste steht wortgleich in `.github/pull_request_template.md`: Bei jeder Änderung hier die PR-Vorlage mitziehen.
 
 ## Jeder Pull Request
-
-Aus `CLAUDE.md`, Abschnitt „Definition of Done für Pull Requests“:
 
 - [ ] Issue verlinkt (`Closes #<nr>`), Akzeptanzkriterien erfüllt und belegt
 - [ ] `npm run validate`, Lint, Typen, Unit- und E2E-Tests grün
