@@ -65,6 +65,11 @@ test.each([
     "sources.json#/0",
   ],
   [
+    "GISCO kommerziell nutzbar",
+    { "sources/1/commercial_use": true },
+    "sources.json#/1/commercial_use",
+  ],
+  [
     "symbolic außerhalb Gen 1,1–11,26",
     { "events/7/date/precision": "symbolic" },
     "events.json#/7/date",
