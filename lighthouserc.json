@@ -1,0 +1,32 @@
+{
+  "ci": {
+    "collect": {
+      "staticDistDir": "./dist",
+      "settings": {
+        "formFactor": "mobile",
+        "throttlingMethod": "simulate",
+        "throttling": { "cpuSlowdownMultiplier": 4 }
+      }
+    },
+    "assert": {
+      "assertions": {
+        "largest-contentful-paint": [
+          "error",
+          { "maxNumericValue": 2500, "aggregationMethod": "median" }
+        ],
+        "total-blocking-time": [
+          "error",
+          { "maxNumericValue": 200, "aggregationMethod": "median" }
+        ],
+        "resource-summary:script:size": [
+          "error",
+          { "maxNumericValue": 150000, "aggregationMethod": "median" }
+        ],
+        "total-byte-weight": [
+          "error",
+          { "maxNumericValue": 300000, "aggregationMethod": "median" }
+        ]
+      }
+    }
+  }
+}
