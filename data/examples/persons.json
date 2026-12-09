@@ -12,12 +12,18 @@
     "id": "josef",
     "name": {
       "de": "Josef"
-    }
+    },
+    "aliases": [
+      "Joseph"
+    ]
   },
   {
     "id": "salmanassar-v",
     "name": {
       "de": "Salmanassar V."
-    }
+    },
+    "aliases": [
+      "Salmaneser"
+    ]
   }
 ]

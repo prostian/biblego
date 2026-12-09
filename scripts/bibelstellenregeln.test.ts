@@ -25,7 +25,7 @@ test("A5 vulgate im Bereich einer partial_coverage ist zulässig", () => {
     verse_to: 5,
     versification: "vulgate",
   };
-  expect(checkRecords(examplesWith({ "events/7/refs/1": vulgateRef }))).toEqual(
+  expect(checkRecords(examplesWith({ "events/7/refs/2": vulgateRef }))).toEqual(
     [],
   );
 });

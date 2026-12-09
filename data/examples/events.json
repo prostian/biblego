@@ -209,7 +209,8 @@
       {
         "book": "gen",
         "chapter": 39,
-        "verse_from": 1
+        "verse_from": 1,
+        "verse_to": 6
       }
     ],
     "key_verse": {

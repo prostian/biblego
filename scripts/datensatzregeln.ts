@@ -18,6 +18,7 @@ import {
   referenceProblems,
   type KnownIds,
 } from "./referenzregeln.ts";
+import { fulltextProblems } from "./volltextregeln.ts";
 
 interface Context {
   ids: KnownIds;
@@ -57,7 +58,7 @@ function nodeProblems(node: Node, path: string, context: Context): Problem[] {
 }
 
 /**
- * Datensatzregeln A2–A10 aus schema/README.md, Abschnitt „Prüfungen“.
+ * Datensatzregeln A2–A11 aus schema/README.md, Abschnitt „Prüfungen“.
  * A8 ergibt sich aus A1 (Lizenz-Allowlist im Schema) und A2 (Quelle existiert).
  */
 export function checkRecords(dataset: Dataset): Finding[] {
@@ -78,5 +79,6 @@ export function checkRecords(dataset: Dataset): Finding[] {
     ...nodeFindings,
     ...eventProblems(dataset),
     ...placeProblems(dataset),
+    ...fulltextProblems(dataset),
   ];
 }
