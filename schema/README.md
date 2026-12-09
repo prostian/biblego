@@ -32,7 +32,7 @@ Beispieldaten, die gegen alle Schemata validieren: `data/examples/`.
 - **Ereignis mit `place_origin: explicit`** braucht einen Ort. Geerbte Orte werden **berechnet**, nicht gespeichert (FR-04).
 - **Parallelberichte** sind ein Ereignis mit mehreren `refs`.
 - **Schlüsselvers + Spanne:** `key_verse` wird als Text gezeigt, `refs` geben die volle Versspanne der Handlung an (FR-42).
-- **Lizenzen** nur aus der Allowlist in `source.schema.json` (NFR-07).
+- **Lizenzen** nur aus der Allowlist in `source.schema.json` (NFR-07). Jede Quelle außer `own` hat `version` und `retrieved`; `EuroGeographics-GISCO` ist immer `commercial_use: false`.
 
 ## Prüfungen in `npm run validate` (FR-51)
 

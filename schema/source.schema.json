@@ -55,5 +55,40 @@
       "type": "string"
     }
   },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "license": {
+            "not": {
+              "const": "own"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "version",
+          "retrieved"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "license": {
+            "const": "EuroGeographics-GISCO"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "commercial_use": {
+            "const": false
+          }
+        }
+      }
+    }
+  ],
   "additionalProperties": false
 }
