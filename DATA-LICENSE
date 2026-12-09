@@ -1,0 +1,20 @@
+Lizenz der Daten von BibleGo
+
+Die Inhalte im Ordner data/ stehen unter der Lizenz
+Creative Commons Namensnennung – Weitergabe unter gleichen Bedingungen 4.0 International
+(CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/legalcode.de
+
+Namensnennung: BibleGo, Markus Tuma, https://biblego.info
+
+Inhalte aus fremden Quellen
+Die CC BY-SA 4.0 gilt nur für die eigenen Inhalte. Übernommene Inhalte behalten die
+Lizenz ihrer Quelle. Jede Quelle steht mit Lizenz und vorgeschriebener Namensnennung
+in data/sources.json. Zulässig sind nur die Lizenzen, die schema/source.schema.json
+im Feld "license" erlaubt.
+
+Nicht-kommerzielle Teile
+Quellen mit "commercial_use": false in data/sources.json erlauben nur
+nicht-kommerzielle Nutzung. Inhalte aus diesen Quellen dürfen nur nicht-kommerziell
+verwendet und weitergegeben werden.
+
+Für den Code gilt die Datei LICENSE (MIT).
