@@ -58,7 +58,7 @@ Geprüft werden **`data/`** (echter Bestand) und **`data/examples/`** (Beispield
 7. **Belege:** Jeder Ort und jeder Kandidat mit `confidence: disputed` hat mindestens einen Beleg vom Typ `dataset`, `reference` oder `url` (nicht nur `bible`/`own`).
 8. **Quellen:** Jede in `sourceRef.dataset` oder `source_id` genannte Quelle steht in `sources.json` mit einer Lizenz aus der Allowlist. (Dateien werden keiner Einzelquelle zugeordnet; sie sind eigene Zusammenstellungen, deren Einzelangaben belegt sind.)
 9. **Koordinaten-Plausibilität:** Kandidaten im Raum 10° W – 65° O, 10° N – 50° N, sonst Warnung.
-10. **Schrift:** kein nichtlateinisches Zeichen in `de`-Feldern und `aliases`.
+10. **Schrift:** kein nichtlateinisches Zeichen in `de`-Feldern, `aliases` und `alt_names`.
 11. **Volltext-Abgleich (ab #32, M1):** Kapitel und Verse existieren im Volltext; `key_verse` liegt innerhalb einer `refs`-Spanne; Personen und Orte des Ereignisses kommen in der Stelle vor (sonst Warnung, FR-55).
 
 ### B. Vollständigkeitsregeln – nur für `data/`
