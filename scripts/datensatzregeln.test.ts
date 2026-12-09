@@ -91,6 +91,11 @@ test.each([
     { "persons/0/aliases/0": "אברם" },
     "persons.json#/0/aliases/0",
   ],
+  [
+    "A10 griechischer Buchname",
+    { "books/0/alt_names/0": "Γένεσις" },
+    "books.json#/0/alt_names/0",
+  ],
 ])("%s ist ein Fehler", (_, changes, location) => {
   const errors = checkRecords(examplesWith(changes)).filter(
     (finding) => !finding.warning,

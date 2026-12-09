@@ -1,0 +1,1115 @@
+[
+  {
+    "id": "gen",
+    "name": {
+      "de": "1. Mose"
+    },
+    "alt_names": [
+      "Genesis",
+      "Gen",
+      "1. Buch Mose"
+    ],
+    "abbr": "1Mo",
+    "testament": "at",
+    "canonical_order": 1,
+    "chapters": 50,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "gen"
+  },
+  {
+    "id": "ex",
+    "name": {
+      "de": "2. Mose"
+    },
+    "alt_names": [
+      "Exodus",
+      "Ex",
+      "2. Buch Mose"
+    ],
+    "abbr": "2Mo",
+    "testament": "at",
+    "canonical_order": 2,
+    "chapters": 40,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "ex"
+  },
+  {
+    "id": "lev",
+    "name": {
+      "de": "3. Mose"
+    },
+    "alt_names": [
+      "Levitikus",
+      "Lev",
+      "3. Buch Mose"
+    ],
+    "abbr": "3Mo",
+    "testament": "at",
+    "canonical_order": 3,
+    "chapters": 27,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "lev"
+  },
+  {
+    "id": "num",
+    "name": {
+      "de": "4. Mose"
+    },
+    "alt_names": [
+      "Numeri",
+      "Num",
+      "4. Buch Mose"
+    ],
+    "abbr": "4Mo",
+    "testament": "at",
+    "canonical_order": 4,
+    "chapters": 36,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "num"
+  },
+  {
+    "id": "dtn",
+    "name": {
+      "de": "5. Mose"
+    },
+    "alt_names": [
+      "Deuteronomium",
+      "Dtn",
+      "5. Buch Mose"
+    ],
+    "abbr": "5Mo",
+    "testament": "at",
+    "canonical_order": 5,
+    "chapters": 34,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "dtn"
+  },
+  {
+    "id": "jos",
+    "name": {
+      "de": "Josua"
+    },
+    "abbr": "Jos",
+    "testament": "at",
+    "canonical_order": 6,
+    "chapters": 24,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "jos"
+  },
+  {
+    "id": "ri",
+    "name": {
+      "de": "Richter"
+    },
+    "abbr": "Ri",
+    "testament": "at",
+    "canonical_order": 7,
+    "chapters": 21,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "ri"
+  },
+  {
+    "id": "rut",
+    "name": {
+      "de": "Rut"
+    },
+    "alt_names": [
+      "Ruth"
+    ],
+    "abbr": "Rut",
+    "testament": "at",
+    "canonical_order": 8,
+    "chapters": 4,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "rut"
+  },
+  {
+    "id": "1sam",
+    "name": {
+      "de": "1. Samuel"
+    },
+    "abbr": "1Sam",
+    "testament": "at",
+    "canonical_order": 9,
+    "chapters": 31,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "1sam"
+  },
+  {
+    "id": "2sam",
+    "name": {
+      "de": "2. Samuel"
+    },
+    "abbr": "2Sam",
+    "testament": "at",
+    "canonical_order": 10,
+    "chapters": 24,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "2sam"
+  },
+  {
+    "id": "1koen",
+    "name": {
+      "de": "1. Könige"
+    },
+    "abbr": "1Kön",
+    "testament": "at",
+    "canonical_order": 11,
+    "chapters": 22,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "1koen"
+  },
+  {
+    "id": "2koen",
+    "name": {
+      "de": "2. Könige"
+    },
+    "abbr": "2Kön",
+    "testament": "at",
+    "canonical_order": 12,
+    "chapters": 25,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "2koen"
+  },
+  {
+    "id": "1chr",
+    "name": {
+      "de": "1. Chronik"
+    },
+    "alt_names": [
+      "1. Chronika"
+    ],
+    "abbr": "1Chr",
+    "testament": "at",
+    "canonical_order": 13,
+    "chapters": 29,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "1chr"
+  },
+  {
+    "id": "2chr",
+    "name": {
+      "de": "2. Chronik"
+    },
+    "alt_names": [
+      "2. Chronika"
+    ],
+    "abbr": "2Chr",
+    "testament": "at",
+    "canonical_order": 14,
+    "chapters": 36,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "2chr"
+  },
+  {
+    "id": "esr",
+    "name": {
+      "de": "Esra"
+    },
+    "abbr": "Esr",
+    "testament": "at",
+    "canonical_order": 15,
+    "chapters": 10,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "esr"
+  },
+  {
+    "id": "neh",
+    "name": {
+      "de": "Nehemia"
+    },
+    "abbr": "Neh",
+    "testament": "at",
+    "canonical_order": 16,
+    "chapters": 13,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "neh"
+  },
+  {
+    "id": "tob",
+    "name": {
+      "de": "Tobit"
+    },
+    "alt_names": [
+      "Tobias"
+    ],
+    "abbr": "Tob",
+    "testament": "at",
+    "canonical_order": 17,
+    "chapters": 14,
+    "deuterocanonical": true,
+    "overlay": true
+  },
+  {
+    "id": "jdt",
+    "name": {
+      "de": "Judit"
+    },
+    "alt_names": [
+      "Judith"
+    ],
+    "abbr": "Jdt",
+    "testament": "at",
+    "canonical_order": 18,
+    "chapters": 16,
+    "deuterocanonical": true,
+    "overlay": true
+  },
+  {
+    "id": "est",
+    "name": {
+      "de": "Ester"
+    },
+    "alt_names": [
+      "Esther"
+    ],
+    "abbr": "Est",
+    "testament": "at",
+    "canonical_order": 19,
+    "chapters": 16,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "est"
+  },
+  {
+    "id": "1makk",
+    "name": {
+      "de": "1. Makkabäer"
+    },
+    "alt_names": [
+      "1. Buch der Makkabäer",
+      "1. Machabäer"
+    ],
+    "abbr": "1Makk",
+    "testament": "at",
+    "canonical_order": 20,
+    "chapters": 16,
+    "deuterocanonical": true,
+    "overlay": true
+  },
+  {
+    "id": "2makk",
+    "name": {
+      "de": "2. Makkabäer"
+    },
+    "alt_names": [
+      "2. Buch der Makkabäer",
+      "2. Machabäer"
+    ],
+    "abbr": "2Makk",
+    "testament": "at",
+    "canonical_order": 21,
+    "chapters": 15,
+    "deuterocanonical": true,
+    "overlay": true
+  },
+  {
+    "id": "hiob",
+    "name": {
+      "de": "Hiob"
+    },
+    "alt_names": [
+      "Ijob",
+      "Job"
+    ],
+    "abbr": "Hi",
+    "testament": "at",
+    "canonical_order": 22,
+    "chapters": 42,
+    "deuterocanonical": false,
+    "overlay": false,
+    "legacy_id": "hiob"
+  },
+  {
+    "id": "ps",
+    "name": {
+      "de": "Psalmen"
+    },
+    "alt_names": [
+      "Psalter"
+    ],
+    "abbr": "Ps",
+    "testament": "at",
+    "canonical_order": 23,
+    "chapters": 150,
+    "deuterocanonical": false,
+    "overlay": false,
+    "legacy_id": "ps"
+  },
+  {
+    "id": "spr",
+    "name": {
+      "de": "Sprüche"
+    },
+    "alt_names": [
+      "Sprichwörter",
+      "Sprüche Salomos"
+    ],
+    "abbr": "Spr",
+    "testament": "at",
+    "canonical_order": 24,
+    "chapters": 31,
+    "deuterocanonical": false,
+    "overlay": false,
+    "legacy_id": "spr"
+  },
+  {
+    "id": "pred",
+    "name": {
+      "de": "Prediger"
+    },
+    "alt_names": [
+      "Kohelet",
+      "Koh",
+      "Prediger Salomo"
+    ],
+    "abbr": "Pred",
+    "testament": "at",
+    "canonical_order": 25,
+    "chapters": 12,
+    "deuterocanonical": false,
+    "overlay": false,
+    "legacy_id": "pred"
+  },
+  {
+    "id": "hld",
+    "name": {
+      "de": "Hoheslied"
+    },
+    "alt_names": [
+      "Hohelied",
+      "Hohes Lied"
+    ],
+    "abbr": "Hld",
+    "testament": "at",
+    "canonical_order": 26,
+    "chapters": 8,
+    "deuterocanonical": false,
+    "overlay": false,
+    "legacy_id": "hld"
+  },
+  {
+    "id": "weish",
+    "name": {
+      "de": "Weisheit"
+    },
+    "alt_names": [
+      "Buch der Weisheit",
+      "Weisheit Salomos"
+    ],
+    "abbr": "Weish",
+    "testament": "at",
+    "canonical_order": 27,
+    "chapters": 19,
+    "deuterocanonical": true,
+    "overlay": false
+  },
+  {
+    "id": "sir",
+    "name": {
+      "de": "Jesus Sirach"
+    },
+    "alt_names": [
+      "Sirach",
+      "Ecclesiasticus"
+    ],
+    "abbr": "Sir",
+    "testament": "at",
+    "canonical_order": 28,
+    "chapters": 51,
+    "deuterocanonical": true,
+    "overlay": false
+  },
+  {
+    "id": "jes",
+    "name": {
+      "de": "Jesaja"
+    },
+    "abbr": "Jes",
+    "testament": "at",
+    "canonical_order": 29,
+    "chapters": 66,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "jes"
+  },
+  {
+    "id": "jer",
+    "name": {
+      "de": "Jeremia"
+    },
+    "abbr": "Jer",
+    "testament": "at",
+    "canonical_order": 30,
+    "chapters": 52,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "jer"
+  },
+  {
+    "id": "klgl",
+    "name": {
+      "de": "Klagelieder"
+    },
+    "alt_names": [
+      "Klagelieder Jeremias"
+    ],
+    "abbr": "Klgl",
+    "testament": "at",
+    "canonical_order": 31,
+    "chapters": 5,
+    "deuterocanonical": false,
+    "overlay": false,
+    "legacy_id": "klgl"
+  },
+  {
+    "id": "bar",
+    "name": {
+      "de": "Baruch"
+    },
+    "alt_names": [
+      "Brief des Jeremia"
+    ],
+    "abbr": "Bar",
+    "testament": "at",
+    "canonical_order": 32,
+    "chapters": 6,
+    "deuterocanonical": true,
+    "overlay": true
+  },
+  {
+    "id": "hes",
+    "name": {
+      "de": "Hesekiel"
+    },
+    "alt_names": [
+      "Ezechiel",
+      "Ez"
+    ],
+    "abbr": "Hes",
+    "testament": "at",
+    "canonical_order": 33,
+    "chapters": 48,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "hes"
+  },
+  {
+    "id": "dan",
+    "name": {
+      "de": "Daniel"
+    },
+    "abbr": "Dan",
+    "testament": "at",
+    "canonical_order": 34,
+    "chapters": 14,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "dan"
+  },
+  {
+    "id": "hos",
+    "name": {
+      "de": "Hosea"
+    },
+    "abbr": "Hos",
+    "testament": "at",
+    "canonical_order": 35,
+    "chapters": 14,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "hos"
+  },
+  {
+    "id": "joel",
+    "name": {
+      "de": "Joel"
+    },
+    "abbr": "Joel",
+    "testament": "at",
+    "canonical_order": 36,
+    "chapters": 3,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "joel"
+  },
+  {
+    "id": "am",
+    "name": {
+      "de": "Amos"
+    },
+    "abbr": "Am",
+    "testament": "at",
+    "canonical_order": 37,
+    "chapters": 9,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "am"
+  },
+  {
+    "id": "obd",
+    "name": {
+      "de": "Obadja"
+    },
+    "abbr": "Obd",
+    "testament": "at",
+    "canonical_order": 38,
+    "chapters": 1,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "obd"
+  },
+  {
+    "id": "jona",
+    "name": {
+      "de": "Jona"
+    },
+    "abbr": "Jon",
+    "testament": "at",
+    "canonical_order": 39,
+    "chapters": 4,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "jona"
+  },
+  {
+    "id": "mi",
+    "name": {
+      "de": "Micha"
+    },
+    "abbr": "Mi",
+    "testament": "at",
+    "canonical_order": 40,
+    "chapters": 7,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "mi"
+  },
+  {
+    "id": "nah",
+    "name": {
+      "de": "Nahum"
+    },
+    "abbr": "Nah",
+    "testament": "at",
+    "canonical_order": 41,
+    "chapters": 3,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "nah"
+  },
+  {
+    "id": "hab",
+    "name": {
+      "de": "Habakuk"
+    },
+    "abbr": "Hab",
+    "testament": "at",
+    "canonical_order": 42,
+    "chapters": 3,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "hab"
+  },
+  {
+    "id": "zef",
+    "name": {
+      "de": "Zefanja"
+    },
+    "alt_names": [
+      "Zephanja"
+    ],
+    "abbr": "Zef",
+    "testament": "at",
+    "canonical_order": 43,
+    "chapters": 3,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "zef"
+  },
+  {
+    "id": "hag",
+    "name": {
+      "de": "Haggai"
+    },
+    "abbr": "Hag",
+    "testament": "at",
+    "canonical_order": 44,
+    "chapters": 2,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "hag"
+  },
+  {
+    "id": "sach",
+    "name": {
+      "de": "Sacharja"
+    },
+    "abbr": "Sach",
+    "testament": "at",
+    "canonical_order": 45,
+    "chapters": 14,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "sach"
+  },
+  {
+    "id": "mal",
+    "name": {
+      "de": "Maleachi"
+    },
+    "abbr": "Mal",
+    "testament": "at",
+    "canonical_order": 46,
+    "chapters": 4,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "mal"
+  },
+  {
+    "id": "mt",
+    "name": {
+      "de": "Matthäus"
+    },
+    "alt_names": [
+      "Matthäusevangelium"
+    ],
+    "abbr": "Mt",
+    "testament": "nt",
+    "canonical_order": 47,
+    "chapters": 28,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "mt"
+  },
+  {
+    "id": "mk",
+    "name": {
+      "de": "Markus"
+    },
+    "alt_names": [
+      "Markusevangelium"
+    ],
+    "abbr": "Mk",
+    "testament": "nt",
+    "canonical_order": 48,
+    "chapters": 16,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "mk"
+  },
+  {
+    "id": "lk",
+    "name": {
+      "de": "Lukas"
+    },
+    "alt_names": [
+      "Lukasevangelium"
+    ],
+    "abbr": "Lk",
+    "testament": "nt",
+    "canonical_order": 49,
+    "chapters": 24,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "lk"
+  },
+  {
+    "id": "joh",
+    "name": {
+      "de": "Johannes"
+    },
+    "alt_names": [
+      "Johannesevangelium"
+    ],
+    "abbr": "Joh",
+    "testament": "nt",
+    "canonical_order": 50,
+    "chapters": 21,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "joh"
+  },
+  {
+    "id": "apg",
+    "name": {
+      "de": "Apostelgeschichte"
+    },
+    "abbr": "Apg",
+    "testament": "nt",
+    "canonical_order": 51,
+    "chapters": 28,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "apg"
+  },
+  {
+    "id": "roem",
+    "name": {
+      "de": "Römer"
+    },
+    "alt_names": [
+      "Römerbrief"
+    ],
+    "abbr": "Röm",
+    "testament": "nt",
+    "canonical_order": 52,
+    "chapters": 16,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "roem"
+  },
+  {
+    "id": "1kor",
+    "name": {
+      "de": "1. Korinther"
+    },
+    "alt_names": [
+      "1. Korintherbrief"
+    ],
+    "abbr": "1Kor",
+    "testament": "nt",
+    "canonical_order": 53,
+    "chapters": 16,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "1kor"
+  },
+  {
+    "id": "2kor",
+    "name": {
+      "de": "2. Korinther"
+    },
+    "alt_names": [
+      "2. Korintherbrief"
+    ],
+    "abbr": "2Kor",
+    "testament": "nt",
+    "canonical_order": 54,
+    "chapters": 13,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "2kor"
+  },
+  {
+    "id": "gal",
+    "name": {
+      "de": "Galater"
+    },
+    "alt_names": [
+      "Galaterbrief"
+    ],
+    "abbr": "Gal",
+    "testament": "nt",
+    "canonical_order": 55,
+    "chapters": 6,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "gal"
+  },
+  {
+    "id": "eph",
+    "name": {
+      "de": "Epheser"
+    },
+    "alt_names": [
+      "Epheserbrief"
+    ],
+    "abbr": "Eph",
+    "testament": "nt",
+    "canonical_order": 56,
+    "chapters": 6,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "eph"
+  },
+  {
+    "id": "phil",
+    "name": {
+      "de": "Philipper"
+    },
+    "alt_names": [
+      "Philipperbrief"
+    ],
+    "abbr": "Phil",
+    "testament": "nt",
+    "canonical_order": 57,
+    "chapters": 4,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "phil"
+  },
+  {
+    "id": "kol",
+    "name": {
+      "de": "Kolosser"
+    },
+    "alt_names": [
+      "Kolosserbrief"
+    ],
+    "abbr": "Kol",
+    "testament": "nt",
+    "canonical_order": 58,
+    "chapters": 4,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "kol"
+  },
+  {
+    "id": "1thess",
+    "name": {
+      "de": "1. Thessalonicher"
+    },
+    "alt_names": [
+      "1. Thessalonicherbrief"
+    ],
+    "abbr": "1Thess",
+    "testament": "nt",
+    "canonical_order": 59,
+    "chapters": 5,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "1thess"
+  },
+  {
+    "id": "2thess",
+    "name": {
+      "de": "2. Thessalonicher"
+    },
+    "alt_names": [
+      "2. Thessalonicherbrief"
+    ],
+    "abbr": "2Thess",
+    "testament": "nt",
+    "canonical_order": 60,
+    "chapters": 3,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "2thess"
+  },
+  {
+    "id": "1tim",
+    "name": {
+      "de": "1. Timotheus"
+    },
+    "alt_names": [
+      "1. Timotheusbrief"
+    ],
+    "abbr": "1Tim",
+    "testament": "nt",
+    "canonical_order": 61,
+    "chapters": 6,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "1tim"
+  },
+  {
+    "id": "2tim",
+    "name": {
+      "de": "2. Timotheus"
+    },
+    "alt_names": [
+      "2. Timotheusbrief"
+    ],
+    "abbr": "2Tim",
+    "testament": "nt",
+    "canonical_order": 62,
+    "chapters": 4,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "2tim"
+  },
+  {
+    "id": "tit",
+    "name": {
+      "de": "Titus"
+    },
+    "alt_names": [
+      "Titusbrief"
+    ],
+    "abbr": "Tit",
+    "testament": "nt",
+    "canonical_order": 63,
+    "chapters": 3,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "tit"
+  },
+  {
+    "id": "phlm",
+    "name": {
+      "de": "Philemon"
+    },
+    "alt_names": [
+      "Philemonbrief"
+    ],
+    "abbr": "Phlm",
+    "testament": "nt",
+    "canonical_order": 64,
+    "chapters": 1,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "phlm"
+  },
+  {
+    "id": "hebr",
+    "name": {
+      "de": "Hebräer"
+    },
+    "alt_names": [
+      "Hebräerbrief"
+    ],
+    "abbr": "Hebr",
+    "testament": "nt",
+    "canonical_order": 65,
+    "chapters": 13,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "hebr"
+  },
+  {
+    "id": "jak",
+    "name": {
+      "de": "Jakobus"
+    },
+    "alt_names": [
+      "Jakobusbrief"
+    ],
+    "abbr": "Jak",
+    "testament": "nt",
+    "canonical_order": 66,
+    "chapters": 5,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "jak"
+  },
+  {
+    "id": "1petr",
+    "name": {
+      "de": "1. Petrus"
+    },
+    "alt_names": [
+      "1. Petrusbrief"
+    ],
+    "abbr": "1Petr",
+    "testament": "nt",
+    "canonical_order": 67,
+    "chapters": 5,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "1petr"
+  },
+  {
+    "id": "2petr",
+    "name": {
+      "de": "2. Petrus"
+    },
+    "alt_names": [
+      "2. Petrusbrief"
+    ],
+    "abbr": "2Petr",
+    "testament": "nt",
+    "canonical_order": 68,
+    "chapters": 3,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "2petr"
+  },
+  {
+    "id": "1joh",
+    "name": {
+      "de": "1. Johannes"
+    },
+    "alt_names": [
+      "1. Johannesbrief"
+    ],
+    "abbr": "1Joh",
+    "testament": "nt",
+    "canonical_order": 69,
+    "chapters": 5,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "1joh"
+  },
+  {
+    "id": "2joh",
+    "name": {
+      "de": "2. Johannes"
+    },
+    "alt_names": [
+      "2. Johannesbrief"
+    ],
+    "abbr": "2Joh",
+    "testament": "nt",
+    "canonical_order": 70,
+    "chapters": 1,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "2joh"
+  },
+  {
+    "id": "3joh",
+    "name": {
+      "de": "3. Johannes"
+    },
+    "alt_names": [
+      "3. Johannesbrief"
+    ],
+    "abbr": "3Joh",
+    "testament": "nt",
+    "canonical_order": 71,
+    "chapters": 1,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "3joh"
+  },
+  {
+    "id": "jud",
+    "name": {
+      "de": "Judas"
+    },
+    "alt_names": [
+      "Judasbrief"
+    ],
+    "abbr": "Jud",
+    "testament": "nt",
+    "canonical_order": 72,
+    "chapters": 1,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "jud"
+  },
+  {
+    "id": "offb",
+    "name": {
+      "de": "Offenbarung"
+    },
+    "alt_names": [
+      "Offenbarung des Johannes",
+      "Apokalypse"
+    ],
+    "abbr": "Offb",
+    "testament": "nt",
+    "canonical_order": 73,
+    "chapters": 22,
+    "deuterocanonical": false,
+    "overlay": true,
+    "legacy_id": "offb"
+  }
+]

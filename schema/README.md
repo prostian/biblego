@@ -7,7 +7,7 @@ Die Schemata sind verbindlich. Wer ein Feld braucht, das hier fehlt, ändert zue
 
 | Schema | Datendatei (Array) | Inhalt | Anforderung |
 |---|---|---|---|
-| `book.schema.json` | `data/books.json` | 73 Bücher, Zeitspanne, Overlay ja/nein | FR-06, FR-25 |
+| `book.schema.json` | `data/books.json` | 73 Bücher, Overlay ja/nein | FR-06 |
 | `place.schema.json` | `data/places.json` | Orte mit einer oder mehreren Lokalisierungen | FR-02 |
 | `event.schema.json` | `data/events.json` | Schlüsselereignisse | FR-01, FR-03, FR-04, FR-18 |
 | `story.schema.json` | `data/stories.json` | Erzählstränge (Reisen, Feldzüge, Lebenswege) | FR-08 |
@@ -58,7 +58,7 @@ Geprüft werden **`data/`** (echter Bestand) und **`data/examples/`** (Beispield
 7. **Belege:** Jeder Ort und jeder Kandidat mit `confidence: disputed` hat mindestens einen Beleg vom Typ `dataset`, `reference` oder `url` (nicht nur `bible`/`own`).
 8. **Quellen:** Jede in `sourceRef.dataset` oder `source_id` genannte Quelle steht in `sources.json` mit einer Lizenz aus der Allowlist. (Dateien werden keiner Einzelquelle zugeordnet; sie sind eigene Zusammenstellungen, deren Einzelangaben belegt sind.)
 9. **Koordinaten-Plausibilität:** Kandidaten im Raum 10° W – 65° O, 10° N – 50° N, sonst Warnung.
-10. **Schrift:** kein nichtlateinisches Zeichen in `de`-Feldern und `aliases`.
+10. **Schrift:** kein nichtlateinisches Zeichen in `de`-Feldern, `aliases` und `alt_names`.
 11. **Volltext-Abgleich (ab #32, M1):** Kapitel und Verse existieren im Volltext; `key_verse` liegt innerhalb einer `refs`-Spanne; Personen und Orte des Ereignisses kommen in der Stelle vor (sonst Warnung, FR-55).
 
 ### B. Vollständigkeitsregeln – nur für `data/`

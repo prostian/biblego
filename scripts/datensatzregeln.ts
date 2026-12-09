@@ -122,13 +122,15 @@ function nodeProblems(node: Node, path: string, context: Context): Problem[] {
   if ((node.earliest as number) > (node.latest as number)) {
     problems.push({ path, message: "earliest liegt nach latest" });
   }
-  ((node.aliases ?? []) as string[]).forEach((alias, index) => {
-    if (!LATIN.test(alias))
-      problems.push({
-        path: `${path}/aliases/${index}`,
-        message: `„${alias}“ ist nicht lateinisch`,
-      });
-  });
+  for (const field of ["aliases", "alt_names"]) {
+    ((node[field] ?? []) as string[]).forEach((name, index) => {
+      if (!LATIN.test(name))
+        problems.push({
+          path: `${path}/${field}/${index}`,
+          message: `„${name}“ ist nicht lateinisch`,
+        });
+    });
+  }
   return problems;
 }
 

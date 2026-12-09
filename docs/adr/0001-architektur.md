@@ -66,7 +66,7 @@ Verglichen wurden:
 
 - `npm run validate`: JSON-Schema-Prüfung (Ajv, Draft 2020-12) **plus** alle Regeln aus `schema/README.md`, Abschnitt „Prüfungen". Läuft lokal, in CI und im Deploy-Build.
 - `npm run build:data`: erzeugt aus `data/` die ausgelieferten Datenpakete:
-  - **Abgeleitete Felder werden im Build berechnet**, nicht im Browser: geerbter Ort (FR-04), chronologische Reihenfolge (FR-21/FR-25), gültiger Kartenstand je Ereignis (FR-33), Nummerierung je Buch
+  - **Abgeleitete Felder werden im Build berechnet**, nicht im Browser: geerbter Ort (FR-04), chronologische Reihenfolge (FR-21/FR-25), gültiger Kartenstand je Ereignis (FR-33), Nummerierung je Buch, Zeitspanne je Buch (FR-25)
   - Aufteilung: ein kleines Grundpaket (Bücher, Orte, Ereignis-Kurzdaten für die Startansicht) und je Buch ein Detailpaket (Zusammenfassungen, Schlüsselverse) – nachgeladen bei Bedarf (NFR-01)
   - Schlüsselvers-Texte werden aus dem Volltext gezogen; der Volltext wird nicht ausgeliefert (FR-41)
 - Die Fachlogik dafür liegt in `src/domain/` und wird von Build-Skripten und App gemeinsam genutzt.
