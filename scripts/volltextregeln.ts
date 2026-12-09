@@ -1,8 +1,9 @@
 import { liesIn, type BibleRef } from "../src/domain/bibelstelle.ts";
-import type { Dataset, Finding, Node } from "./datenpruefung.ts";
+import type { Dataset, Finding } from "./datenpruefung.ts";
 import {
   loadFulltext,
   missingVerses,
+  translationFinder,
   versesIn,
   type Fulltext,
 } from "./volltext.ts";
@@ -41,16 +42,11 @@ function namesById(dataset: Dataset, file: "places" | "persons") {
   );
 }
 
-/** Volltext über die Übersetzung des Buchs; Stellen in vulgate erst ab #35. */
 function fulltextFinder(dataset: Dataset): Context["fulltextOf"] {
-  const books = (dataset.books ?? []) as Node[];
-  const translationOf = new Map(
-    books.map((book) => [book.id, book.translation as string | undefined]),
-  );
+  const translationOf = translationFinder(dataset);
   return (ref) => {
-    const translation = translationOf.get(ref.book);
-    if (!translation || ref.versification === "vulgate") return undefined;
-    return loadFulltext(translation);
+    const translation = translationOf(ref);
+    return translation ? loadFulltext(translation) : undefined;
   };
 }
 

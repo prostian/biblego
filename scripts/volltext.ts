@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { liesIn, type BibleRef } from "../src/domain/bibelstelle.ts";
+import type { Dataset, Node } from "./datenpruefung.ts";
 
 export interface Verse {
   book: string;
@@ -44,6 +45,18 @@ export function loadFulltext(translation: string): Fulltext | undefined {
     loaded.set(translation, tsv === undefined ? undefined : parseFulltext(tsv));
   }
   return loaded.get(translation);
+}
+
+/** Übersetzung, deren Volltext für eine Stelle gilt; vulgate-Stellen erst ab #35. */
+export function translationFinder(
+  dataset: Dataset,
+): (ref: BibleRef) => string | undefined {
+  const books = (dataset.books ?? []) as Node[];
+  const translationOf = new Map(
+    books.map((book) => [book.id, book.translation as string | undefined]),
+  );
+  return (ref) =>
+    ref.versification === "vulgate" ? undefined : translationOf.get(ref.book);
 }
 
 export function versesIn(fulltext: Fulltext, ref: BibleRef): Verse[] {
