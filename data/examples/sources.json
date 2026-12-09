@@ -5,7 +5,9 @@
     "url": "https://github.com/openbibleinfo/Bible-Geocoding-Data",
     "license": "CC-BY-4.0",
     "commercial_use": true,
-    "attribution": "Ortsdaten: OpenBible.info, CC BY 4.0"
+    "attribution": "Ortsdaten: OpenBible.info, CC BY 4.0",
+    "version": "Beispiel",
+    "retrieved": "2026-12-08"
   },
   {
     "id": "eurostat-gisco-countries",
@@ -14,6 +16,8 @@
     "license": "EuroGeographics-GISCO",
     "commercial_use": false,
     "attribution": "© EuroGeographics bezüglich der Verwaltungsgrenzen; © UN-FAO; Quelle: Europäische Kommission – Eurostat/GISCO",
+    "version": "Beispiel",
+    "retrieved": "2026-12-08",
     "note": "Nur generalisiert ab 1:1.000.000"
   },
   {
@@ -22,7 +26,9 @@
     "url": "https://ebible.org/find/details.php?id=deuelo",
     "license": "public-domain",
     "commercial_use": true,
-    "attribution": "Elberfelder 1905, gemeinfrei"
+    "attribution": "Elberfelder 1905, gemeinfrei",
+    "version": "Beispiel",
+    "retrieved": "2026-12-08"
   },
   {
     "id": "allioli-arndt-1914",
@@ -30,6 +36,8 @@
     "license": "public-domain",
     "commercial_use": true,
     "attribution": "Allioli/Arndt 1914, gemeinfrei",
+    "version": "Beispiel",
+    "retrieved": "2026-12-08",
     "note": "Nutzungsbedingungen der digitalen Abschrift prüfen (FR-44)"
   },
   {

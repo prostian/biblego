@@ -55,6 +55,16 @@ test.each([
     "sources.json#/0/license",
   ],
   [
+    "fremde Quelle ohne Version",
+    { "sources/0/version": undefined },
+    "sources.json#/0",
+  ],
+  [
+    "fremde Quelle ohne Bezugsdatum",
+    { "sources/0/retrieved": undefined },
+    "sources.json#/0",
+  ],
+  [
     "symbolic außerhalb Gen 1,1–11,26",
     { "events/7/date/precision": "symbolic" },
     "events.json#/7/date",
@@ -69,6 +79,15 @@ test.each([
     (finding) => !finding.warning,
   );
   expect(errors.map(({ file, path }) => `${file}#${path}`)).toContain(location);
+});
+
+test("eigene Quelle braucht weder Version noch Bezugsdatum", () => {
+  const ownSource = {
+    "sources/0/license": "own",
+    "sources/0/version": undefined,
+    "sources/0/retrieved": undefined,
+  };
+  expect(checkDataset(examplesWith(ownSource))).toEqual([]);
 });
 
 test("ungültiges JSON nennt die Datei", () => {
