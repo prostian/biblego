@@ -106,7 +106,7 @@
     },
     "bibleRef": {
       "type": "object",
-      "description": "Bibelstelle. Kapitel/Vers nach der Zählung der Übersetzung des Buchs; Zusätze zu Ester/Daniel nach Vulgata-Zählung (FR-44).",
+      "description": "Bibelstelle. Kapitel und Vers folgen immer der Zählung des angezeigten Textes: kjv für die Elberfelder 1905, vulgate für Allioli/Arndt und die Zusätze zu Ester/Daniel (FR-40, FR-44).",
       "required": [
         "book",
         "chapter"
@@ -133,10 +133,10 @@
         },
         "versification": {
           "enum": [
-            "masoretic",
+            "kjv",
             "vulgate"
           ],
-          "default": "masoretic"
+          "default": "kjv"
         }
       },
       "additionalProperties": false

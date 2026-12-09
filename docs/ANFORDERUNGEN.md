@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | **1.5 – Basis für die Umsetzung** |
+| **Version** | **1.6 – Basis für die Umsetzung** |
 | **Datum** | 2026-12-09 |
 | **Repository** | https://github.com/prostian/biblego |
 | **Stakeholder / Product Owner** | Markus |
@@ -130,7 +130,7 @@ Kein Overlay für: Hiob, Psalmen, Sprüche, Prediger, Hoheslied, Weisheit, Jesus
 
 | ID | Issue | Anforderung | Meilenstein |
 |---|---|---|---|
-| FR-40 | #31 | **Elberfelder 1905 (unrevidiert)**, gemeinfrei, urtextnah übersetzt | M1 |
+| FR-40 | #31 | **Elberfelder 1905 (unrevidiert)**, gemeinfrei, urtextnah übersetzt. Stellenangaben folgen immer der Zählung des angezeigten Textes: Elberfelder in englischer Zählung (KJV), Allioli/Arndt und Zusätze zu Ester/Daniel in Vulgata-Zählung | M1 |
 | FR-41 | #32 | Ausgeliefert werden **nur Schlüsselverse**; Volltext nur im Build | M1 |
 | FR-42 | #33 | Detail: **Schlüsselvers als Text + „Die ganze Erzählung: Buch X–Y"**, kein Aufklappen | M1 |
 | FR-44 | #35 | Deuterokanonische Bücher und Zusätze zu Ester/Daniel: **Allioli/Arndt 1914** (nur Schlüsselverse) | M4 |
@@ -263,7 +263,8 @@ Siehe `docs/scope.md` (DOC-01, #46). Kurz: Suche, Link-Vorschau beim Teilen, Erz
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1–0.15 | 2026-12-08 | Erarbeitung in Abstimmungsrunden mit dem Stakeholder: Ziel, Zielgruppe, Kanon, Übersetzung, Datierung, Ortsvererbung, Overlay, Basiskarte, Lizenzen, Recht, Offline, Hosting, Nachfolge von bibleland, Datenmodell (PR #58), Architektur (ADR 0001, Vue 3) |
-| **1.5** | 2026-12-09 | Zeitspanne je Buch wird im Build aus den Ereignissen berechnet (bei Briefen aus dem Abfassungsereignis) statt in `data/books.json` gespeichert; Bücher ohne Ereignisse haben keine Zeitspanne (FR-06, FR-25, #13) |
+| **1.6** | 2026-12-09 | Verszählung: Stellenangaben folgen immer der Zählung des angezeigten Textes; die Elberfelder 1905 zählt englisch (`kjv` statt `masoretic` im Schema), Allioli/Arndt und die Zusätze zu Ester/Daniel nach der Vulgata (FR-40, #31) |
+| 1.5 | 2026-12-09 | Zeitspanne je Buch wird im Build aus den Ereignissen berechnet (bei Briefen aus dem Abfassungsereignis) statt in `data/books.json` gespeichert; Bücher ohne Ereignisse haben keine Zeitspanne (FR-06, FR-25, #13) |
 | 1.4 | 2026-12-08 | Staging über IONOS-Staging-Deployment des Branches `dev` statt dev.biblego.info; `main` bis zum Release unverändert; Lizenzinhaber Markus Tuma |
 | 1.3 | 2026-12-08 | Klärungen aus der Durchsicht durch Claude Code: Urgeschichte präzisiert (Gen 1,1–11,26), Prüfregeln in Datensatz- und Vollständigkeitsregeln getrennt, Ankerpunkte über Bibelstellen definiert, Laufzeit-Leistungstests in eigenes Issue, Quellenseite zu NFR-11 |
 | 1.2 | 2026-12-08 | Leichtgewichtigkeit als Leitprinzip; Mindestgeräte Galaxy S10, iPhone 11, ältere Laptops; Prüfung per CPU-Drosselung in der CI |

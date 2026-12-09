@@ -31,6 +31,7 @@ Beispieldaten, die gegen alle Schemata validieren: `data/examples/`.
 - **Orte** haben Kandidaten mit Beleg; `unknown` hat keine Koordinate (kein Platzhalter 0/0).
 - **Ereignis mit `place_origin: explicit`** braucht einen Ort. Geerbte Orte werden **berechnet**, nicht gespeichert (FR-04).
 - **Parallelberichte** sind ein Ereignis mit mehreren `refs`.
+- **Verszählung:** Stellenangaben folgen immer der Zählung des angezeigten Textes: `kjv` (Elberfelder 1905, Standard) oder `vulgate` (Allioli/Arndt und Zusätze zu Ester/Daniel).
 - **Schlüsselvers + Spanne:** `key_verse` wird als Text gezeigt, `refs` geben die volle Versspanne der Handlung an (FR-42).
 - **Lizenzen** nur aus der Allowlist in `source.schema.json` (NFR-07). Jede Quelle außer `own` hat `version` und `retrieved`; `EuroGeographics-GISCO` ist immer `commercial_use: false`.
 
