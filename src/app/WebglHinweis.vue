@@ -2,13 +2,13 @@
   <main>
     <h1>BibleGo kann hier nicht starten</h1>
     <p>
-      Die Karte braucht eine Grafikfunktion (WebGL&nbsp;2), die dieser Browser
+      Die Karte braucht eine Grafikfunktion (WebGL&nbsp;2), die dein Browser
       nicht bereitstellt.
     </p>
     <p>
-      Bitte BibleGo in einem aktuellen Browser öffnen, zum Beispiel Chrome,
-      Edge, Firefox oder Safari. Ist der Browser schon aktuell, hilft es oft, in
-      seinen Einstellungen die Hardwarebeschleunigung einzuschalten.
+      Öffne BibleGo in einem aktuellen Browser, zum Beispiel Chrome, Edge,
+      Firefox oder Safari. Ist dein Browser schon aktuell, schalte in seinen
+      Einstellungen die Hardwarebeschleunigung ein.
     </p>
   </main>
 </template>
