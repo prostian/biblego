@@ -84,6 +84,17 @@ test.each([
     { "places/4/candidates/0/confidence": "disputed" },
     "places.json#/4/candidates/0",
   ],
+  ["Ereignis ohne Bibelstelle", { "events/7/refs": [] }, "events.json#/7/refs"],
+  [
+    "Koordinate ohne Beleg",
+    { "places/0/candidates/0/sources": [] },
+    "places.json#/0/candidates/0/sources",
+  ],
+  [
+    "Ort unknown mit Koordinate",
+    { "places/0/confidence": "unknown" },
+    "places.json#/0/candidates",
+  ],
 ])("%s schlägt fehl", (_, changes, location) => {
   const errors = checkDataset(examplesWith(changes)).filter(
     (finding) => !finding.warning,
