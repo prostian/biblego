@@ -52,46 +52,63 @@ export function formatRef(ref: BibleRef): string {
   return verse_to ? `${start}–${verse_to}` : start;
 }
 
+/** Ende einer Stelle; ohne verse reicht sie bis ans Kapitelende. */
+interface Bound {
+  chapter: number;
+  verse?: number;
+}
+
 /**
- * Letzter Vers der Stelle; undefined heißt Kapitelende ohne Umzählung. Liegt
- * am Kapitelende eine Umzählung, ist der höchste umgezählte Vers das Ende:
- * In den Kapiteln, die bibleland betrifft, reicht die Verschiebung bis dorthin.
+ * Ende eines hebräischen Kapitels in kjv; undefined, wenn es gleich bleibt.
+ * Ist im Kapitel umgezählt, endet es beim höchsten umgezählten Vers: In den
+ * Kapiteln, die bibleland betrifft, reicht die Verschiebung bis dorthin.
+ * Beginnt das nächste Kapitel schon in diesem (Jona 2,1 → 1,17), endet es davor.
  */
-function lastVerse(ref: BibleRef, hebrew: Versification): number | undefined {
-  if (ref.verse_to) return ref.verse_to;
-  if (ref.verse_from && !ref.chapter_to) return ref.verse_from;
-  const prefix = `${ref.book} ${ref.chapter_to ?? ref.chapter},`;
+function chapterEnd(book: string, chapter: number, hebrew: Versification) {
+  const prefix = `${book} ${chapter},`;
   const renumbered = [...hebrew.keys()]
     .filter((key) => key.startsWith(prefix))
     .map((key) => Number(key.slice(prefix.length)));
-  return renumbered.length > 0 ? Math.max(...renumbered) : undefined;
+  if (renumbered.length > 0) {
+    return hebrew.get(`${prefix}${Math.max(...renumbered)}`);
+  }
+  const next = hebrew.get(`${book} ${chapter + 1},1`);
+  return next?.chapter === chapter
+    ? { chapter, verse: next.verse - 1 }
+    : undefined;
 }
 
-function fromBounds(book: string, from: Verse, to: Verse | undefined) {
-  const ref: BibleRef = { book, chapter: from.chapter, verse_from: from.verse };
-  if (!to) return ref;
-  if (to.chapter !== from.chapter) ref.chapter_to = to.chapter;
-  if (to.chapter !== from.chapter || to.verse !== from.verse) {
-    ref.verse_to = to.verse;
+function endBound(ref: BibleRef, hebrew: Versification): Bound {
+  const chapter = ref.chapter_to ?? ref.chapter;
+  const verse = ref.verse_to ?? (ref.chapter_to ? undefined : ref.verse_from);
+  if (verse) {
+    return hebrew.get(`${ref.book} ${chapter},${verse}`) ?? { chapter, verse };
   }
+  return chapterEnd(ref.book, chapter, hebrew) ?? { chapter };
+}
+
+/** Neue Stelle aus den Grenzen; ganze Kapitel bleiben ganze Kapitel. */
+function fromBounds(original: BibleRef, from: Verse, to: Bound) {
+  const { book } = original;
+  const chapter_to = to.chapter !== from.chapter ? to.chapter : undefined;
+  if (to.verse === undefined && !original.verse_from && from.verse === 1) {
+    return { book, chapter: from.chapter, ...(chapter_to && { chapter_to }) };
+  }
+  const ref: BibleRef = { book, chapter: from.chapter, verse_from: from.verse };
+  if (to.verse === undefined) return { ...ref, chapter_to: to.chapter };
+  if (chapter_to) ref.chapter_to = chapter_to;
+  if (chapter_to || to.verse !== from.verse) ref.verse_to = to.verse;
   return ref;
 }
 
 /** Stelle in hebräischer Zählung → kjv; ohne Abweichung unverändert. */
 export function toKjv(ref: BibleRef, hebrew: Versification): BibleRef {
-  const at = (chapter: number, verse: number): Verse =>
-    hebrew.get(`${ref.book} ${chapter},${verse}`) ?? { chapter, verse };
-  const startKey = `${ref.book} ${ref.chapter},${ref.verse_from ?? 1}`;
-  const lastChapter = ref.chapter_to ?? ref.chapter;
-  const endVerse = lastVerse(ref, hebrew);
-  const endKey = `${ref.book} ${lastChapter},${endVerse}`;
-  if (!hebrew.has(startKey) && !hebrew.has(endKey)) return ref;
-  const from = at(ref.chapter, ref.verse_from ?? 1);
-  if (endVerse === undefined) {
-    return {
-      ...fromBounds(ref.book, from, undefined),
-      chapter_to: lastChapter,
-    };
-  }
-  return fromBounds(ref.book, from, at(lastChapter, endVerse));
+  const verse = ref.verse_from ?? 1;
+  const from = hebrew.get(`${ref.book} ${ref.chapter},${verse}`) ?? {
+    chapter: ref.chapter,
+    verse,
+  };
+  const to = endBound(ref, hebrew);
+  const result = fromBounds(ref, from, to);
+  return formatRef(result) === formatRef(ref) ? ref : result;
 }

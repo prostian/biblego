@@ -19,6 +19,7 @@ const TVTMS = [
   row("Hebrew", "Psa.3:1", "Psa.3:Title", "Renumber title"),
   row("Hebrew", "Gen.32:23", "Gen.32:22", "Renumber verse"),
   row("Hebrew", "Gen.32:33", "Gen.32:32", "Renumber verse"),
+  row("Hebrew", "Jon.2:1", "Jon.1:17", "Renumber verse"),
   "#DataEnd(Expanded)",
   row("Hebrew", "Dan.6:3", "Dan.6:2", "Renumber verse"),
 ].join("\n");
@@ -27,6 +28,7 @@ const BOOKS = new Map([
   ["Dan", "dan"],
   ["Mal", "mal"],
   ["Psa", "ps"],
+  ["Jon", "jona"],
 ]);
 const hebrew = parseVersification(TVTMS, BOOKS);
 
@@ -39,6 +41,7 @@ test("liest nur hebräische Umzählungen aus dem Abschnitt Expanded", () => {
     "dan 6,29",
     "gen 32,23",
     "gen 32,33",
+    "jona 2,1",
   ]);
   expect(hebrew.get("mal 3,19")).toEqual({ chapter: 4, verse: 1 });
 });
@@ -56,6 +59,11 @@ test.each([
     "dan 5,31–6,28",
   ],
   ["Kapitel mit verschobenem Ende", { book: "mal", chapter: 3 }, "mal 3,1–4,6"],
+  [
+    "Kapitel, in dem das nächste beginnt",
+    { book: "jona", chapter: 1 },
+    "jona 1,1–16",
+  ],
 ])("%s wird umgerechnet", (_, ref, expected) => {
   expect(formatRef(toKjv(ref, hebrew))).toBe(expected);
 });

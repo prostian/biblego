@@ -1513,7 +1513,9 @@
     "refs": [
       {
         "book": "gen",
-        "chapter": 31
+        "chapter": 31,
+        "verse_from": 1,
+        "verse_to": 54
       }
     ],
     "key_verse": {
@@ -2595,7 +2597,9 @@
     "refs": [
       {
         "book": "num",
-        "chapter": 16
+        "chapter": 16,
+        "verse_from": 1,
+        "verse_to": 35
       }
     ],
     "key_verse": {
@@ -4015,7 +4019,9 @@
     "refs": [
       {
         "book": "1sam",
-        "chapter": 23
+        "chapter": 23,
+        "verse_from": 1,
+        "verse_to": 28
       }
     ],
     "key_verse": {
@@ -4581,7 +4587,9 @@
     "refs": [
       {
         "book": "2sam",
-        "chapter": 18
+        "chapter": 18,
+        "verse_from": 1,
+        "verse_to": 32
       }
     ],
     "key_verse": {
@@ -5559,7 +5567,9 @@
     "refs": [
       {
         "book": "2koen",
-        "chapter": 11
+        "chapter": 11,
+        "verse_from": 1,
+        "verse_to": 20
       }
     ],
     "key_verse": {
@@ -7117,7 +7127,9 @@
     "refs": [
       {
         "book": "dan",
-        "chapter": 5
+        "chapter": 5,
+        "verse_from": 1,
+        "verse_to": 30
       }
     ],
     "key_verse": {
@@ -7232,7 +7244,9 @@
     "refs": [
       {
         "book": "hos",
-        "chapter": 1
+        "chapter": 1,
+        "verse_from": 1,
+        "verse_to": 9
       }
     ],
     "key_verse": {
@@ -7340,7 +7354,9 @@
     "refs": [
       {
         "book": "jona",
-        "chapter": 1
+        "chapter": 1,
+        "verse_from": 1,
+        "verse_to": 16
       }
     ],
     "key_verse": {
@@ -7450,7 +7466,9 @@
     "refs": [
       {
         "book": "nah",
-        "chapter": 1
+        "chapter": 1,
+        "verse_from": 1,
+        "verse_to": 14
       }
     ],
     "key_verse": {
@@ -7629,7 +7647,9 @@
     "refs": [
       {
         "book": "sach",
-        "chapter": 1
+        "chapter": 1,
+        "verse_from": 1,
+        "verse_to": 17
       }
     ],
     "key_verse": {
