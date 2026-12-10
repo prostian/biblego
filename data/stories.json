@@ -1,0 +1,949 @@
+[
+  {
+    "id": "gen-vorlaeufig",
+    "title": {
+      "de": "1. Mose (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "schoepfung",
+      "garten-eden",
+      "suendenfall",
+      "kain-abel",
+      "henoch-entrueckung",
+      "sintflut",
+      "arche-ararat",
+      "noah-bund",
+      "voelkertafel",
+      "turmbau-babel",
+      "abraham-koenigsschlacht",
+      "melchisedek-segen",
+      "hagar-ismael",
+      "beschneidungsbund",
+      "mamre-besuch",
+      "sodom-zerstoerung",
+      "hagar-wueste",
+      "isaak-opferung",
+      "sara-tod",
+      "rebekka-brautwerbung",
+      "jakob-esau-geburt",
+      "erstgeburtsrecht",
+      "isaak-gerar",
+      "jakob-segen",
+      "himmelsleiter",
+      "jakob-laban",
+      "jakob-rueckkehr",
+      "jabbok-kampf",
+      "jakob-esau-versoehnung",
+      "dina-sichem",
+      "rahel-tod",
+      "josef-verkauft",
+      "josef-potifar",
+      "josef-traumdeutung",
+      "brueder-aegypten",
+      "josef-offenbart",
+      "jakob-aegypten",
+      "jakob-segen-soehne",
+      "josef-tod"
+    ]
+  },
+  {
+    "id": "abraham-wanderung",
+    "title": {
+      "de": "Abrahams Wanderung"
+    },
+    "kind": "journey",
+    "event_ids": [
+      "terach-auszug-ur",
+      "abraham-berufung",
+      "abraham-kanaan",
+      "abraham-aegypten",
+      "abraham-lot-trennung",
+      "abraham-bund",
+      "isaak-geburt"
+    ],
+    "route_id": "abraham-wanderung",
+    "person_ids": [
+      "abraham",
+      "sara",
+      "lot",
+      "terach"
+    ]
+  },
+  {
+    "id": "ex-vorlaeufig",
+    "title": {
+      "de": "2. Mose (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "israel-fronarbeit",
+      "mose-geburt",
+      "mose-flucht",
+      "dornbusch",
+      "plagen",
+      "goldenes-kalb",
+      "stiftshuette"
+    ]
+  },
+  {
+    "id": "exodus-route",
+    "title": {
+      "de": "Der Exodus"
+    },
+    "kind": "journey",
+    "event_ids": [
+      "passa-auszug",
+      "schilfmeer",
+      "mara-elim",
+      "manna",
+      "rafidim-wasser",
+      "sinai-bund",
+      "kundschafter",
+      "eherne-schlange",
+      "sihon-og",
+      "mose-tod"
+    ],
+    "route_id": "exodus-route",
+    "person_ids": [
+      "mose",
+      "aaron",
+      "mirjam"
+    ]
+  },
+  {
+    "id": "lev-vorlaeufig",
+    "title": {
+      "de": "3. Mose (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "aaron-einsetzung"
+    ]
+  },
+  {
+    "id": "num-vorlaeufig",
+    "title": {
+      "de": "4. Mose (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "korach-aufstand",
+      "mose-fels",
+      "bileam"
+    ]
+  },
+  {
+    "id": "josua-feldzug",
+    "title": {
+      "de": "Josuas Feldzüge"
+    },
+    "kind": "campaign",
+    "event_ids": [
+      "jordan-durchzug",
+      "jericho-fall",
+      "ai-eroberung",
+      "gibeon-list",
+      "sonne-gibeon",
+      "hazor-eroberung",
+      "landverteilung"
+    ],
+    "route_id": "josua-feldzug",
+    "person_ids": [
+      "josua",
+      "kaleb"
+    ]
+  },
+  {
+    "id": "jos-vorlaeufig",
+    "title": {
+      "de": "Josua (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "sichem-bundeserneuerung",
+      "josua-tod"
+    ]
+  },
+  {
+    "id": "ri-vorlaeufig",
+    "title": {
+      "de": "Richter (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "otniel",
+      "ehud-eglon",
+      "debora-sisera",
+      "gideon-midianiter",
+      "abimelech-sichem",
+      "jeftah",
+      "simson-geburt",
+      "simson-delila",
+      "simson-tod"
+    ]
+  },
+  {
+    "id": "rut-vorlaeufig",
+    "title": {
+      "de": "Rut (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "rut-boas"
+    ]
+  },
+  {
+    "id": "1sam-vorlaeufig",
+    "title": {
+      "de": "1. Samuel (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "samuel-berufung",
+      "lade-verlust",
+      "lade-aschdod",
+      "lade-rueckkehr",
+      "saul-koenig",
+      "saul-jabesch",
+      "saul-verworfen",
+      "david-salbung",
+      "david-goliat",
+      "david-jonatan",
+      "david-flucht",
+      "david-nob",
+      "david-adullam",
+      "david-keila",
+      "david-engedi",
+      "david-abigail",
+      "david-ziklag",
+      "saul-endor",
+      "saul-tod"
+    ]
+  },
+  {
+    "id": "2sam-vorlaeufig",
+    "title": {
+      "de": "2. Samuel (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "david-hebron",
+      "abner-tod",
+      "david-gesamtisrael",
+      "jerusalem-eroberung",
+      "lade-jerusalem",
+      "davidbund",
+      "david-batseba",
+      "natan-anklage",
+      "absalom-aufstand",
+      "absalom-tod",
+      "volkszaehlung"
+    ]
+  },
+  {
+    "id": "1koen-vorlaeufig",
+    "title": {
+      "de": "1. Könige (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "salomo-koenig",
+      "salomo-weisheit",
+      "salomo-urteil",
+      "tempelbau",
+      "tempelweihe",
+      "saba-besuch",
+      "salomo-abfall",
+      "reichsteilung",
+      "jerobeam-kaelber",
+      "schischak",
+      "omri-samaria",
+      "ahab-isebel",
+      "elia-duerre",
+      "elia-zarpat",
+      "karmel-gottesurteil",
+      "elia-horeb",
+      "elisa-berufung",
+      "nabot-weinberg",
+      "ahab-tod"
+    ]
+  },
+  {
+    "id": "2koen-vorlaeufig",
+    "title": {
+      "de": "2. Könige (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "elia-entrueckung",
+      "mescha-aufstand",
+      "elisa-schunem",
+      "naaman-heilung",
+      "jehu-revolution",
+      "joasch-rettung",
+      "joasch-tempel",
+      "samaria-fall",
+      "hiskia-reform",
+      "lachisch-belagerung",
+      "sanherib-belagerung",
+      "manasse-abfall",
+      "josia-gesetzbuch",
+      "josia-reform",
+      "josia-megiddo",
+      "jerusalem-belagerung"
+    ]
+  },
+  {
+    "id": "exil-babylon",
+    "title": {
+      "de": "Die Deportation nach Babylon"
+    },
+    "kind": "journey",
+    "event_ids": [
+      "jojachin-deportation",
+      "zedekia-riblah",
+      "jerusalem-zerstoerung"
+    ],
+    "route_id": "exil-babylon",
+    "person_ids": [
+      "zedekia",
+      "nebukadnezar",
+      "hesekiel",
+      "daniel"
+    ]
+  },
+  {
+    "id": "2chr-vorlaeufig",
+    "title": {
+      "de": "2. Chronik (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "asa-reform",
+      "usija-aussatz",
+      "siloah-tunnel"
+    ]
+  },
+  {
+    "id": "rueckkehr-babylon",
+    "title": {
+      "de": "Rückkehr aus dem Exil"
+    },
+    "kind": "journey",
+    "event_ids": [
+      "kyros-edikt",
+      "rueckkehr-serubbabel",
+      "esra-rueckkehr",
+      "nehemia-mauerbau"
+    ],
+    "route_id": "rueckkehr-babylon",
+    "person_ids": [
+      "serubbabel",
+      "jeschua",
+      "esra",
+      "nehemia"
+    ]
+  },
+  {
+    "id": "esr-vorlaeufig",
+    "title": {
+      "de": "Esra (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "grundsteinlegung-tempel",
+      "tempelweihe-zweiter"
+    ]
+  },
+  {
+    "id": "neh-vorlaeufig",
+    "title": {
+      "de": "Nehemia (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "esra-toralesung"
+    ]
+  },
+  {
+    "id": "est-vorlaeufig",
+    "title": {
+      "de": "Ester (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "ester-koenigin",
+      "haman-plan",
+      "ester-rettung"
+    ]
+  },
+  {
+    "id": "hiob-vorlaeufig",
+    "title": {
+      "de": "Hiob (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "hiob-pruefung"
+    ]
+  },
+  {
+    "id": "ps-vorlaeufig",
+    "title": {
+      "de": "Psalmen (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "psalmen-david"
+    ]
+  },
+  {
+    "id": "spr-vorlaeufig",
+    "title": {
+      "de": "Sprüche (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "sprueche-salomo"
+    ]
+  },
+  {
+    "id": "pred-vorlaeufig",
+    "title": {
+      "de": "Prediger (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "prediger"
+    ]
+  },
+  {
+    "id": "hld-vorlaeufig",
+    "title": {
+      "de": "Hoheslied (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "hoheslied"
+    ]
+  },
+  {
+    "id": "jes-vorlaeufig",
+    "title": {
+      "de": "Jesaja (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "jesaja-berufung",
+      "ahas-krieg"
+    ]
+  },
+  {
+    "id": "jer-vorlaeufig",
+    "title": {
+      "de": "Jeremia (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "jeremia-berufung",
+      "jeremia-schriftrolle",
+      "gedalja-ermordung",
+      "jeremia-aegypten",
+      "karkemisch-schlacht"
+    ]
+  },
+  {
+    "id": "klgl-vorlaeufig",
+    "title": {
+      "de": "Klagelieder (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "klagelieder-jerusalem"
+    ]
+  },
+  {
+    "id": "hes-vorlaeufig",
+    "title": {
+      "de": "Hesekiel (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "hesekiel-berufung"
+    ]
+  },
+  {
+    "id": "dan-vorlaeufig",
+    "title": {
+      "de": "Daniel (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "daniel-deportation",
+      "belsazar-menetekel",
+      "babylon-fall",
+      "daniel-loewengrube"
+    ]
+  },
+  {
+    "id": "hos-vorlaeufig",
+    "title": {
+      "de": "Hosea (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "hosea-ehe"
+    ]
+  },
+  {
+    "id": "am-vorlaeufig",
+    "title": {
+      "de": "Amos (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "amos-bethel"
+    ]
+  },
+  {
+    "id": "obd-vorlaeufig",
+    "title": {
+      "de": "Obadja (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "obadja-edom"
+    ]
+  },
+  {
+    "id": "jona-vorlaeufig",
+    "title": {
+      "de": "Jona (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "jona-flucht",
+      "jona-ninive"
+    ]
+  },
+  {
+    "id": "mi-vorlaeufig",
+    "title": {
+      "de": "Micha (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "micha-bethlehem"
+    ]
+  },
+  {
+    "id": "nah-vorlaeufig",
+    "title": {
+      "de": "Nahum (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "nahum-ninive",
+      "ninive-fall"
+    ]
+  },
+  {
+    "id": "hab-vorlaeufig",
+    "title": {
+      "de": "Habakuk (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "habakuk-frage"
+    ]
+  },
+  {
+    "id": "zef-vorlaeufig",
+    "title": {
+      "de": "Zefanja (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "zefanja-gericht"
+    ]
+  },
+  {
+    "id": "hag-vorlaeufig",
+    "title": {
+      "de": "Haggai (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "haggai-aufruf"
+    ]
+  },
+  {
+    "id": "sach-vorlaeufig",
+    "title": {
+      "de": "Sacharja (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "sacharja-nachtgesichte"
+    ]
+  },
+  {
+    "id": "mal-vorlaeufig",
+    "title": {
+      "de": "Maleachi (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "maleachi-schluss"
+    ]
+  },
+  {
+    "id": "mt-vorlaeufig",
+    "title": {
+      "de": "Matthäus (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "magier-bethlehem",
+      "kindermord-bethlehem",
+      "taufe-jesu",
+      "versuchung-wueste",
+      "bergpredigt",
+      "matthaeus-berufung",
+      "seewandel"
+    ]
+  },
+  {
+    "id": "flucht-aegypten",
+    "title": {
+      "de": "Die Flucht nach Ägypten"
+    },
+    "kind": "journey",
+    "event_ids": [
+      "flucht-nach-aegypten",
+      "rueckkehr-nazareth"
+    ],
+    "route_id": "flucht-aegypten",
+    "person_ids": [
+      "josef-nt",
+      "maria",
+      "jesus"
+    ]
+  },
+  {
+    "id": "jesus-galilaea",
+    "title": {
+      "de": "Jesu Wirken in Galiläa"
+    },
+    "kind": "journey",
+    "event_ids": [
+      "kapernaum-umzug",
+      "kanaanaeische-frau",
+      "petrusbekenntnis",
+      "besessener-gadara",
+      "speisung-fuenftausend",
+      "verklaerung",
+      "fischzug-berufung"
+    ],
+    "route_id": "jesus-galilaea",
+    "person_ids": [
+      "jesus",
+      "petrus",
+      "johannes"
+    ]
+  },
+  {
+    "id": "mk-vorlaeufig",
+    "title": {
+      "de": "Markus (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "johannes-predigt",
+      "zwoelf-berufung",
+      "sturmstillung",
+      "jairus-tochter",
+      "johannes-enthauptung",
+      "blinder-bartimaeus",
+      "einzug-jerusalem",
+      "tempelreinigung-synopt",
+      "oelbergrede",
+      "getsemane",
+      "verhoer-hoherrat"
+    ]
+  },
+  {
+    "id": "lk-vorlaeufig",
+    "title": {
+      "de": "Lukas (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "zacharias-verkuendigung",
+      "verkuendigung-maria",
+      "maria-elisabet",
+      "johannes-geburt",
+      "jesus-geburt",
+      "hirten-engel",
+      "darstellung-tempel",
+      "jesus-zwoelfjaehrig",
+      "nazareth-ablehnung",
+      "hauptmann-kapernaum",
+      "barmherziger-samariter",
+      "marta-maria",
+      "verlorener-sohn",
+      "zachaeus",
+      "abendmahl",
+      "petrus-verleugnung",
+      "emmaus-juenger"
+    ]
+  },
+  {
+    "id": "joh-vorlaeufig",
+    "title": {
+      "de": "Johannes (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "erste-juenger",
+      "hochzeit-kana",
+      "tempelreinigung-joh",
+      "tempelumbau-herodes",
+      "nikodemus-gespraech",
+      "samaritanerin",
+      "lazarus-auferweckung",
+      "salbung-betanien",
+      "verhaftung-jesu",
+      "prozess-pilatus",
+      "kreuzigung",
+      "grablegung",
+      "auferstehung",
+      "thomas-zweifel",
+      "johannesevangelium",
+      "erscheinung-see"
+    ]
+  },
+  {
+    "id": "apg-vorlaeufig",
+    "title": {
+      "de": "Apostelgeschichte (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "himmelfahrt",
+      "matthias-wahl",
+      "pfingsten",
+      "petrus-pfingstpredigt",
+      "lahmer-tempeltor",
+      "hoherrat-verhoer",
+      "gamaliel-rat",
+      "sieben-diakone",
+      "stephanus-martyrium",
+      "philippus-samaria",
+      "kaemmerer-taufe",
+      "damaskus-bekehrung",
+      "petrus-lydda-joppe",
+      "kornelius-taufe",
+      "antiochia-gemeinde",
+      "jakobus-hinrichtung",
+      "petrus-befreiung",
+      "apostelkonzil",
+      "trennung-barnabas",
+      "caesarea-haft",
+      "agrippa-verteidigung"
+    ]
+  },
+  {
+    "id": "paulus-1",
+    "title": {
+      "de": "Erste Missionsreise des Paulus"
+    },
+    "kind": "journey",
+    "event_ids": [
+      "aussendung-erste-reise",
+      "zypern-mission",
+      "antiochia-pisidien-predigt",
+      "lystra-steinigung"
+    ],
+    "route_id": "paulus-1",
+    "person_ids": [
+      "paulus",
+      "barnabas",
+      "markus"
+    ]
+  },
+  {
+    "id": "paulus-2",
+    "title": {
+      "de": "Zweite Missionsreise des Paulus"
+    },
+    "kind": "journey",
+    "event_ids": [
+      "timotheus-anschluss",
+      "vision-mazedonien",
+      "lydia-philippi",
+      "kerker-philippi",
+      "thessalonich-beroea",
+      "areopagrede",
+      "korinth-aufenthalt"
+    ],
+    "route_id": "paulus-2",
+    "person_ids": [
+      "paulus",
+      "silas",
+      "timotheus",
+      "lukas"
+    ]
+  },
+  {
+    "id": "paulus-3",
+    "title": {
+      "de": "Dritte Missionsreise des Paulus"
+    },
+    "kind": "journey",
+    "event_ids": [
+      "ephesus-zwei-jahre",
+      "aufruhr-ephesus",
+      "eutychus-troas",
+      "milet-abschied",
+      "paulus-verhaftung"
+    ],
+    "route_id": "paulus-3",
+    "person_ids": [
+      "paulus",
+      "timotheus",
+      "lukas"
+    ]
+  },
+  {
+    "id": "paulus-rom",
+    "title": {
+      "de": "Die Romfahrt des Paulus"
+    },
+    "kind": "journey",
+    "event_ids": [
+      "seereise-rom",
+      "schiffbruch-malta",
+      "paulus-rom"
+    ],
+    "route_id": "paulus-rom",
+    "person_ids": [
+      "paulus",
+      "lukas"
+    ]
+  },
+  {
+    "id": "roem-vorlaeufig",
+    "title": {
+      "de": "Römer (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "roemerbrief"
+    ]
+  },
+  {
+    "id": "1kor-vorlaeufig",
+    "title": {
+      "de": "1. Korinther (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "korintherbriefe"
+    ]
+  },
+  {
+    "id": "gal-vorlaeufig",
+    "title": {
+      "de": "Galater (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "galaterbrief",
+      "paulus-arabien"
+    ]
+  },
+  {
+    "id": "phil-vorlaeufig",
+    "title": {
+      "de": "Philipper (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "gefangenschaftsbriefe"
+    ]
+  },
+  {
+    "id": "1thess-vorlaeufig",
+    "title": {
+      "de": "1. Thessalonicher (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "thessalonicherbriefe"
+    ]
+  },
+  {
+    "id": "2tim-vorlaeufig",
+    "title": {
+      "de": "2. Timotheus (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "paulus-tod"
+    ]
+  },
+  {
+    "id": "jak-vorlaeufig",
+    "title": {
+      "de": "Jakobus (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "jakobusbrief"
+    ]
+  },
+  {
+    "id": "1petr-vorlaeufig",
+    "title": {
+      "de": "1. Petrus (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "petrusbriefe"
+    ]
+  },
+  {
+    "id": "2petr-vorlaeufig",
+    "title": {
+      "de": "2. Petrus (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "petrus-tod"
+    ]
+  },
+  {
+    "id": "1joh-vorlaeufig",
+    "title": {
+      "de": "1. Johannes (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "johannesbriefe"
+    ]
+  },
+  {
+    "id": "offb-vorlaeufig",
+    "title": {
+      "de": "Offenbarung (vorläufig)"
+    },
+    "kind": "episode",
+    "event_ids": [
+      "patmos-verbannung",
+      "sendschreiben",
+      "offenbarung-vision"
+    ]
+  }
+]

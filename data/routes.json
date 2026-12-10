@@ -1,0 +1,57 @@
+[
+  {
+    "id": "abraham-wanderung",
+    "kind": "journey",
+    "certainty": "reconstructed"
+  },
+  {
+    "id": "exodus-route",
+    "kind": "journey",
+    "certainty": "reconstructed"
+  },
+  {
+    "id": "josua-feldzug",
+    "kind": "campaign",
+    "certainty": "probable"
+  },
+  {
+    "id": "exil-babylon",
+    "kind": "journey",
+    "certainty": "probable"
+  },
+  {
+    "id": "rueckkehr-babylon",
+    "kind": "journey",
+    "certainty": "probable"
+  },
+  {
+    "id": "flucht-aegypten",
+    "kind": "journey",
+    "certainty": "reconstructed"
+  },
+  {
+    "id": "jesus-galilaea",
+    "kind": "journey",
+    "certainty": "probable"
+  },
+  {
+    "id": "paulus-1",
+    "kind": "journey",
+    "certainty": "secure"
+  },
+  {
+    "id": "paulus-2",
+    "kind": "journey",
+    "certainty": "secure"
+  },
+  {
+    "id": "paulus-3",
+    "kind": "journey",
+    "certainty": "secure"
+  },
+  {
+    "id": "paulus-rom",
+    "kind": "journey",
+    "certainty": "secure"
+  }
+]
