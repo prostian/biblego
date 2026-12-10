@@ -26,6 +26,10 @@ const TYPE: Record<string, string> = {
   berg: "mountain",
   gewaesser: "water",
 };
+/**
+ * Ohne Angabe gilt probable: Keine Angabe belegt keine gesicherte Lage.
+ * secure vergibt erst #36 mit Beleg.
+ */
 const CONFIDENCE: Record<string, string> = {
   mittel: "probable",
   niedrig: "disputed",
@@ -181,15 +185,19 @@ function placeRecord(
 }
 
 function convertPlace(place: BiblelandPlace, index: Indexed[]) {
-  const confidence = CONFIDENCE[place.locationCertainty ?? ""] ?? "secure";
+  const confidence = CONFIDENCE[place.locationCertainty ?? ""] ?? "probable";
   const match = confidence === "unknown" ? undefined : findMatch(place, index);
   const symbolic = confidence === "unknown";
   const reason = match
     ? matchReason(match, index)
     : `unknown: ${symbolic ? "in bibleland symbolisch" : "keine OpenBible-Zuordnung"}`;
+  const unrated = match && !place.locationCertainty;
   return {
     record: placeRecord(place, match, confidence),
-    entry: { id: place.id, reasons: [reason] },
+    entry: {
+      id: place.id,
+      reasons: unrated ? [reason, "probable: bibleland ohne Angabe"] : [reason],
+    },
   };
 }
 

@@ -76,6 +76,18 @@ test("eindeutiger Hauptname ordnet auch über 10 km zu, mit der nächsten Lage",
   ]);
 });
 
+test("ohne Angabe in bibleland wird die Lage probable, auch der Kandidat", () => {
+  const { record, reasons } = convertOne({ name: "Rom" });
+  expect(record).toMatchObject({
+    confidence: "probable",
+    candidates: [{ confidence: "probable" }],
+  });
+  expect(reasons).toEqual([
+    "OpenBible a6 „Rome“, 1,0 km",
+    "probable: bibleland ohne Angabe",
+  ]);
+});
+
 test("Alias ordnet nur bis 10 km zu", () => {
   const { record, reasons } = convertOne({
     name: "Rabba",

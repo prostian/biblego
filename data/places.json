@@ -35,14 +35,14 @@
       "Ur Kasdim"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 30.962222,
         "lon": 46.104444,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -68,14 +68,14 @@
       "Charan"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 36.864444,
         "lon": 39.032778,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -101,14 +101,14 @@
       "Babel"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 32.543333,
         "lon": 44.422222,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -131,14 +131,14 @@
       "de": "Ninive"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 36.3594,
         "lon": 43.1528,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -161,14 +161,14 @@
       "de": "Assur"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 35.456667,
         "lon": 43.2625,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -194,14 +194,14 @@
       "Nimrud"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 36.098056,
         "lon": 43.328889,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -224,14 +224,14 @@
       "de": "Karkemisch"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 36.829722,
         "lon": 38.015,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -257,14 +257,14 @@
       "Schuschan"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 32.18922,
         "lon": 48.25778,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -290,14 +290,14 @@
       "Achmeta"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 34.8065,
         "lon": 48.516247,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -332,14 +332,14 @@
       "de": "Damaskus"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 33.511112,
         "lon": 36.30639,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -365,14 +365,14 @@
       "Antiochien"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 36.226691,
         "lon": 36.171743,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -395,14 +395,14 @@
       "de": "Seleukia Pieria"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 36.124,
         "lon": 35.922,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -428,14 +428,14 @@
       "Zor"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 33.270833,
         "lon": 35.196111,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -461,14 +461,14 @@
       "Zidon"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 33.560985,
         "lon": 35.371944,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -509,14 +509,14 @@
       "Byblos"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 34.119167,
         "lon": 35.645833,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -539,14 +539,14 @@
       "de": "Hamat"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 35.1365,
         "lon": 36.75,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -569,14 +569,14 @@
       "de": "Ribla"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 34.459547,
         "lon": 36.572623,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -605,14 +605,14 @@
       "Stadt Davids"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 31.776667,
         "lon": 35.234167,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -638,14 +638,14 @@
       "Berg der Ölbäume"
     ],
     "type": "mountain",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 31.777946,
         "lon": 35.245686,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -668,14 +668,14 @@
       "de": "Betanien"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 31.771661,
         "lon": 35.255903,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -732,14 +732,14 @@
       "Stadt Davids"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 31.704306,
         "lon": 35.207639,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -766,14 +766,14 @@
       "Mamre"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 31.525087,
         "lon": 35.10222,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -799,14 +799,14 @@
       "Beersheba"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 31.237225,
         "lon": 34.793078,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -862,14 +862,14 @@
       "Palmenstadt"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 31.871719,
         "lon": 35.444564,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -895,14 +895,14 @@
       "Lus"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 31.922778,
         "lon": 35.241389,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -988,14 +988,14 @@
       "Schechem"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 32.213611,
         "lon": 35.281944,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -1048,14 +1048,14 @@
       "de": "Berg Garizim"
     },
     "type": "mountain",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 32.199444,
         "lon": 35.272778,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -1078,14 +1078,14 @@
       "de": "Berg Ebal"
     },
     "type": "mountain",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 32.234,
         "lon": 35.2733,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -1112,14 +1112,14 @@
       "Sebaste"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 32.276111,
         "lon": 35.195,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -1145,14 +1145,14 @@
       "Schilo"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 32.055703,
         "lon": 35.289536,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -1175,14 +1175,14 @@
       "de": "Dotan"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 32.413528,
         "lon": 35.239861,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -1205,14 +1205,14 @@
       "de": "Tirza"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 32.2874,
         "lon": 35.3378,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -1235,14 +1235,14 @@
       "de": "Gibeon"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 31.847451,
         "lon": 35.183351,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -1268,14 +1268,14 @@
       "Gibea Sauls"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 31.823113,
         "lon": 35.230718,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -1391,14 +1391,14 @@
       "de": "Anatot"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 31.81092,
         "lon": 35.2756,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -1421,14 +1421,14 @@
       "de": "Bet-Horon"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 31.895,
         "lon": 35.083611,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -1451,14 +1451,14 @@
       "de": "Tal Ajalon"
     },
     "type": "region",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 31.8675,
         "lon": 34.959444,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -1481,14 +1481,14 @@
       "de": "Lachisch"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 31.565278,
         "lon": 34.849167,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -1523,14 +1523,14 @@
       "de": "Bet-Schemesch"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 31.750621,
         "lon": 34.974744,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -1553,14 +1553,14 @@
       "de": "Gat"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 31.69972,
         "lon": 34.84694,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -1583,14 +1583,14 @@
       "de": "Aschkelon"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 31.663889,
         "lon": 34.545833,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -1616,14 +1616,14 @@
       "Azotus"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 31.7572,
         "lon": 34.6578,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -1646,14 +1646,14 @@
       "de": "Ekron"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 31.7775,
         "lon": 34.851944,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -1676,14 +1676,14 @@
       "de": "Gaza"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 31.504,
         "lon": 34.4644,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -1706,14 +1706,14 @@
       "de": "Timna"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 31.784831,
         "lon": 34.910297,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -1736,14 +1736,14 @@
       "de": "Zora"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 31.773992,
         "lon": 34.985289,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -1769,14 +1769,14 @@
       "Höhle Adullam"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 31.651667,
         "lon": 35.001667,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -1799,14 +1799,14 @@
       "de": "Keïla"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 31.6137,
         "lon": 35.0036,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -1859,14 +1859,14 @@
       "de": "En-Gedi"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 31.45,
         "lon": 35.383333,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -1940,14 +1940,14 @@
       "Salzmeer"
     ],
     "type": "water",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 31.5,
         "lon": 35.5,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -2054,14 +2054,14 @@
       "Jordanfluss"
     ],
     "type": "water",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 31.761389,
         "lon": 35.558333,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -2144,14 +2144,14 @@
       "Lod"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 31.95,
         "lon": 34.9,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -2177,14 +2177,14 @@
       "Jafo"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 32.054481,
         "lon": 34.753039,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -2210,14 +2210,14 @@
       "Caesarea Maritima"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 32.5,
         "lon": 34.891667,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -2243,14 +2243,14 @@
       "Afek"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 32.105,
         "lon": 34.930417,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -2273,14 +2273,14 @@
       "de": "Dor"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 32.617428,
         "lon": 34.916364,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -2303,14 +2303,14 @@
       "de": "Berg Karmel"
     },
     "type": "mountain",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 32.6725,
         "lon": 35.023333,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -2336,14 +2336,14 @@
       "Harmagedon"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 32.585278,
         "lon": 35.184444,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -2366,14 +2366,14 @@
       "de": "Jesreel"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 32.557853,
         "lon": 35.327953,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -2399,14 +2399,14 @@
       "Skythopolis"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 32.503611,
         "lon": 35.503056,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -2429,14 +2429,14 @@
       "de": "Berg Gilboa"
     },
     "type": "mountain",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 32.433889,
         "lon": 35.414444,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -2459,14 +2459,14 @@
       "de": "Schunem"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 32.605633,
         "lon": 35.334306,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -2519,14 +2519,14 @@
       "de": "Berg Tabor"
     },
     "type": "mountain",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 32.68625,
         "lon": 35.392917,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -2549,14 +2549,14 @@
       "de": "Nazareth"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 32.70214,
         "lon": 35.29769,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -2627,14 +2627,14 @@
       "Kafarnaum"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 32.881111,
         "lon": 35.575,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -2687,14 +2687,14 @@
       "de": "Chorazin"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 32.911389,
         "lon": 35.563889,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -2720,14 +2720,14 @@
       "Migdal"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 32.827069,
         "lon": 35.513552,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -2750,14 +2750,14 @@
       "de": "Tiberias"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 32.773611,
         "lon": 35.544167,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -2785,14 +2785,14 @@
       "Kinneret"
     ],
     "type": "water",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 32.818906,
         "lon": 35.590033,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -2850,14 +2850,14 @@
       "Paneas"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 33.246111,
         "lon": 35.693333,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -2880,14 +2880,14 @@
       "de": "Berg Hermon"
     },
     "type": "mountain",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 33.4,
         "lon": 35.85,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -2913,14 +2913,14 @@
       "Lajisch"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 33.249,
         "lon": 35.652,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -2943,14 +2943,14 @@
       "de": "Hazor"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 33.018333,
         "lon": 35.569167,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -2976,14 +2976,14 @@
       "Akko"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 32.9214,
         "lon": 35.0692,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -3069,14 +3069,14 @@
       "de": "Sukkot"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 32.1966,
         "lon": 35.62118,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -3216,14 +3216,14 @@
       "Pisga"
     ],
     "type": "mountain",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 31.767778,
         "lon": 35.725556,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -3246,14 +3246,14 @@
       "de": "Heschbon"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 31.800811,
         "lon": 35.809062,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -3276,14 +3276,14 @@
       "de": "Dibon"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 31.502236,
         "lon": 35.776574,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -3309,14 +3309,14 @@
       "Kir-Moab"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 31.180556,
         "lon": 35.701389,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -3342,14 +3342,14 @@
       "Philadelphia"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 31.9547,
         "lon": 35.9343,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -3417,14 +3417,14 @@
       "de": "Ezjon-Geber"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 29.530676,
         "lon": 34.999999,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -3628,14 +3628,14 @@
       "Pi-Ramesse"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 30.79937,
         "lon": 31.834217,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -3658,14 +3658,14 @@
       "de": "Goschen"
     },
     "type": "region",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 30.79937,
         "lon": 31.834217,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -3718,14 +3718,14 @@
       "Nof"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 29.8488,
         "lon": 31.253,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -3751,14 +3751,14 @@
       "Heliopolis"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 30.129444,
         "lon": 31.3075,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -3781,14 +3781,14 @@
       "de": "Tachpanhes"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 30.860556,
         "lon": 32.171389,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -3811,14 +3811,14 @@
       "de": "Alexandria"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 31.1825,
         "lon": 29.8965,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -3841,14 +3841,14 @@
       "de": "Tarsus"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 36.913028,
         "lon": 34.892056,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -3871,14 +3871,14 @@
       "de": "Salamis"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 35.184944,
         "lon": 33.901944,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -3901,14 +3901,14 @@
       "de": "Paphos"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 34.755667,
         "lon": 32.404167,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -3931,14 +3931,14 @@
       "de": "Perge"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 36.960353,
         "lon": 30.853686,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -3961,14 +3961,14 @@
       "de": "Attalia"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 36.881272,
         "lon": 30.703614,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -3991,14 +3991,14 @@
       "de": "Antiochia in Pisidien"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 38.306111,
         "lon": 31.189167,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -4021,14 +4021,14 @@
       "de": "Ikonium"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 37.872202,
         "lon": 32.492331,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -4051,14 +4051,14 @@
       "de": "Lystra"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 37.6017,
         "lon": 32.3384,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -4114,14 +4114,14 @@
       "Alexandria Troas"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 39.751944,
         "lon": 26.158611,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -4144,14 +4144,14 @@
       "de": "Assos"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 39.490556,
         "lon": 26.336667,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -4174,14 +4174,14 @@
       "de": "Milet"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 37.531111,
         "lon": 27.275556,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -4204,14 +4204,14 @@
       "de": "Ephesus"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 37.939125,
         "lon": 27.3407,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -4234,14 +4234,14 @@
       "de": "Smyrna"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 38.418889,
         "lon": 27.137778,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -4264,14 +4264,14 @@
       "de": "Pergamon"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 39.13216,
         "lon": 27.18421,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -4294,14 +4294,14 @@
       "de": "Thyatira"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 38.92021,
         "lon": 27.83655,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -4324,14 +4324,14 @@
       "de": "Sardes"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 38.488333,
         "lon": 28.040278,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -4354,14 +4354,14 @@
       "de": "Philadelphia"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 38.35,
         "lon": 28.516667,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -4384,14 +4384,14 @@
       "de": "Laodizea"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 37.835833,
         "lon": 29.1075,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -4414,14 +4414,14 @@
       "de": "Kolossä"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 37.78664,
         "lon": 29.25994,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -4444,14 +4444,14 @@
       "de": "Hierapolis"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 37.926616,
         "lon": 29.127375,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -4474,14 +4474,14 @@
       "de": "Patmos"
     },
     "type": "region",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 37.325,
         "lon": 26.541667,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -4504,14 +4504,14 @@
       "de": "Rhodos"
     },
     "type": "region",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 36.4402,
         "lon": 28.2109,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -4534,14 +4534,14 @@
       "de": "Patara"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 36.260278,
         "lon": 29.314167,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -4564,14 +4564,14 @@
       "de": "Myra"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 36.259167,
         "lon": 29.985278,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -4594,14 +4594,14 @@
       "de": "Knidos"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 36.685833,
         "lon": 27.375,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -4628,14 +4628,14 @@
       "Schönhafen"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 34.929694,
         "lon": 24.800306,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -4661,14 +4661,14 @@
       "Melite"
     ],
     "type": "region",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 35.933464,
         "lon": 14.411732,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -4691,14 +4691,14 @@
       "de": "Syrakus"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 37.063889,
         "lon": 15.293056,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -4721,14 +4721,14 @@
       "de": "Rhegium"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 38.1088,
         "lon": 15.64412,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -4751,14 +4751,14 @@
       "de": "Puteoli"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 40.826111,
         "lon": 14.120556,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -4781,14 +4781,14 @@
       "de": "Rom"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 41.8922,
         "lon": 12.4852,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -4811,14 +4811,14 @@
       "de": "Neapolis"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 40.935,
         "lon": 24.415,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -4841,14 +4841,14 @@
       "de": "Philippi"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 41.012072,
         "lon": 24.284576,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -4871,14 +4871,14 @@
       "de": "Amphipolis"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 40.820159,
         "lon": 23.847209,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -4904,14 +4904,14 @@
       "Saloniki"
     ],
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 40.637771,
         "lon": 22.945767,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -4934,14 +4934,14 @@
       "de": "Beröa"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 40.518333,
         "lon": 22.2,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -4964,14 +4964,14 @@
       "de": "Athen"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 37.971851,
         "lon": 23.726738,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -4994,14 +4994,14 @@
       "de": "Korinth"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 37.905785,
         "lon": 22.878741,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -5024,14 +5024,14 @@
       "de": "Kenchreä"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 37.884335,
         "lon": 22.996816,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
@@ -5054,14 +5054,14 @@
       "de": "Nikopolis"
     },
     "type": "city",
-    "confidence": "secure",
+    "confidence": "probable",
     "primary_candidate": "openbible",
     "candidates": [
       {
         "id": "openbible",
         "lat": 39.023485,
         "lon": 20.73736,
-        "confidence": "secure",
+        "confidence": "probable",
         "sources": [
           {
             "type": "dataset",
