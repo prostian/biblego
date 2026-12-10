@@ -62,9 +62,13 @@ Bei einer Warnung:
 
 ### 7. Erfass buchweise
 
-Je Buch gibt es einen Pull Request mit einem Bericht über:
-- die Anzahl der Ereignisse,
-- die offenen `unknown`-Fälle,
-- Abweichungen zu OpenBible, also Koordinaten, die mehr als 10 km abweichen (FR-02).
+Je Buch gibt es einen Pull Request. Arbeitsschritte:
 
-Empfehlung: Der Stakeholder prüft je Buch vor dem Merge fünf Ereignisse stichprobenartig.
+1. **Erfassen:** Ereignisse, Orte und Datierungen des Buchs nach diesen Regeln anlegen. `npm run validate` muss ohne Fehler durchlaufen.
+2. **Zweiter Durchgang (Pflicht):** Ein eigener Agent, der die Ereignisse nicht erstellt hat, prüft alle Zusammenfassungen (`summary`) des Buchs gegen Regel 1. Er bekommt nur die Ereignisse, den Text ihrer Stellen und diese Richtlinien, nicht den Verlauf der Erstellung.
+3. **Beheben:** Alle Befunde des zweiten Durchgangs behebst du vor dem Merge.
+4. **Bericht im Pull Request** über:
+   - die Anzahl der Ereignisse,
+   - die offenen `unknown`-Fälle,
+   - Abweichungen zu OpenBible, also Koordinaten, die mehr als 10 km abweichen (FR-02),
+   - die Befunde des zweiten Durchgangs (auch „keine“) und wie sie behoben wurden.
