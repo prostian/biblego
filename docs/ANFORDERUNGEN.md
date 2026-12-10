@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | **1.7 – Basis für die Umsetzung** |
+| **Version** | **1.8 – Basis für die Umsetzung** |
 | **Datum** | 2026-12-10 |
 | **Repository** | https://github.com/prostian/biblego |
 | **Stakeholder / Product Owner** | Markus |
@@ -79,7 +79,7 @@ Meilensteine: **M0** Gerüst · **M1** Karte und Daten · **M2** Navigation · *
 | FR-01 | #8 | Nur **Schlüsselereignisse**; Auswahl durch Claude Code nach Erfassungsregel; Parallelberichte = ein Ereignis; Briefe: Abfassungsort, Empfänger, erwähnte Reisen | M1 |
 | FR-02 | #9 | Orte mit mehreren Lokalisierungskandidaten und Sicherheitsstufe; Quelle OpenBible (CC BY) | M1 |
 | FR-03 | #10 | Zeitangaben **immer Spannen**, **katholische Chronologie**; Urgeschichte **symbolisch 2200–2101 v. Chr.**, als „symbolisch" gekennzeichnet | M1 |
-| FR-04 | #11 | Ortsvererbung innerhalb des **Erzählstrangs**; endet am Strang- oder Buchende, nicht an Kapitelgrenzen | M1 |
+| FR-04 | #11 | Ortsvererbung innerhalb des **Erzählstrangs**; endet am Strang- oder Buchende, nicht an Kapitelgrenzen | M2 |
 | FR-05 | #12 | Belegpflicht für Koordinaten, Datierungen, Grenzen | M1 |
 | FR-06 | #13 | **73 Bücher**; je Buch Overlay ja/nein | M1 |
 | FR-07 | #14 | Routen für Reisen und Feldzüge, Verlauf zwischen Stationen gestrichelt | M2 |
@@ -263,7 +263,8 @@ Siehe `docs/scope.md` (DOC-01, #46). Kurz: Suche, Link-Vorschau beim Teilen, Erz
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1–0.15 | 2026-12-08 | Erarbeitung in Abstimmungsrunden mit dem Stakeholder: Ziel, Zielgruppe, Kanon, Übersetzung, Datierung, Ortsvererbung, Overlay, Basiskarte, Lizenzen, Recht, Offline, Hosting, Nachfolge von bibleland, Datenmodell (PR #58), Architektur (ADR 0001, Vue 3) |
-| **1.7** | 2026-12-10 | Statt einer Stichprobe durch den Stakeholder prüft je Buch-PR ein unabhängiger zweiter Durchgang (eigener Agent ohne Kenntnis der Erstellung) alle Zusammenfassungen gegen die Wiedergaberegel; Befunde werden vor dem Merge behoben (FR-55, #59) |
+| **1.8** | 2026-12-10 | FR-04 Ortsvererbung (#11) in M2 statt M1, wie im Issue bereits verschoben |
+| 1.7 | 2026-12-10 | Statt einer Stichprobe durch den Stakeholder prüft je Buch-PR ein unabhängiger zweiter Durchgang (eigener Agent ohne Kenntnis der Erstellung) alle Zusammenfassungen gegen die Wiedergaberegel; Befunde werden vor dem Merge behoben (FR-55, #59) |
 | 1.6 | 2026-12-09 | Verszählung: Stellenangaben folgen immer der Zählung des angezeigten Textes; die Elberfelder 1905 zählt englisch (`kjv` statt `masoretic` im Schema), Allioli/Arndt und die Zusätze zu Ester/Daniel nach der Vulgata (FR-40, #31) |
 | 1.5 | 2026-12-09 | Zeitspanne je Buch wird im Build aus den Ereignissen berechnet (bei Briefen aus dem Abfassungsereignis) statt in `data/books.json` gespeichert; Bücher ohne Ereignisse haben keine Zeitspanne (FR-06, FR-25, #13) |
 | 1.4 | 2026-12-08 | Staging über IONOS-Staging-Deployment des Branches `dev` statt dev.biblego.info; `main` bis zum Release unverändert; Lizenzinhaber Markus Tuma |
