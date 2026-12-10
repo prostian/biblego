@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
 import { errorLocations, examplesWith } from "./beispieldaten.ts";
+import { loadDataset, type Node } from "./datenpruefung.ts";
 
 test.each([
   [
@@ -24,4 +25,16 @@ test.each([
   ],
 ])("%s ist ein Fehler", (_, changes, location) => {
   expect(errorLocations(examplesWith(changes))).toContain(location);
+});
+
+const haran = (loadDataset("data/examples").places as Node[])[1];
+
+test("A2 doppelte id ist ein Fehler", () => {
+  const dataset = examplesWith({ "places/8": { ...haran } });
+  expect(errorLocations(dataset)).toEqual(["places.json#/8/id"]);
+});
+
+test("namensgleiche Orte mit eigener id sind getrennte Datensätze", () => {
+  const dataset = examplesWith({ "places/8": { ...haran, id: "haran-2" } });
+  expect(errorLocations(dataset)).toEqual([]);
 });
