@@ -9,5 +9,16 @@
     "version": "eBible.org deuelo, Stand 2023-09-19",
     "retrieved": "2026-12-09",
     "note": "Als unrevidierte Fassung per Stichprobe geprüft (#31)"
+  },
+  {
+    "id": "openbible-geocoding",
+    "title": "OpenBible.info Bible Geocoding Data",
+    "url": "https://github.com/openbibleinfo/Bible-Geocoding-Data",
+    "license": "CC-BY-4.0",
+    "commercial_use": true,
+    "attribution": "Ortsdaten: OpenBible.info Bible Geocoding Data, CC BY 4.0",
+    "version": "Commit 7eb18a5 vom 2021-10-31",
+    "retrieved": "2026-12-10",
+    "note": "Nur die 66 Bücher des protestantischen Kanons; ohne Koordinaten aus OpenStreetMap (ODbL)"
   }
 ]

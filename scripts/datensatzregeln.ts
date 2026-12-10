@@ -14,6 +14,7 @@ import type {
 import { eventProblems } from "./ereignisregeln.ts";
 import { placeProblems } from "./ortsregeln.ts";
 import {
+  duplicateIdProblems,
   knownIds,
   referenceProblems,
   type KnownIds,
@@ -77,6 +78,7 @@ export function checkRecords(dataset: Dataset): Finding[] {
   );
   return [
     ...nodeFindings,
+    ...duplicateIdProblems(dataset),
     ...eventProblems(dataset),
     ...placeProblems(dataset),
     ...fulltextProblems(dataset),

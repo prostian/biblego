@@ -31,6 +31,9 @@
     "modern_name": {
       "de": "Irak"
     },
+    "external_ids": {
+      "openbible": "a6cf75c"
+    },
     "legacy_id": "ur"
   },
   {
@@ -57,6 +60,9 @@
     ],
     "modern_name": {
       "de": "Türkei"
+    },
+    "external_ids": {
+      "openbible": "a6d9af3"
     },
     "legacy_id": "haran"
   },
@@ -85,6 +91,9 @@
         ]
       }
     ],
+    "external_ids": {
+      "openbible": "adf74d4"
+    },
     "legacy_id": "sichem"
   },
   {
@@ -112,6 +121,9 @@
         ]
       }
     ],
+    "external_ids": {
+      "openbible": "ab635e4"
+    },
     "legacy_id": "dotan"
   },
   {
@@ -162,6 +174,9 @@
         ]
       }
     ],
+    "external_ids": {
+      "openbible": "a041bb3"
+    },
     "legacy_id": "samaria"
   },
   {
@@ -203,6 +218,9 @@
     ],
     "modern_name": {
       "de": "Irak"
+    },
+    "external_ids": {
+      "openbible": "ab8fdbc"
     }
   }
 ]

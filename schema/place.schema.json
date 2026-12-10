@@ -85,7 +85,8 @@
       "type": "object",
       "properties": {
         "openbible": {
-          "type": "string"
+          "type": "string",
+          "description": "ID des antiken Orts bei OpenBible (z. B. a6cf75c); damit gleicht npm run abgleich:openbible die Kandidaten ab (FR-02)"
         },
         "pleiades": {
           "type": "string"

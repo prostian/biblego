@@ -1,4 +1,10 @@
-import type { Dataset, FileName, Node, Problem } from "./datenpruefung.ts";
+import type {
+  Dataset,
+  FileName,
+  Finding,
+  Node,
+  Problem,
+} from "./datenpruefung.ts";
 
 const REFERENCES: Record<string, FileName> = {
   place_id: "places",
@@ -49,4 +55,18 @@ export function referenceProblems(
         message: `„${id}“ fehlt in ${file}.json`,
       })),
   );
+}
+
+/** Regel A2: IDs sind je Datei eindeutig, damit jeder Verweis ein Ziel hat. */
+export function duplicateIdProblems(dataset: Dataset): Finding[] {
+  return (Object.keys(dataset) as FileName[]).flatMap((file) => {
+    const seen = new Set<unknown>();
+    return ((dataset[file] ?? []) as Node[]).flatMap(({ id }, index) => {
+      const duplicate = seen.has(id);
+      seen.add(id);
+      if (!duplicate) return [];
+      const message = `id „${id}“ kommt doppelt vor`;
+      return [{ file: `${file}.json`, path: `/${index}/id`, message }];
+    });
+  });
 }

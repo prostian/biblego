@@ -42,7 +42,7 @@ Geprüft werden **`data/`** (echter Bestand) und **`data/examples/`** (Beispield
 ### A. Datensatzregeln – immer Fehler, für `data/` und `data/examples/`
 
 1. **Schema:** jede Datei gegen ihr JSON Schema.
-2. **Referenzen:** jede `place_id`, `story_id`, `stay_id`, `map_state_id`, `person_ids`, `primary_book`, `refs[].book`, `key_verse.book`, `event_ids`, `polity_ids`, `route_id`, `start_event`, `end_event`, `continues_in`, `valid_from_event`, `translation`, `source_id`, `coverage`, `sourceRef.dataset` existiert im jeweiligen Bestand (`data/` bzw. `data/examples/`).
+2. **Referenzen:** jede `place_id`, `story_id`, `stay_id`, `map_state_id`, `person_ids`, `primary_book`, `refs[].book`, `key_verse.book`, `event_ids`, `polity_ids`, `route_id`, `start_event`, `end_event`, `continues_in`, `valid_from_event`, `translation`, `source_id`, `coverage`, `sourceRef.dataset` existiert im jeweiligen Bestand (`data/` bzw. `data/examples/`). IDs sind je Datei eindeutig, damit jeder Verweis genau ein Ziel hat; namensgleiche Orte (Rama, Kana, Bethsaida …) sind deshalb getrennte Datensätze mit eigener `id`.
 3. **Spannen:** `earliest <= latest`.
 4. **Katholische Ankerpunkte (FR-03)** – erkannt über die erste Stelle in `refs`:
 

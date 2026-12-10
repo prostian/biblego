@@ -17,6 +17,8 @@
     "preview": "vite preview",
     "validate": "node scripts/validate.ts",
     "import:volltext": "node scripts/import-volltext.ts",
+    "import:openbible": "node scripts/import-openbible.ts",
+    "abgleich:openbible": "node scripts/abgleich-openbible.ts",
     "lighthouse": "lhci autorun",
     "lint": "eslint . && prettier --check .",
     "test": "vitest run",
