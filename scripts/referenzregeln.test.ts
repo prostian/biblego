@@ -8,6 +8,11 @@ test.each([
     "events.json#/0/place_id",
   ],
   [
+    "A2 unbekannter Erzählstrang",
+    { "events/0/story_id": "gibt-es-nicht" },
+    "events.json#/0/story_id",
+  ],
+  [
     "A2 unbekannte Quelle im Beleg",
     { "places/0/candidates/0/sources/0/dataset": "unbekannt" },
     "places.json#/0/candidates/0/sources/0/dataset",

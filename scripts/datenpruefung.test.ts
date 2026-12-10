@@ -45,6 +45,11 @@ test.each([
     "events.json#/7",
   ],
   [
+    "Ereignis ohne Erzählstrang",
+    { "events/7/story_id": undefined },
+    "events.json#/7",
+  ],
+  [
     "unbekannte Kategorie",
     { "events/7/category": "wunder" },
     "events.json#/7/category",
