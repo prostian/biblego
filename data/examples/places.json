@@ -92,6 +92,9 @@
     "name": {
       "de": "Dotan"
     },
+    "aliases": [
+      "Dothan"
+    ],
     "type": "city",
     "confidence": "secure",
     "primary_candidate": "tell-dothan",

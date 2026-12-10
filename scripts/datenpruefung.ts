@@ -26,6 +26,8 @@ export interface Finding {
   message: string;
   warning?: boolean;
 }
+export type Problem = Omit<Finding, "file">;
+export type Node = Record<string, unknown>;
 
 const ajv = new Ajv2020({ allErrors: true, strictTypes: false });
 addFormats(ajv);

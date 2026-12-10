@@ -12,9 +12,11 @@
   ],
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc && vite build",
+    "build": "vue-tsc && vite build && npm run build:data",
+    "build:data": "node scripts/build-data.ts",
     "preview": "vite preview",
     "validate": "node scripts/validate.ts",
+    "import:volltext": "node scripts/import-volltext.ts",
     "lighthouse": "lhci autorun",
     "lint": "eslint . && prettier --check .",
     "test": "vitest run",
