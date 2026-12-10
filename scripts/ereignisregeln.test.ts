@@ -14,6 +14,11 @@ test.each([
     "events.json#/0/date",
   ],
   [
+    "A4 Urgeschichte außerhalb −2200 … −2101",
+    { "events/0/date/earliest": -2300 },
+    "events.json#/0/date",
+  ],
+  [
     "A4 Abraham außerhalb −2100 … −1901",
     { "events/2/date": century(-1500, -1401) },
     "events.json#/2/date",
