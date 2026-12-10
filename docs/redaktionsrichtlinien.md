@@ -69,12 +69,13 @@ Je Buch gibt es einen Pull Request. Arbeitsschritte:
 1. **Erfassen:** Ereignisse, Orte und Datierungen des Buchs nach diesen Regeln anlegen. `npm run validate` muss ohne Fehler durchlaufen.
 2. **Zweiter Durchgang (Pflicht):** Ein eigener Agent, der die Ereignisse nicht erstellt hat, prüft
    - alle Zusammenfassungen (`summary`) des Buchs gegen Regel 1,
+   - alle Koordinaten und Datierungen gegen Regel 3: Stammt die Angabe aus ihrem Beleg, oder ist sie geschätzt?
    - ob ein Parallelbericht doppelt als eigenes Ereignis erfasst ist (Erfassungsregel).
 
-   Er bekommt nur die Ereignisse des Buchs, den Text ihrer Stellen und diese Richtlinien, nicht den Verlauf der Erstellung. Bei Büchern mit Parallelbüchern bekommt er zusätzlich deren bereits erfasste Ereignisse: die Evangelien untereinander (Mt, Mk, Lk, Joh) sowie Samuel und Könige ↔ Chronik.
+   Er bekommt nur die Ereignisse des Buchs, ihre Orte mit Kandidaten und Belegen, den Text ihrer Stellen und diese Richtlinien, nicht den Verlauf der Erstellung. Bei Büchern mit Parallelbüchern bekommt er zusätzlich deren bereits erfasste Ereignisse: die Evangelien untereinander (Mt, Mk, Lk, Joh) sowie Samuel und Könige ↔ Chronik.
 3. **Beheben:** Alle Befunde des zweiten Durchgangs behebst du vor dem Merge.
 4. **Bericht im Pull Request** über:
    - die Anzahl der Ereignisse,
    - die offenen `unknown`-Fälle,
    - Abweichungen zu OpenBible, also Koordinaten, die mehr als 10 km abweichen (FR-02): die Ausgabe von `npm run abgleich:openbible`,
-   - die Befunde des zweiten Durchgangs zu Regel 1 und zu Parallelberichten (auch „keine“) und wie sie behoben wurden.
+   - die Befunde des zweiten Durchgangs zu Regel 1, zu Regel 3 und zu Parallelberichten (auch „keine“) und wie sie behoben wurden.
