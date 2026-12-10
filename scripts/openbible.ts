@@ -21,7 +21,7 @@ interface Place {
 }
 
 export const OPENBIBLE_FILE = "data/ortsdaten/openbible.tsv";
-const MAX_DEVIATION_KM = 10;
+export const MAX_DEVIATION_KM = 10;
 
 /** Eine Zeile je möglicher Lage: OpenBible-ID, Name, Breite, Länge. */
 export function formatLocations(locations: Location[]): string {
@@ -30,7 +30,8 @@ export function formatLocations(locations: Location[]): string {
     .join("");
 }
 
-function loadLocations(): Map<string, Location[]> {
+/** Lagen je OpenBible-ID aus data/ortsdaten/openbible.tsv. */
+export function loadLocations(): Map<string, Location[]> {
   const byId = new Map<string, Location[]>();
   const lines = readFileSync(OPENBIBLE_FILE, "utf8").split(/\r?\n/);
   for (const line of lines.filter(Boolean)) {
@@ -42,7 +43,7 @@ function loadLocations(): Map<string, Location[]> {
 }
 
 /** Großkreisentfernung (Haversine). */
-function distanceKm(a: Point, b: Point): number {
+export function distanceKm(a: Point, b: Point): number {
   const rad = (degrees: number) => (degrees * Math.PI) / 180;
   const h =
     Math.sin(rad(b.lat - a.lat) / 2) ** 2 +
