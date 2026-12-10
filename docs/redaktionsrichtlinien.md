@@ -33,6 +33,7 @@ Beispiel: Turmbau zu Babel, Gen 11,1–9.
 - Jede Koordinate, Datierung und Grenze bekommt einen Beleg (`sourceRef`). Die Quelle steht in `data/sources.json`.
 - Jedes Ereignis ist mindestens durch seine Bibelstellen belegt.
 - Ein Ort oder Kandidat mit `confidence: disputed` braucht mindestens einen Beleg vom Typ `dataset`, `reference` oder `url`, nicht nur `bible` oder `own`.
+- Kennt OpenBible den Ort, trag seine OpenBible-ID in `external_ids.openbible` ein. Namensgleiche Orte (Rama, Kana, Bethsaida …) sind getrennte Datensätze mit eigener `id` und eigener OpenBible-ID.
 
 ### 3. Erfinde nichts
 
@@ -75,5 +76,5 @@ Je Buch gibt es einen Pull Request. Arbeitsschritte:
 4. **Bericht im Pull Request** über:
    - die Anzahl der Ereignisse,
    - die offenen `unknown`-Fälle,
-   - Abweichungen zu OpenBible, also Koordinaten, die mehr als 10 km abweichen (FR-02),
+   - Abweichungen zu OpenBible, also Koordinaten, die mehr als 10 km abweichen (FR-02): die Ausgabe von `npm run abgleich:openbible`,
    - die Befunde des zweiten Durchgangs zu Regel 1 und zu Parallelberichten (auch „keine“) und wie sie behoben wurden.
