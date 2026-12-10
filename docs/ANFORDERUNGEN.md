@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Version** | **1.6 – Basis für die Umsetzung** |
-| **Datum** | 2026-12-09 |
+| **Version** | **1.7 – Basis für die Umsetzung** |
+| **Datum** | 2026-12-10 |
 | **Repository** | https://github.com/prostian/biblego |
 | **Stakeholder / Product Owner** | Markus |
 | **Status** | Fachlich vollständig. Änderungen ab hier nur über neue Issues; dieses Dokument wird dann nachgezogen. |
@@ -248,7 +248,7 @@ Siehe `docs/scope.md` (DOC-01, #46). Kurz: Suche, Link-Vorschau beim Teilen, Erz
 |---|---|---|
 | Ganze Bibel inkl. Overlay ohne Pilot | Release-Termin schwer planbar | Kartenstände wiederverwenden; Aufwand nach den ersten Büchern neu schätzen |
 | Grenzdaten für die Antike lückenhaft | Viel Eigenzeichnung (Königszeit, römische Provinzen) | Abgleich #27 vor M3; `schematic` kennzeichnen |
-| KI-erstellter Erstbestand ohne Redaktion | Fehler, Deutungen, falsche Koordinaten | Regeln und automatische Prüfungen (FR-55, FR-51); empfohlene Stichprobe je Buch |
+| KI-erstellter Erstbestand ohne Redaktion | Fehler, Deutungen, falsche Koordinaten | Regeln und automatische Prüfungen (FR-55, FR-51); unabhängiger zweiter Durchgang je Buch-PR |
 | PMTiles auf IONOS nicht auslieferbar | Kartenkonzept muss angepasst werden | Spike #63, Ausweichweg Einzelkacheln |
 | Falsche Elberfelder-Fassung | Urheberrechtsverstoß | Fassung verifizieren (FR-40) |
 | Abweichende Verszählung (Vulgata) | Falsche Stellen bei Ester/Daniel-Zusätzen | Referenzauflösung testen (FR-44) |
@@ -263,7 +263,8 @@ Siehe `docs/scope.md` (DOC-01, #46). Kurz: Suche, Link-Vorschau beim Teilen, Erz
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1–0.15 | 2026-12-08 | Erarbeitung in Abstimmungsrunden mit dem Stakeholder: Ziel, Zielgruppe, Kanon, Übersetzung, Datierung, Ortsvererbung, Overlay, Basiskarte, Lizenzen, Recht, Offline, Hosting, Nachfolge von bibleland, Datenmodell (PR #58), Architektur (ADR 0001, Vue 3) |
-| **1.6** | 2026-12-09 | Verszählung: Stellenangaben folgen immer der Zählung des angezeigten Textes; die Elberfelder 1905 zählt englisch (`kjv` statt `masoretic` im Schema), Allioli/Arndt und die Zusätze zu Ester/Daniel nach der Vulgata (FR-40, #31) |
+| **1.7** | 2026-12-10 | Statt einer Stichprobe durch den Stakeholder prüft je Buch-PR ein unabhängiger zweiter Durchgang (eigener Agent ohne Kenntnis der Erstellung) alle Zusammenfassungen gegen die Wiedergaberegel; Befunde werden vor dem Merge behoben (FR-55, #59) |
+| 1.6 | 2026-12-09 | Verszählung: Stellenangaben folgen immer der Zählung des angezeigten Textes; die Elberfelder 1905 zählt englisch (`kjv` statt `masoretic` im Schema), Allioli/Arndt und die Zusätze zu Ester/Daniel nach der Vulgata (FR-40, #31) |
 | 1.5 | 2026-12-09 | Zeitspanne je Buch wird im Build aus den Ereignissen berechnet (bei Briefen aus dem Abfassungsereignis) statt in `data/books.json` gespeichert; Bücher ohne Ereignisse haben keine Zeitspanne (FR-06, FR-25, #13) |
 | 1.4 | 2026-12-08 | Staging über IONOS-Staging-Deployment des Branches `dev` statt dev.biblego.info; `main` bis zum Release unverändert; Lizenzinhaber Markus Tuma |
 | 1.3 | 2026-12-08 | Klärungen aus der Durchsicht durch Claude Code: Urgeschichte präzisiert (Gen 1,1–11,26), Prüfregeln in Datensatz- und Vollständigkeitsregeln getrennt, Ankerpunkte über Bibelstellen definiert, Laufzeit-Leistungstests in eigenes Issue, Quellenseite zu NFR-11 |
