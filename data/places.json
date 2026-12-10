@@ -1,0 +1,5108 @@
+[
+  {
+    "id": "eden",
+    "name": {
+      "de": "Garten Eden"
+    },
+    "aliases": [
+      "Paradies"
+    ],
+    "type": "region",
+    "confidence": "unknown",
+    "candidates": []
+  },
+  {
+    "id": "ararat",
+    "name": {
+      "de": "Berg Ararat"
+    },
+    "aliases": [
+      "Gebirge Ararat"
+    ],
+    "type": "mountain",
+    "confidence": "unknown",
+    "candidates": [],
+    "modern_name": {
+      "de": "Ağrı Dağı, Türkei"
+    }
+  },
+  {
+    "id": "ur",
+    "name": {
+      "de": "Ur in Chaldäa"
+    },
+    "aliases": [
+      "Ur Kasdim"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 30.962222,
+        "lon": 46.104444,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a6cf75c"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Tell el-Muqayyar, Irak"
+    },
+    "external_ids": {
+      "openbible": "a6cf75c"
+    }
+  },
+  {
+    "id": "haran",
+    "name": {
+      "de": "Haran"
+    },
+    "aliases": [
+      "Charan"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 36.864444,
+        "lon": 39.032778,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a6d9af3"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Harran, Türkei"
+    },
+    "external_ids": {
+      "openbible": "a6d9af3"
+    }
+  },
+  {
+    "id": "babylon",
+    "name": {
+      "de": "Babylon"
+    },
+    "aliases": [
+      "Babel"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.543333,
+        "lon": 44.422222,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a217d18"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Hillah, Irak"
+    },
+    "external_ids": {
+      "openbible": "a217d18"
+    }
+  },
+  {
+    "id": "ninive",
+    "name": {
+      "de": "Ninive"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 36.3594,
+        "lon": 43.1528,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a70fd5d"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Mossul, Irak"
+    },
+    "external_ids": {
+      "openbible": "a70fd5d"
+    }
+  },
+  {
+    "id": "assur",
+    "name": {
+      "de": "Assur"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 35.456667,
+        "lon": 43.2625,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a874951"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Qal'at Scherqat, Irak"
+    },
+    "external_ids": {
+      "openbible": "a874951"
+    }
+  },
+  {
+    "id": "kalach",
+    "name": {
+      "de": "Kalach"
+    },
+    "aliases": [
+      "Nimrud"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 36.098056,
+        "lon": 43.328889,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "ae1f807"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Nimrud, Irak"
+    },
+    "external_ids": {
+      "openbible": "ae1f807"
+    }
+  },
+  {
+    "id": "karkemisch",
+    "name": {
+      "de": "Karkemisch"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 36.829722,
+        "lon": 38.015,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "af6c730"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Karkamış, Türkei"
+    },
+    "external_ids": {
+      "openbible": "af6c730"
+    }
+  },
+  {
+    "id": "susa",
+    "name": {
+      "de": "Susa"
+    },
+    "aliases": [
+      "Schuschan"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.18922,
+        "lon": 48.25778,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a033b84"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Schusch, Iran"
+    },
+    "external_ids": {
+      "openbible": "a033b84"
+    }
+  },
+  {
+    "id": "ekbatana",
+    "name": {
+      "de": "Ekbatana"
+    },
+    "aliases": [
+      "Achmeta"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 34.8065,
+        "lon": 48.516247,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a212ef7"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Hamadan, Iran"
+    },
+    "external_ids": {
+      "openbible": "a212ef7"
+    }
+  },
+  {
+    "id": "persepolis",
+    "name": {
+      "de": "Persepolis"
+    },
+    "type": "city",
+    "confidence": "unknown",
+    "candidates": [],
+    "modern_name": {
+      "de": "Fars, Iran"
+    }
+  },
+  {
+    "id": "damaskus",
+    "name": {
+      "de": "Damaskus"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 33.511112,
+        "lon": 36.30639,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a69c1d4"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Damaskus, Syrien"
+    },
+    "external_ids": {
+      "openbible": "a69c1d4"
+    }
+  },
+  {
+    "id": "antiochia-syrien",
+    "name": {
+      "de": "Antiochia am Orontes"
+    },
+    "aliases": [
+      "Antiochien"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 36.226691,
+        "lon": 36.171743,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "ae41ab4"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Antakya, Türkei"
+    },
+    "external_ids": {
+      "openbible": "ae41ab4"
+    }
+  },
+  {
+    "id": "seleukia",
+    "name": {
+      "de": "Seleukia Pieria"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 36.124,
+        "lon": 35.922,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a6d306d"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Samandağ, Türkei"
+    },
+    "external_ids": {
+      "openbible": "a6d306d"
+    }
+  },
+  {
+    "id": "tyrus",
+    "name": {
+      "de": "Tyrus"
+    },
+    "aliases": [
+      "Zor"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 33.270833,
+        "lon": 35.196111,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a160272"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Sur, Libanon"
+    },
+    "external_ids": {
+      "openbible": "a160272"
+    }
+  },
+  {
+    "id": "sidon",
+    "name": {
+      "de": "Sidon"
+    },
+    "aliases": [
+      "Zidon"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 33.560985,
+        "lon": 35.371944,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a98e4d7"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Saida, Libanon"
+    },
+    "external_ids": {
+      "openbible": "a98e4d7"
+    }
+  },
+  {
+    "id": "zarpat",
+    "name": {
+      "de": "Zarpat"
+    },
+    "aliases": [
+      "Sarepta"
+    ],
+    "type": "city",
+    "confidence": "unknown",
+    "candidates": [],
+    "modern_name": {
+      "de": "Sarafand, Libanon"
+    }
+  },
+  {
+    "id": "byblos",
+    "name": {
+      "de": "Gebal"
+    },
+    "aliases": [
+      "Byblos"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 34.119167,
+        "lon": 35.645833,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a9a2541"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Jbeil, Libanon"
+    },
+    "external_ids": {
+      "openbible": "a9a2541"
+    }
+  },
+  {
+    "id": "hamat",
+    "name": {
+      "de": "Hamat"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 35.1365,
+        "lon": 36.75,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "ac62cbc"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Hama, Syrien"
+    },
+    "external_ids": {
+      "openbible": "ac62cbc"
+    }
+  },
+  {
+    "id": "riblah",
+    "name": {
+      "de": "Ribla"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 34.459547,
+        "lon": 36.572623,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "ab2bde8"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Ribleh, Syrien"
+    },
+    "external_ids": {
+      "openbible": "ab2bde8"
+    }
+  },
+  {
+    "id": "jerusalem",
+    "name": {
+      "de": "Jerusalem"
+    },
+    "aliases": [
+      "Salem",
+      "Jebus",
+      "Zion",
+      "Stadt Davids"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.776667,
+        "lon": 35.234167,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a15257a"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Jerusalem"
+    },
+    "external_ids": {
+      "openbible": "a15257a"
+    }
+  },
+  {
+    "id": "oelberg",
+    "name": {
+      "de": "Ölberg"
+    },
+    "aliases": [
+      "Berg der Ölbäume"
+    ],
+    "type": "mountain",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.777946,
+        "lon": 35.245686,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "ac2c4c5"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Jerusalem"
+    },
+    "external_ids": {
+      "openbible": "ac2c4c5"
+    }
+  },
+  {
+    "id": "betanien",
+    "name": {
+      "de": "Betanien"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.771661,
+        "lon": 35.255903,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a4f35bc"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "al-Eizariya, Westjordanland"
+    },
+    "external_ids": {
+      "openbible": "a4f35bc"
+    }
+  },
+  {
+    "id": "betfage",
+    "name": {
+      "de": "Betfage"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.777619,
+        "lon": 35.250839,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "abff59d"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Jerusalem"
+    },
+    "external_ids": {
+      "openbible": "abff59d"
+    }
+  },
+  {
+    "id": "bethlehem",
+    "name": {
+      "de": "Bethlehem"
+    },
+    "aliases": [
+      "Efrata",
+      "Stadt Davids"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.704306,
+        "lon": 35.207639,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a112427"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Bethlehem, Westjordanland"
+    },
+    "external_ids": {
+      "openbible": "a112427"
+    }
+  },
+  {
+    "id": "hebron",
+    "name": {
+      "de": "Hebron"
+    },
+    "aliases": [
+      "Kirjat-Arba",
+      "Mamre"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.525087,
+        "lon": 35.10222,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a85151a"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "al-Chalil, Westjordanland"
+    },
+    "external_ids": {
+      "openbible": "a85151a"
+    }
+  },
+  {
+    "id": "beerscheba",
+    "name": {
+      "de": "Beerscheba"
+    },
+    "aliases": [
+      "Beersheba"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.237225,
+        "lon": 34.793078,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "ad2f6c2"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Be'er Scheva, Israel"
+    },
+    "external_ids": {
+      "openbible": "ad2f6c2"
+    }
+  },
+  {
+    "id": "gerar",
+    "name": {
+      "de": "Gerar"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.3821,
+        "lon": 34.6065,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a3f5814"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Tel Haror, Israel"
+    },
+    "external_ids": {
+      "openbible": "a3f5814"
+    }
+  },
+  {
+    "id": "jericho",
+    "name": {
+      "de": "Jericho"
+    },
+    "aliases": [
+      "Palmenstadt"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.871719,
+        "lon": 35.444564,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a231f80"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Tell es-Sultan, Westjordanland"
+    },
+    "external_ids": {
+      "openbible": "a231f80"
+    }
+  },
+  {
+    "id": "bethel",
+    "name": {
+      "de": "Bethel"
+    },
+    "aliases": [
+      "Lus"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.922778,
+        "lon": 35.241389,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a64f355"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Beitin, Westjordanland"
+    },
+    "external_ids": {
+      "openbible": "a64f355"
+    }
+  },
+  {
+    "id": "ai",
+    "name": {
+      "de": "Ai"
+    },
+    "aliases": [
+      "Hai"
+    ],
+    "type": "city",
+    "confidence": "disputed",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.916944,
+        "lon": 35.261111,
+        "confidence": "disputed",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a7e13e1"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "et-Tell, Westjordanland"
+    },
+    "external_ids": {
+      "openbible": "a7e13e1"
+    }
+  },
+  {
+    "id": "gilgal",
+    "name": {
+      "de": "Gilgal"
+    },
+    "type": "city",
+    "confidence": "disputed",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.85032,
+        "lon": 35.48747,
+        "confidence": "disputed",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a6399b3"
+          }
+        ]
+      }
+    ],
+    "external_ids": {
+      "openbible": "a6399b3"
+    }
+  },
+  {
+    "id": "sichem",
+    "name": {
+      "de": "Sichem"
+    },
+    "aliases": [
+      "Schechem"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.213611,
+        "lon": 35.281944,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "adf74d4"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Tell Balata bei Nablus, Westjordanland"
+    },
+    "external_ids": {
+      "openbible": "adf74d4"
+    }
+  },
+  {
+    "id": "sychar",
+    "name": {
+      "de": "Sychar"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.213611,
+        "lon": 35.281944,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a27b472"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Askar, Westjordanland"
+    },
+    "external_ids": {
+      "openbible": "a27b472"
+    }
+  },
+  {
+    "id": "garizim",
+    "name": {
+      "de": "Berg Garizim"
+    },
+    "type": "mountain",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.199444,
+        "lon": 35.272778,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a30e967"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Har Gerizim, Westjordanland"
+    },
+    "external_ids": {
+      "openbible": "a30e967"
+    }
+  },
+  {
+    "id": "ebal",
+    "name": {
+      "de": "Berg Ebal"
+    },
+    "type": "mountain",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.234,
+        "lon": 35.2733,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "aa5cc66"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Har Eval, Westjordanland"
+    },
+    "external_ids": {
+      "openbible": "aa5cc66"
+    }
+  },
+  {
+    "id": "samaria",
+    "name": {
+      "de": "Samaria"
+    },
+    "aliases": [
+      "Schomron",
+      "Sebaste"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.276111,
+        "lon": 35.195,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a041bb3"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Sebastia, Westjordanland"
+    },
+    "external_ids": {
+      "openbible": "a041bb3"
+    }
+  },
+  {
+    "id": "silo",
+    "name": {
+      "de": "Silo"
+    },
+    "aliases": [
+      "Schilo"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.055703,
+        "lon": 35.289536,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "aa4680a"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Chirbet Seilun, Westjordanland"
+    },
+    "external_ids": {
+      "openbible": "aa4680a"
+    }
+  },
+  {
+    "id": "dotan",
+    "name": {
+      "de": "Dotan"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.413528,
+        "lon": 35.239861,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "ab635e4"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Tell Dothan, Westjordanland"
+    },
+    "external_ids": {
+      "openbible": "ab635e4"
+    }
+  },
+  {
+    "id": "tirza",
+    "name": {
+      "de": "Tirza"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.2874,
+        "lon": 35.3378,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a80d317"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Tell el-Far'a Nord, Westjordanland"
+    },
+    "external_ids": {
+      "openbible": "a80d317"
+    }
+  },
+  {
+    "id": "gibeon",
+    "name": {
+      "de": "Gibeon"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.847451,
+        "lon": 35.183351,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "aede336"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "al-Dschib, Westjordanland"
+    },
+    "external_ids": {
+      "openbible": "aede336"
+    }
+  },
+  {
+    "id": "gibea",
+    "name": {
+      "de": "Gibea"
+    },
+    "aliases": [
+      "Gibea Sauls"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.823113,
+        "lon": 35.230718,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "ac24f5f"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Tell el-Ful, Westjordanland"
+    },
+    "external_ids": {
+      "openbible": "ac24f5f"
+    }
+  },
+  {
+    "id": "rama",
+    "name": {
+      "de": "Rama"
+    },
+    "aliases": [
+      "Ramataim"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.896944,
+        "lon": 35.201667,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a6d57ed"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "ar-Ram, Westjordanland"
+    },
+    "external_ids": {
+      "openbible": "a6d57ed"
+    }
+  },
+  {
+    "id": "mizpa",
+    "name": {
+      "de": "Mizpa"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.885136,
+        "lon": 35.216417,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a736f6c"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Tell en-Nasbe, Westjordanland"
+    },
+    "external_ids": {
+      "openbible": "a736f6c"
+    }
+  },
+  {
+    "id": "nob",
+    "name": {
+      "de": "Nob"
+    },
+    "aliases": [
+      "Priesterstadt"
+    ],
+    "type": "city",
+    "confidence": "disputed",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.794892,
+        "lon": 35.242628,
+        "confidence": "disputed",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "afdda14"
+          }
+        ]
+      }
+    ],
+    "external_ids": {
+      "openbible": "afdda14"
+    }
+  },
+  {
+    "id": "anatot",
+    "name": {
+      "de": "Anatot"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.81092,
+        "lon": 35.2756,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "ab34789"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Anata, Westjordanland"
+    },
+    "external_ids": {
+      "openbible": "ab34789"
+    }
+  },
+  {
+    "id": "bet-horon",
+    "name": {
+      "de": "Bet-Horon"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.895,
+        "lon": 35.083611,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a75b45e"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Beit Ur, Westjordanland"
+    },
+    "external_ids": {
+      "openbible": "a75b45e"
+    }
+  },
+  {
+    "id": "ajalon",
+    "name": {
+      "de": "Tal Ajalon"
+    },
+    "type": "region",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.8675,
+        "lon": 34.959444,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a2e6de9"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Ajjalon-Tal, Israel"
+    },
+    "external_ids": {
+      "openbible": "a2e6de9"
+    }
+  },
+  {
+    "id": "lachisch",
+    "name": {
+      "de": "Lachisch"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.565278,
+        "lon": 34.849167,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a3cc590"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Tell ed-Duweir, Israel"
+    },
+    "external_ids": {
+      "openbible": "a3cc590"
+    }
+  },
+  {
+    "id": "aseka",
+    "name": {
+      "de": "Aseka"
+    },
+    "type": "city",
+    "confidence": "unknown",
+    "candidates": [],
+    "modern_name": {
+      "de": "Tel Azeka, Israel"
+    }
+  },
+  {
+    "id": "bet-schemesch",
+    "name": {
+      "de": "Bet-Schemesch"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.750621,
+        "lon": 34.974744,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a3b5b53"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Tel Beit Schemesch, Israel"
+    },
+    "external_ids": {
+      "openbible": "a3b5b53"
+    }
+  },
+  {
+    "id": "gat",
+    "name": {
+      "de": "Gat"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.69972,
+        "lon": 34.84694,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a18873f"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Tell es-Safi, Israel"
+    },
+    "external_ids": {
+      "openbible": "a18873f"
+    }
+  },
+  {
+    "id": "aschkelon",
+    "name": {
+      "de": "Aschkelon"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.663889,
+        "lon": 34.545833,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "ac87d4c"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Aschkelon, Israel"
+    },
+    "external_ids": {
+      "openbible": "ac87d4c"
+    }
+  },
+  {
+    "id": "aschdod",
+    "name": {
+      "de": "Aschdod"
+    },
+    "aliases": [
+      "Azotus"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.7572,
+        "lon": 34.6578,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a30c937"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Aschdod, Israel"
+    },
+    "external_ids": {
+      "openbible": "a30c937"
+    }
+  },
+  {
+    "id": "ekron",
+    "name": {
+      "de": "Ekron"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.7775,
+        "lon": 34.851944,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a3fc47a"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Tel Miqne, Israel"
+    },
+    "external_ids": {
+      "openbible": "a3fc47a"
+    }
+  },
+  {
+    "id": "gaza",
+    "name": {
+      "de": "Gaza"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.504,
+        "lon": 34.4644,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "aa8edd2"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Gaza"
+    },
+    "external_ids": {
+      "openbible": "aa8edd2"
+    }
+  },
+  {
+    "id": "timna",
+    "name": {
+      "de": "Timna"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.784831,
+        "lon": 34.910297,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a21f909"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Tel Batasch, Israel"
+    },
+    "external_ids": {
+      "openbible": "a21f909"
+    }
+  },
+  {
+    "id": "zora",
+    "name": {
+      "de": "Zora"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.773992,
+        "lon": 34.985289,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a08174b"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Tzor'a, Israel"
+    },
+    "external_ids": {
+      "openbible": "a08174b"
+    }
+  },
+  {
+    "id": "adullam",
+    "name": {
+      "de": "Adullam"
+    },
+    "aliases": [
+      "Höhle Adullam"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.651667,
+        "lon": 35.001667,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "af82614"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Chirbet esch-Scheich Madhkur, Israel"
+    },
+    "external_ids": {
+      "openbible": "af82614"
+    }
+  },
+  {
+    "id": "keila",
+    "name": {
+      "de": "Keïla"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.6137,
+        "lon": 35.0036,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "ad9df93"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Chirbet Qila, Westjordanland"
+    },
+    "external_ids": {
+      "openbible": "ad9df93"
+    }
+  },
+  {
+    "id": "ziklag",
+    "name": {
+      "de": "Ziklag"
+    },
+    "type": "city",
+    "confidence": "disputed",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.3912,
+        "lon": 34.6816,
+        "confidence": "disputed",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a0ed7ff"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Tell esch-Scharia, Israel"
+    },
+    "external_ids": {
+      "openbible": "a0ed7ff"
+    }
+  },
+  {
+    "id": "en-gedi",
+    "name": {
+      "de": "En-Gedi"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.45,
+        "lon": 35.383333,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a51df0e"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Ein Gedi, Israel"
+    },
+    "external_ids": {
+      "openbible": "a51df0e"
+    }
+  },
+  {
+    "id": "qumran",
+    "name": {
+      "de": "Qumran"
+    },
+    "type": "city",
+    "confidence": "unknown",
+    "candidates": [],
+    "modern_name": {
+      "de": "Chirbet Qumran, Westjordanland"
+    }
+  },
+  {
+    "id": "masada",
+    "name": {
+      "de": "Masada"
+    },
+    "type": "mountain",
+    "confidence": "unknown",
+    "candidates": [],
+    "modern_name": {
+      "de": "Metzada, Israel"
+    }
+  },
+  {
+    "id": "machaerus",
+    "name": {
+      "de": "Machärus"
+    },
+    "type": "mountain",
+    "confidence": "unknown",
+    "candidates": [],
+    "modern_name": {
+      "de": "Mukawir, Jordanien"
+    }
+  },
+  {
+    "id": "judaeische-wueste",
+    "name": {
+      "de": "Judäische Wüste"
+    },
+    "aliases": [
+      "Wüste Juda"
+    ],
+    "type": "region",
+    "confidence": "unknown",
+    "candidates": []
+  },
+  {
+    "id": "totes-meer",
+    "name": {
+      "de": "Totes Meer"
+    },
+    "aliases": [
+      "Salzmeer"
+    ],
+    "type": "water",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.5,
+        "lon": 35.5,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "abed304"
+          }
+        ]
+      }
+    ],
+    "external_ids": {
+      "openbible": "abed304"
+    }
+  },
+  {
+    "id": "sodom",
+    "name": {
+      "de": "Sodom"
+    },
+    "type": "city",
+    "confidence": "disputed",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.20849,
+        "lon": 35.449223,
+        "confidence": "disputed",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a0aa664"
+          }
+        ]
+      }
+    ],
+    "external_ids": {
+      "openbible": "a0aa664"
+    }
+  },
+  {
+    "id": "gomorra",
+    "name": {
+      "de": "Gomorra"
+    },
+    "type": "city",
+    "confidence": "disputed",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.20849,
+        "lon": 35.449223,
+        "confidence": "disputed",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "aa572e2"
+          }
+        ]
+      }
+    ],
+    "external_ids": {
+      "openbible": "aa572e2"
+    }
+  },
+  {
+    "id": "zoar",
+    "name": {
+      "de": "Zoar"
+    },
+    "aliases": [
+      "Bela"
+    ],
+    "type": "city",
+    "confidence": "disputed",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.036904,
+        "lon": 35.487657,
+        "confidence": "disputed",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "aacfcda"
+          }
+        ]
+      }
+    ],
+    "external_ids": {
+      "openbible": "aacfcda"
+    }
+  },
+  {
+    "id": "jordan",
+    "name": {
+      "de": "Jordan"
+    },
+    "aliases": [
+      "Jordanfluss"
+    ],
+    "type": "water",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.761389,
+        "lon": 35.558333,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "ae686c9"
+          }
+        ]
+      }
+    ],
+    "external_ids": {
+      "openbible": "ae686c9"
+    }
+  },
+  {
+    "id": "arimathaea",
+    "name": {
+      "de": "Arimathäa"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.028056,
+        "lon": 35.019444,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "af3d9fc"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Rentis, Westjordanland"
+    },
+    "external_ids": {
+      "openbible": "af3d9fc"
+    }
+  },
+  {
+    "id": "emmaus",
+    "name": {
+      "de": "Emmaus"
+    },
+    "type": "city",
+    "confidence": "disputed",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.8393,
+        "lon": 34.989458,
+        "confidence": "disputed",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "ae7274b"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Imwas/Nikopolis, Israel"
+    },
+    "external_ids": {
+      "openbible": "ae7274b"
+    }
+  },
+  {
+    "id": "lydda",
+    "name": {
+      "de": "Lydda"
+    },
+    "aliases": [
+      "Lod"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.95,
+        "lon": 34.9,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a2c5cc7"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Lod, Israel"
+    },
+    "external_ids": {
+      "openbible": "a2c5cc7"
+    }
+  },
+  {
+    "id": "joppe",
+    "name": {
+      "de": "Joppe"
+    },
+    "aliases": [
+      "Jafo"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.054481,
+        "lon": 34.753039,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "ae023a9"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Jaffa, Israel"
+    },
+    "external_ids": {
+      "openbible": "ae023a9"
+    }
+  },
+  {
+    "id": "caesarea",
+    "name": {
+      "de": "Cäsarea am Meer"
+    },
+    "aliases": [
+      "Caesarea Maritima"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.5,
+        "lon": 34.891667,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a58735e"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Keisaria, Israel"
+    },
+    "external_ids": {
+      "openbible": "a58735e"
+    }
+  },
+  {
+    "id": "antipatris",
+    "name": {
+      "de": "Antipatris"
+    },
+    "aliases": [
+      "Afek"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.105,
+        "lon": 34.930417,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a7b2e63"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Tel Afek, Israel"
+    },
+    "external_ids": {
+      "openbible": "a7b2e63"
+    }
+  },
+  {
+    "id": "dor",
+    "name": {
+      "de": "Dor"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.617428,
+        "lon": 34.916364,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a70c56b"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Tel Dor, Israel"
+    },
+    "external_ids": {
+      "openbible": "a70c56b"
+    }
+  },
+  {
+    "id": "karmel",
+    "name": {
+      "de": "Berg Karmel"
+    },
+    "type": "mountain",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.6725,
+        "lon": 35.023333,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a3e21c6"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Har haCarmel, Israel"
+    },
+    "external_ids": {
+      "openbible": "a3e21c6"
+    }
+  },
+  {
+    "id": "megiddo",
+    "name": {
+      "de": "Megiddo"
+    },
+    "aliases": [
+      "Harmagedon"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.585278,
+        "lon": 35.184444,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a8554e3"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Tel Megiddo, Israel"
+    },
+    "external_ids": {
+      "openbible": "a8554e3"
+    }
+  },
+  {
+    "id": "jesreel",
+    "name": {
+      "de": "Jesreel"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.557853,
+        "lon": 35.327953,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "ae0bf4a"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Tel Jesre'el, Israel"
+    },
+    "external_ids": {
+      "openbible": "ae0bf4a"
+    }
+  },
+  {
+    "id": "bet-schean",
+    "name": {
+      "de": "Bet-Schean"
+    },
+    "aliases": [
+      "Skythopolis"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.503611,
+        "lon": 35.503056,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a2a8df0"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Bet Sche'an, Israel"
+    },
+    "external_ids": {
+      "openbible": "a2a8df0"
+    }
+  },
+  {
+    "id": "gilboa",
+    "name": {
+      "de": "Berg Gilboa"
+    },
+    "type": "mountain",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.433889,
+        "lon": 35.414444,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "acf57c5"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Har Gilboa, Israel"
+    },
+    "external_ids": {
+      "openbible": "acf57c5"
+    }
+  },
+  {
+    "id": "schunem",
+    "name": {
+      "de": "Schunem"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.605633,
+        "lon": 35.334306,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "ac86af5"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Sulam, Israel"
+    },
+    "external_ids": {
+      "openbible": "ac86af5"
+    }
+  },
+  {
+    "id": "endor",
+    "name": {
+      "de": "En-Dor"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.643614,
+        "lon": 35.390222,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "aca444b"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Ein Dor, Israel"
+    },
+    "external_ids": {
+      "openbible": "aca444b"
+    }
+  },
+  {
+    "id": "tabor",
+    "name": {
+      "de": "Berg Tabor"
+    },
+    "type": "mountain",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.68625,
+        "lon": 35.392917,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "acd63ee"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Har Tavor, Israel"
+    },
+    "external_ids": {
+      "openbible": "acd63ee"
+    }
+  },
+  {
+    "id": "nazareth",
+    "name": {
+      "de": "Nazareth"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.70214,
+        "lon": 35.29769,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "af5884f"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Nazareth, Israel"
+    },
+    "external_ids": {
+      "openbible": "af5884f"
+    }
+  },
+  {
+    "id": "zippori",
+    "name": {
+      "de": "Sepphoris"
+    },
+    "aliases": [
+      "Zippori"
+    ],
+    "type": "city",
+    "confidence": "unknown",
+    "candidates": [],
+    "modern_name": {
+      "de": "Zippori, Israel"
+    }
+  },
+  {
+    "id": "kana",
+    "name": {
+      "de": "Kana"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.74647,
+        "lon": 35.33921,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a031bda"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Kafr Kanna, Israel"
+    },
+    "external_ids": {
+      "openbible": "a031bda"
+    }
+  },
+  {
+    "id": "kapernaum",
+    "name": {
+      "de": "Kapernaum"
+    },
+    "aliases": [
+      "Kafarnaum"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.881111,
+        "lon": 35.575,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "af2161c"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Kfar Nachum, Israel"
+    },
+    "external_ids": {
+      "openbible": "af2161c"
+    }
+  },
+  {
+    "id": "betsaida",
+    "name": {
+      "de": "Betsaida"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.91038,
+        "lon": 35.63096,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a91b732"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "et-Tell, Israel"
+    },
+    "external_ids": {
+      "openbible": "a91b732"
+    }
+  },
+  {
+    "id": "chorazin",
+    "name": {
+      "de": "Chorazin"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.911389,
+        "lon": 35.563889,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a593a48"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Korazim, Israel"
+    },
+    "external_ids": {
+      "openbible": "a593a48"
+    }
+  },
+  {
+    "id": "magdala",
+    "name": {
+      "de": "Magdala"
+    },
+    "aliases": [
+      "Migdal"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.827069,
+        "lon": 35.513552,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "af75e9e"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Migdal, Israel"
+    },
+    "external_ids": {
+      "openbible": "af75e9e"
+    }
+  },
+  {
+    "id": "tiberias",
+    "name": {
+      "de": "Tiberias"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.773611,
+        "lon": 35.544167,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "ac9adc9"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Tveria, Israel"
+    },
+    "external_ids": {
+      "openbible": "ac9adc9"
+    }
+  },
+  {
+    "id": "see-genezareth",
+    "name": {
+      "de": "See Genezareth"
+    },
+    "aliases": [
+      "Galiläisches Meer",
+      "See Tiberias",
+      "Kinneret"
+    ],
+    "type": "water",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.818906,
+        "lon": 35.590033,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a562fcc"
+          }
+        ]
+      }
+    ],
+    "external_ids": {
+      "openbible": "a562fcc"
+    }
+  },
+  {
+    "id": "gadara",
+    "name": {
+      "de": "Gadara"
+    },
+    "aliases": [
+      "Gerasa",
+      "Land der Gadarener"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.655998,
+        "lon": 35.679352,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "afed46a"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Umm Qais, Jordanien"
+    },
+    "external_ids": {
+      "openbible": "afed46a"
+    }
+  },
+  {
+    "id": "caesarea-philippi",
+    "name": {
+      "de": "Cäsarea Philippi"
+    },
+    "aliases": [
+      "Banjas",
+      "Paneas"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 33.246111,
+        "lon": 35.693333,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "ab7bf48"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Banias, Golan"
+    },
+    "external_ids": {
+      "openbible": "ab7bf48"
+    }
+  },
+  {
+    "id": "hermon",
+    "name": {
+      "de": "Berg Hermon"
+    },
+    "type": "mountain",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 33.4,
+        "lon": 35.85,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a341fe8"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Dschabal asch-Schaich"
+    },
+    "external_ids": {
+      "openbible": "a341fe8"
+    }
+  },
+  {
+    "id": "dan",
+    "name": {
+      "de": "Dan"
+    },
+    "aliases": [
+      "Lajisch"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 33.249,
+        "lon": 35.652,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a513646"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Tel Dan, Israel"
+    },
+    "external_ids": {
+      "openbible": "a513646"
+    }
+  },
+  {
+    "id": "hazor",
+    "name": {
+      "de": "Hazor"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 33.018333,
+        "lon": 35.569167,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a6f33c5"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Tel Hatzor, Israel"
+    },
+    "external_ids": {
+      "openbible": "a6f33c5"
+    }
+  },
+  {
+    "id": "ptolemais",
+    "name": {
+      "de": "Ptolemais"
+    },
+    "aliases": [
+      "Akko"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.9214,
+        "lon": 35.0692,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "abc2af0"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Akko, Israel"
+    },
+    "external_ids": {
+      "openbible": "abc2af0"
+    }
+  },
+  {
+    "id": "aphek",
+    "name": {
+      "de": "Eben-Eser"
+    },
+    "aliases": [
+      "Afek"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.080844,
+        "lon": 34.956936,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "aadaf09"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "bei Rosch haAjin, Israel"
+    },
+    "external_ids": {
+      "openbible": "aadaf09"
+    }
+  },
+  {
+    "id": "jabesch-gilead",
+    "name": {
+      "de": "Jabesch in Gilead"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.40237,
+        "lon": 35.6823,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "af92088"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Tell Abu Charaz, Jordanien"
+    },
+    "external_ids": {
+      "openbible": "af92088"
+    }
+  },
+  {
+    "id": "sukkot-gilead",
+    "name": {
+      "de": "Sukkot"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.1966,
+        "lon": 35.62118,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a0905b5"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Tell Deir Alla, Jordanien"
+    },
+    "external_ids": {
+      "openbible": "a0905b5"
+    }
+  },
+  {
+    "id": "pnuel",
+    "name": {
+      "de": "Pnuël"
+    },
+    "aliases": [
+      "Penuel"
+    ],
+    "type": "city",
+    "confidence": "disputed",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.18575,
+        "lon": 35.68667,
+        "confidence": "disputed",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a8a9ff9"
+          }
+        ]
+      }
+    ],
+    "external_ids": {
+      "openbible": "a8a9ff9"
+    }
+  },
+  {
+    "id": "mahanajim",
+    "name": {
+      "de": "Mahanajim"
+    },
+    "type": "city",
+    "confidence": "disputed",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.18575,
+        "lon": 35.68667,
+        "confidence": "disputed",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "ae5bfe9"
+          }
+        ]
+      }
+    ],
+    "external_ids": {
+      "openbible": "ae5bfe9"
+    }
+  },
+  {
+    "id": "ramot-gilead",
+    "name": {
+      "de": "Ramot in Gilead"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.559167,
+        "lon": 36.006944,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a2fe63c"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Tell Ramith, Jordanien"
+    },
+    "external_ids": {
+      "openbible": "a2fe63c"
+    }
+  },
+  {
+    "id": "abel-mehola",
+    "name": {
+      "de": "Abel-Mehola"
+    },
+    "type": "city",
+    "confidence": "disputed",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 32.3743,
+        "lon": 35.56089,
+        "confidence": "disputed",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a5a1bdd"
+          }
+        ]
+      }
+    ],
+    "external_ids": {
+      "openbible": "a5a1bdd"
+    }
+  },
+  {
+    "id": "nebo",
+    "name": {
+      "de": "Berg Nebo"
+    },
+    "aliases": [
+      "Pisga"
+    ],
+    "type": "mountain",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.767778,
+        "lon": 35.725556,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "aefaa2d"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Dschabal Nibu, Jordanien"
+    },
+    "external_ids": {
+      "openbible": "aefaa2d"
+    }
+  },
+  {
+    "id": "heschbon",
+    "name": {
+      "de": "Heschbon"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.800811,
+        "lon": 35.809062,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "abf2fc1"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Tell Hisban, Jordanien"
+    },
+    "external_ids": {
+      "openbible": "abf2fc1"
+    }
+  },
+  {
+    "id": "dibon",
+    "name": {
+      "de": "Dibon"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.502236,
+        "lon": 35.776574,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a0d784a"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Dhiban, Jordanien"
+    },
+    "external_ids": {
+      "openbible": "a0d784a"
+    }
+  },
+  {
+    "id": "kir-heres",
+    "name": {
+      "de": "Kir-Heres"
+    },
+    "aliases": [
+      "Kir-Moab"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.180556,
+        "lon": 35.701389,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "ab55371"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Kerak, Jordanien"
+    },
+    "external_ids": {
+      "openbible": "ab55371"
+    }
+  },
+  {
+    "id": "rabba",
+    "name": {
+      "de": "Rabba der Ammoniter"
+    },
+    "aliases": [
+      "Philadelphia"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.9547,
+        "lon": 35.9343,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "ae067b5"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Amman, Jordanien"
+    },
+    "external_ids": {
+      "openbible": "ae067b5"
+    }
+  },
+  {
+    "id": "bosra",
+    "name": {
+      "de": "Bozra"
+    },
+    "type": "city",
+    "confidence": "unknown",
+    "candidates": [],
+    "modern_name": {
+      "de": "Busra asch-Scham, Syrien"
+    }
+  },
+  {
+    "id": "sela",
+    "name": {
+      "de": "Sela"
+    },
+    "aliases": [
+      "Petra"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 30.326749,
+        "lon": 35.433999,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a98b02e"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Petra, Jordanien"
+    },
+    "external_ids": {
+      "openbible": "a98b02e"
+    }
+  },
+  {
+    "id": "ezjon-geber",
+    "name": {
+      "de": "Ezjon-Geber"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 29.530676,
+        "lon": 34.999999,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a8e53d5"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "bei Akaba, Jordanien"
+    },
+    "external_ids": {
+      "openbible": "a8e53d5"
+    }
+  },
+  {
+    "id": "kadesch-barnea",
+    "name": {
+      "de": "Kadesch-Barnea"
+    },
+    "aliases": [
+      "Kadesch"
+    ],
+    "type": "region",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 30.648333,
+        "lon": 34.422222,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "ac2cef0"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Ain el-Qudeirat, Sinai"
+    },
+    "external_ids": {
+      "openbible": "ac2cef0"
+    }
+  },
+  {
+    "id": "sinai",
+    "name": {
+      "de": "Berg Sinai"
+    },
+    "aliases": [
+      "Horeb",
+      "Gottesberg"
+    ],
+    "type": "mountain",
+    "confidence": "disputed",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 28.539722,
+        "lon": 33.973333,
+        "confidence": "disputed",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "abfba2a"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Dschabal Musa, Ägypten"
+    },
+    "external_ids": {
+      "openbible": "abfba2a"
+    }
+  },
+  {
+    "id": "rafidim",
+    "name": {
+      "de": "Rafidim"
+    },
+    "type": "region",
+    "confidence": "disputed",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 28.699444,
+        "lon": 33.681667,
+        "confidence": "disputed",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a05ebb7"
+          }
+        ]
+      }
+    ],
+    "external_ids": {
+      "openbible": "a05ebb7"
+    }
+  },
+  {
+    "id": "mara",
+    "name": {
+      "de": "Mara"
+    },
+    "type": "region",
+    "confidence": "disputed",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 29.876944,
+        "lon": 32.658333,
+        "confidence": "disputed",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "ad3970d"
+          }
+        ]
+      }
+    ],
+    "external_ids": {
+      "openbible": "ad3970d"
+    }
+  },
+  {
+    "id": "elim",
+    "name": {
+      "de": "Elim"
+    },
+    "type": "region",
+    "confidence": "disputed",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 29.254722,
+        "lon": 32.915833,
+        "confidence": "disputed",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a2410c1"
+          }
+        ]
+      }
+    ],
+    "external_ids": {
+      "openbible": "a2410c1"
+    }
+  },
+  {
+    "id": "wueste-zin",
+    "name": {
+      "de": "Wüste Zin"
+    },
+    "type": "region",
+    "confidence": "unknown",
+    "candidates": []
+  },
+  {
+    "id": "wueste-paran",
+    "name": {
+      "de": "Wüste Paran"
+    },
+    "type": "region",
+    "confidence": "unknown",
+    "candidates": []
+  },
+  {
+    "id": "schilfmeer",
+    "name": {
+      "de": "Schilfmeer"
+    },
+    "aliases": [
+      "Rotes Meer"
+    ],
+    "type": "water",
+    "confidence": "unknown",
+    "candidates": []
+  },
+  {
+    "id": "ramses",
+    "name": {
+      "de": "Ramses"
+    },
+    "aliases": [
+      "Pi-Ramesse"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 30.79937,
+        "lon": 31.834217,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a079b21"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Qantir, Ägypten"
+    },
+    "external_ids": {
+      "openbible": "a079b21"
+    }
+  },
+  {
+    "id": "goschen",
+    "name": {
+      "de": "Goschen"
+    },
+    "type": "region",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 30.79937,
+        "lon": 31.834217,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a60f092"
+          }
+        ]
+      }
+    ],
+    "external_ids": {
+      "openbible": "a60f092"
+    }
+  },
+  {
+    "id": "pitom",
+    "name": {
+      "de": "Pitom"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 30.5527,
+        "lon": 32.099,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a3870fe"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Tell el-Maschuta, Ägypten"
+    },
+    "external_ids": {
+      "openbible": "a3870fe"
+    }
+  },
+  {
+    "id": "memphis",
+    "name": {
+      "de": "Memphis"
+    },
+    "aliases": [
+      "Nof"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 29.8488,
+        "lon": 31.253,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a8ec269"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Mit Rahina, Ägypten"
+    },
+    "external_ids": {
+      "openbible": "a8ec269"
+    }
+  },
+  {
+    "id": "on",
+    "name": {
+      "de": "On"
+    },
+    "aliases": [
+      "Heliopolis"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 30.129444,
+        "lon": 31.3075,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "acd9137"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Kairo-Matariyya, Ägypten"
+    },
+    "external_ids": {
+      "openbible": "acd9137"
+    }
+  },
+  {
+    "id": "tachpanhes",
+    "name": {
+      "de": "Tachpanhes"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 30.860556,
+        "lon": 32.171389,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "adb008c"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Tell Defenneh, Ägypten"
+    },
+    "external_ids": {
+      "openbible": "adb008c"
+    }
+  },
+  {
+    "id": "alexandria",
+    "name": {
+      "de": "Alexandria"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 31.1825,
+        "lon": 29.8965,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "aee7248"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Alexandria, Ägypten"
+    },
+    "external_ids": {
+      "openbible": "aee7248"
+    }
+  },
+  {
+    "id": "tarsus",
+    "name": {
+      "de": "Tarsus"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 36.913028,
+        "lon": 34.892056,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a666ea0"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Tarsus, Türkei"
+    },
+    "external_ids": {
+      "openbible": "a666ea0"
+    }
+  },
+  {
+    "id": "salamis",
+    "name": {
+      "de": "Salamis"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 35.184944,
+        "lon": 33.901944,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "afa863b"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "bei Famagusta, Zypern"
+    },
+    "external_ids": {
+      "openbible": "afa863b"
+    }
+  },
+  {
+    "id": "paphos",
+    "name": {
+      "de": "Paphos"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 34.755667,
+        "lon": 32.404167,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a314765"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Paphos, Zypern"
+    },
+    "external_ids": {
+      "openbible": "a314765"
+    }
+  },
+  {
+    "id": "perge",
+    "name": {
+      "de": "Perge"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 36.960353,
+        "lon": 30.853686,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "aff04b8"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "bei Antalya, Türkei"
+    },
+    "external_ids": {
+      "openbible": "aff04b8"
+    }
+  },
+  {
+    "id": "attalia",
+    "name": {
+      "de": "Attalia"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 36.881272,
+        "lon": 30.703614,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "ac744c1"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Antalya, Türkei"
+    },
+    "external_ids": {
+      "openbible": "ac744c1"
+    }
+  },
+  {
+    "id": "antiochia-pisidien",
+    "name": {
+      "de": "Antiochia in Pisidien"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 38.306111,
+        "lon": 31.189167,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a6c704a"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Yalvaç, Türkei"
+    },
+    "external_ids": {
+      "openbible": "a6c704a"
+    }
+  },
+  {
+    "id": "ikonium",
+    "name": {
+      "de": "Ikonium"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 37.872202,
+        "lon": 32.492331,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "ae425aa"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Konya, Türkei"
+    },
+    "external_ids": {
+      "openbible": "ae425aa"
+    }
+  },
+  {
+    "id": "lystra",
+    "name": {
+      "de": "Lystra"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 37.6017,
+        "lon": 32.3384,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "af0719d"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "bei Hatunsaray, Türkei"
+    },
+    "external_ids": {
+      "openbible": "af0719d"
+    }
+  },
+  {
+    "id": "derbe",
+    "name": {
+      "de": "Derbe"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 37.348569,
+        "lon": 33.361453,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "aa401a9"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Kerti Hüyük, Türkei"
+    },
+    "external_ids": {
+      "openbible": "aa401a9"
+    }
+  },
+  {
+    "id": "troas",
+    "name": {
+      "de": "Troas"
+    },
+    "aliases": [
+      "Alexandria Troas"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 39.751944,
+        "lon": 26.158611,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a91c509"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Dalyan, Türkei"
+    },
+    "external_ids": {
+      "openbible": "a91c509"
+    }
+  },
+  {
+    "id": "assos",
+    "name": {
+      "de": "Assos"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 39.490556,
+        "lon": 26.336667,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a0a2ca7"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Behramkale, Türkei"
+    },
+    "external_ids": {
+      "openbible": "a0a2ca7"
+    }
+  },
+  {
+    "id": "milet",
+    "name": {
+      "de": "Milet"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 37.531111,
+        "lon": 27.275556,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a55027d"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Balat, Türkei"
+    },
+    "external_ids": {
+      "openbible": "a55027d"
+    }
+  },
+  {
+    "id": "ephesus",
+    "name": {
+      "de": "Ephesus"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 37.939125,
+        "lon": 27.3407,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a5feb15"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Selçuk, Türkei"
+    },
+    "external_ids": {
+      "openbible": "a5feb15"
+    }
+  },
+  {
+    "id": "smyrna",
+    "name": {
+      "de": "Smyrna"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 38.418889,
+        "lon": 27.137778,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a2e65fb"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Izmir, Türkei"
+    },
+    "external_ids": {
+      "openbible": "a2e65fb"
+    }
+  },
+  {
+    "id": "pergamon",
+    "name": {
+      "de": "Pergamon"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 39.13216,
+        "lon": 27.18421,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a75d2c1"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Bergama, Türkei"
+    },
+    "external_ids": {
+      "openbible": "a75d2c1"
+    }
+  },
+  {
+    "id": "thyatira",
+    "name": {
+      "de": "Thyatira"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 38.92021,
+        "lon": 27.83655,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a94b661"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Akhisar, Türkei"
+    },
+    "external_ids": {
+      "openbible": "a94b661"
+    }
+  },
+  {
+    "id": "sardes",
+    "name": {
+      "de": "Sardes"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 38.488333,
+        "lon": 28.040278,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "aab4a5f"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Sart, Türkei"
+    },
+    "external_ids": {
+      "openbible": "aab4a5f"
+    }
+  },
+  {
+    "id": "philadelphia",
+    "name": {
+      "de": "Philadelphia"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 38.35,
+        "lon": 28.516667,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a1c7cc1"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Alaşehir, Türkei"
+    },
+    "external_ids": {
+      "openbible": "a1c7cc1"
+    }
+  },
+  {
+    "id": "laodizea",
+    "name": {
+      "de": "Laodizea"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 37.835833,
+        "lon": 29.1075,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a83fb1e"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "bei Denizli, Türkei"
+    },
+    "external_ids": {
+      "openbible": "a83fb1e"
+    }
+  },
+  {
+    "id": "kolossae",
+    "name": {
+      "de": "Kolossä"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 37.78664,
+        "lon": 29.25994,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a4e5a69"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "bei Honaz, Türkei"
+    },
+    "external_ids": {
+      "openbible": "a4e5a69"
+    }
+  },
+  {
+    "id": "hierapolis",
+    "name": {
+      "de": "Hierapolis"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 37.926616,
+        "lon": 29.127375,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a11bbbe"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Pamukkale, Türkei"
+    },
+    "external_ids": {
+      "openbible": "a11bbbe"
+    }
+  },
+  {
+    "id": "patmos",
+    "name": {
+      "de": "Patmos"
+    },
+    "type": "region",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 37.325,
+        "lon": 26.541667,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a8f60f3"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Patmos, Griechenland"
+    },
+    "external_ids": {
+      "openbible": "a8f60f3"
+    }
+  },
+  {
+    "id": "rhodos",
+    "name": {
+      "de": "Rhodos"
+    },
+    "type": "region",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 36.4402,
+        "lon": 28.2109,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a4218ee"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Rhodos, Griechenland"
+    },
+    "external_ids": {
+      "openbible": "a4218ee"
+    }
+  },
+  {
+    "id": "patara",
+    "name": {
+      "de": "Patara"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 36.260278,
+        "lon": 29.314167,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "ade301b"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Gelemiş, Türkei"
+    },
+    "external_ids": {
+      "openbible": "ade301b"
+    }
+  },
+  {
+    "id": "myra",
+    "name": {
+      "de": "Myra"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 36.259167,
+        "lon": 29.985278,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "aa4b3e2"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Demre, Türkei"
+    },
+    "external_ids": {
+      "openbible": "aa4b3e2"
+    }
+  },
+  {
+    "id": "knidos",
+    "name": {
+      "de": "Knidos"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 36.685833,
+        "lon": 27.375,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "ab793ce"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Datça, Türkei"
+    },
+    "external_ids": {
+      "openbible": "ab793ce"
+    }
+  },
+  {
+    "id": "guthafen",
+    "name": {
+      "de": "Guthafen auf Kreta"
+    },
+    "aliases": [
+      "Kaloi Limenes",
+      "Schönhafen"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 34.929694,
+        "lon": 24.800306,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "aae626a"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Kali Limenes, Kreta"
+    },
+    "external_ids": {
+      "openbible": "aae626a"
+    }
+  },
+  {
+    "id": "malta",
+    "name": {
+      "de": "Malta"
+    },
+    "aliases": [
+      "Melite"
+    ],
+    "type": "region",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 35.933464,
+        "lon": 14.411732,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a57835d"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Malta"
+    },
+    "external_ids": {
+      "openbible": "a57835d"
+    }
+  },
+  {
+    "id": "syrakus",
+    "name": {
+      "de": "Syrakus"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 37.063889,
+        "lon": 15.293056,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a1e3697"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Siracusa, Italien"
+    },
+    "external_ids": {
+      "openbible": "a1e3697"
+    }
+  },
+  {
+    "id": "rhegium",
+    "name": {
+      "de": "Rhegium"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 38.1088,
+        "lon": 15.64412,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a63bb26"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Reggio Calabria, Italien"
+    },
+    "external_ids": {
+      "openbible": "a63bb26"
+    }
+  },
+  {
+    "id": "puteoli",
+    "name": {
+      "de": "Puteoli"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 40.826111,
+        "lon": 14.120556,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a4488e9"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Pozzuoli, Italien"
+    },
+    "external_ids": {
+      "openbible": "a4488e9"
+    }
+  },
+  {
+    "id": "rom",
+    "name": {
+      "de": "Rom"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 41.8922,
+        "lon": 12.4852,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "afc8e7a"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Rom, Italien"
+    },
+    "external_ids": {
+      "openbible": "afc8e7a"
+    }
+  },
+  {
+    "id": "neapolis",
+    "name": {
+      "de": "Neapolis"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 40.935,
+        "lon": 24.415,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a6a7150"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Kavala, Griechenland"
+    },
+    "external_ids": {
+      "openbible": "a6a7150"
+    }
+  },
+  {
+    "id": "philippi",
+    "name": {
+      "de": "Philippi"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 41.012072,
+        "lon": 24.284576,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a49e1d0"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "bei Kavala, Griechenland"
+    },
+    "external_ids": {
+      "openbible": "a49e1d0"
+    }
+  },
+  {
+    "id": "amphipolis",
+    "name": {
+      "de": "Amphipolis"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 40.820159,
+        "lon": 23.847209,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a4bdea7"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Amfipoli, Griechenland"
+    },
+    "external_ids": {
+      "openbible": "a4bdea7"
+    }
+  },
+  {
+    "id": "thessalonich",
+    "name": {
+      "de": "Thessalonich"
+    },
+    "aliases": [
+      "Saloniki"
+    ],
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 40.637771,
+        "lon": 22.945767,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "afa9d8e"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Thessaloniki, Griechenland"
+    },
+    "external_ids": {
+      "openbible": "afa9d8e"
+    }
+  },
+  {
+    "id": "beroea",
+    "name": {
+      "de": "Beröa"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 40.518333,
+        "lon": 22.2,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a62fe31"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Veria, Griechenland"
+    },
+    "external_ids": {
+      "openbible": "a62fe31"
+    }
+  },
+  {
+    "id": "athen",
+    "name": {
+      "de": "Athen"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 37.971851,
+        "lon": 23.726738,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a1fe6e7"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Athen, Griechenland"
+    },
+    "external_ids": {
+      "openbible": "a1fe6e7"
+    }
+  },
+  {
+    "id": "korinth",
+    "name": {
+      "de": "Korinth"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 37.905785,
+        "lon": 22.878741,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "a6f437a"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Korinthos, Griechenland"
+    },
+    "external_ids": {
+      "openbible": "a6f437a"
+    }
+  },
+  {
+    "id": "kenchreae",
+    "name": {
+      "de": "Kenchreä"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 37.884335,
+        "lon": 22.996816,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "aa31dd3"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "Kechries, Griechenland"
+    },
+    "external_ids": {
+      "openbible": "aa31dd3"
+    }
+  },
+  {
+    "id": "nikopolis",
+    "name": {
+      "de": "Nikopolis"
+    },
+    "type": "city",
+    "confidence": "probable",
+    "primary_candidate": "openbible",
+    "candidates": [
+      {
+        "id": "openbible",
+        "lat": 39.023485,
+        "lon": 20.73736,
+        "confidence": "probable",
+        "sources": [
+          {
+            "type": "dataset",
+            "dataset": "openbible-geocoding",
+            "record": "af43cde"
+          }
+        ]
+      }
+    ],
+    "modern_name": {
+      "de": "bei Preveza, Griechenland"
+    },
+    "external_ids": {
+      "openbible": "af43cde"
+    }
+  },
+  {
+    "id": "illyrien",
+    "name": {
+      "de": "Illyrien"
+    },
+    "type": "region",
+    "confidence": "unknown",
+    "candidates": [],
+    "modern_name": {
+      "de": "Albanien / Dalmatien"
+    }
+  },
+  {
+    "id": "spanien",
+    "name": {
+      "de": "Spanien"
+    },
+    "aliases": [
+      "Hispanien"
+    ],
+    "type": "region",
+    "confidence": "unknown",
+    "candidates": [],
+    "modern_name": {
+      "de": "Tarragona, Spanien"
+    }
+  }
+]

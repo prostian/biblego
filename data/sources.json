@@ -20,5 +20,25 @@
     "version": "Commit 7eb18a5 vom 2021-10-31",
     "retrieved": "2026-12-10",
     "note": "Nur die 66 Bücher des protestantischen Kanons; ohne Koordinaten aus OpenStreetMap (ODbL)"
+  },
+  {
+    "id": "stepbible-tvtms",
+    "title": "STEPBible Data: TVTMS – Translators Versification Traditions with Methodology for Standardisation",
+    "url": "https://STEPBible.github.io/STEPBible-Data",
+    "license": "CC-BY-4.0",
+    "commercial_use": true,
+    "attribution": "Umrechnung der Verszählung: TVTMS von Tyndale House und STEPBible.org, CC BY 4.0, STEPBible.github.io/STEPBible-Data",
+    "version": "Commit 5de0a47 vom 2026-11-02",
+    "retrieved": "2026-12-10",
+    "note": "Nur für die Übernahme aus bibleland genutzt (#56): die Zeilen „Renumber verse“ der hebräischen Tradition, um Stellen in die Zählung der Elberfelder 1905 (kjv) umzurechnen. Die Datei liegt nicht im Repo, weil STEPBible bittet, keine Kopien zu veröffentlichen, damit sie die einzige aktuelle Quelle bleibt."
+  },
+  {
+    "id": "bibleland",
+    "title": "bibleland, Vorgängerprojekt auf biblego.info",
+    "license": "own",
+    "commercial_use": true,
+    "attribution": "",
+    "version": "Commit 3cc120b (Branch dev)",
+    "note": "Startbestand für Ereignisse, Orte, Reisen und Personen (FR-54, #56). Von Claude Code erzeugt, Herkunft nicht dokumentiert; gilt als Eigenerstellung, ungeprüft. Koordinaten und Datierungen daraus nur mit Beleg übernommen."
   }
 ]

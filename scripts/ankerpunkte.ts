@@ -70,6 +70,11 @@ function fits(date: DateSpan, anchor: Anchor): boolean {
   return earliest <= anchor.latest && anchor.earliest <= latest;
 }
 
+/** Ankerpunkt, in dessen Bereich die erste Stelle eines Ereignisses beginnt. */
+export function anchorOf(firstRef: BibleRef): Anchor | undefined {
+  return ANCHORS.find((anchor) => startsIn(firstRef, anchor.range));
+}
+
 /**
  * Regel A4. Die geforderte Reihenfolge der Bereiche folgt aus den Ankerpunkten:
  * Die Zeitfenster liegen nacheinander, und jedes Ereignis muss sein Fenster treffen.
@@ -78,9 +83,7 @@ export function anchorProblem(
   firstRef: BibleRef,
   date: DateSpan,
 ): string | undefined {
-  const anchor = ANCHORS.find((candidate) =>
-    startsIn(firstRef, candidate.range),
-  );
+  const anchor = anchorOf(firstRef);
   if ((date.precision === "symbolic") !== Boolean(anchor?.symbolic)) {
     return "symbolic ist genau in der Urgeschichte (Gen 1,1–11,26) Pflicht und sonst unzulässig";
   }

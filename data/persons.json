@@ -1,0 +1,1186 @@
+[
+  {
+    "id": "adam",
+    "name": {
+      "de": "Adam"
+    }
+  },
+  {
+    "id": "eva",
+    "name": {
+      "de": "Eva"
+    },
+    "aliases": [
+      "Chawwa"
+    ]
+  },
+  {
+    "id": "kain",
+    "name": {
+      "de": "Kain"
+    }
+  },
+  {
+    "id": "abel",
+    "name": {
+      "de": "Abel"
+    }
+  },
+  {
+    "id": "set",
+    "name": {
+      "de": "Set"
+    },
+    "aliases": [
+      "Seth"
+    ]
+  },
+  {
+    "id": "henoch",
+    "name": {
+      "de": "Henoch"
+    }
+  },
+  {
+    "id": "noah",
+    "name": {
+      "de": "Noah"
+    }
+  },
+  {
+    "id": "sem",
+    "name": {
+      "de": "Sem"
+    }
+  },
+  {
+    "id": "ham",
+    "name": {
+      "de": "Ham"
+    }
+  },
+  {
+    "id": "jafet",
+    "name": {
+      "de": "Jafet"
+    }
+  },
+  {
+    "id": "nimrod",
+    "name": {
+      "de": "Nimrod"
+    }
+  },
+  {
+    "id": "terach",
+    "name": {
+      "de": "Terach"
+    }
+  },
+  {
+    "id": "haran-person",
+    "name": {
+      "de": "Haran"
+    }
+  },
+  {
+    "id": "abraham",
+    "name": {
+      "de": "Abraham"
+    },
+    "aliases": [
+      "Abram"
+    ]
+  },
+  {
+    "id": "sara",
+    "name": {
+      "de": "Sara"
+    },
+    "aliases": [
+      "Sarai"
+    ]
+  },
+  {
+    "id": "hagar",
+    "name": {
+      "de": "Hagar"
+    }
+  },
+  {
+    "id": "ismael",
+    "name": {
+      "de": "Ismael"
+    }
+  },
+  {
+    "id": "lot",
+    "name": {
+      "de": "Lot"
+    }
+  },
+  {
+    "id": "melchisedek",
+    "name": {
+      "de": "Melchisedek"
+    }
+  },
+  {
+    "id": "isaak",
+    "name": {
+      "de": "Isaak"
+    }
+  },
+  {
+    "id": "rebekka",
+    "name": {
+      "de": "Rebekka"
+    }
+  },
+  {
+    "id": "esau",
+    "name": {
+      "de": "Esau"
+    },
+    "aliases": [
+      "Edom"
+    ]
+  },
+  {
+    "id": "jakob",
+    "name": {
+      "de": "Jakob"
+    },
+    "aliases": [
+      "Israel"
+    ]
+  },
+  {
+    "id": "laban",
+    "name": {
+      "de": "Laban"
+    }
+  },
+  {
+    "id": "lea",
+    "name": {
+      "de": "Lea"
+    }
+  },
+  {
+    "id": "rahel",
+    "name": {
+      "de": "Rahel"
+    }
+  },
+  {
+    "id": "ruben",
+    "name": {
+      "de": "Ruben"
+    }
+  },
+  {
+    "id": "simeon",
+    "name": {
+      "de": "Simeon"
+    }
+  },
+  {
+    "id": "levi",
+    "name": {
+      "de": "Levi"
+    }
+  },
+  {
+    "id": "juda",
+    "name": {
+      "de": "Juda"
+    }
+  },
+  {
+    "id": "josef",
+    "name": {
+      "de": "Josef"
+    },
+    "aliases": [
+      "Zafenat-Paneach"
+    ]
+  },
+  {
+    "id": "benjamin",
+    "name": {
+      "de": "Benjamin"
+    }
+  },
+  {
+    "id": "potifar",
+    "name": {
+      "de": "Potifar"
+    }
+  },
+  {
+    "id": "mose",
+    "name": {
+      "de": "Mose"
+    },
+    "aliases": [
+      "Moses"
+    ]
+  },
+  {
+    "id": "aaron",
+    "name": {
+      "de": "Aaron"
+    }
+  },
+  {
+    "id": "mirjam",
+    "name": {
+      "de": "Mirjam"
+    }
+  },
+  {
+    "id": "jitro",
+    "name": {
+      "de": "Jitro"
+    },
+    "aliases": [
+      "Reguël"
+    ]
+  },
+  {
+    "id": "zippora",
+    "name": {
+      "de": "Zippora"
+    }
+  },
+  {
+    "id": "josua",
+    "name": {
+      "de": "Josua"
+    },
+    "aliases": [
+      "Hoschea"
+    ]
+  },
+  {
+    "id": "kaleb",
+    "name": {
+      "de": "Kaleb"
+    }
+  },
+  {
+    "id": "korach",
+    "name": {
+      "de": "Korach"
+    }
+  },
+  {
+    "id": "bileam",
+    "name": {
+      "de": "Bileam"
+    }
+  },
+  {
+    "id": "rahab",
+    "name": {
+      "de": "Rahab"
+    }
+  },
+  {
+    "id": "debora",
+    "name": {
+      "de": "Debora"
+    }
+  },
+  {
+    "id": "barak",
+    "name": {
+      "de": "Barak"
+    }
+  },
+  {
+    "id": "gideon",
+    "name": {
+      "de": "Gideon"
+    },
+    "aliases": [
+      "Jerubbaal"
+    ]
+  },
+  {
+    "id": "abimelech",
+    "name": {
+      "de": "Abimelech"
+    }
+  },
+  {
+    "id": "jeftah",
+    "name": {
+      "de": "Jeftah"
+    }
+  },
+  {
+    "id": "simson",
+    "name": {
+      "de": "Simson"
+    }
+  },
+  {
+    "id": "delila",
+    "name": {
+      "de": "Delila"
+    }
+  },
+  {
+    "id": "rut",
+    "name": {
+      "de": "Rut"
+    }
+  },
+  {
+    "id": "noomi",
+    "name": {
+      "de": "Noomi"
+    },
+    "aliases": [
+      "Mara"
+    ]
+  },
+  {
+    "id": "boas",
+    "name": {
+      "de": "Boas"
+    }
+  },
+  {
+    "id": "eli",
+    "name": {
+      "de": "Eli"
+    }
+  },
+  {
+    "id": "samuel",
+    "name": {
+      "de": "Samuel"
+    }
+  },
+  {
+    "id": "saul",
+    "name": {
+      "de": "Saul"
+    }
+  },
+  {
+    "id": "jonatan",
+    "name": {
+      "de": "Jonatan"
+    }
+  },
+  {
+    "id": "michal",
+    "name": {
+      "de": "Michal"
+    }
+  },
+  {
+    "id": "david",
+    "name": {
+      "de": "David"
+    }
+  },
+  {
+    "id": "goliat",
+    "name": {
+      "de": "Goliat"
+    }
+  },
+  {
+    "id": "abner",
+    "name": {
+      "de": "Abner"
+    }
+  },
+  {
+    "id": "joab",
+    "name": {
+      "de": "Joab"
+    }
+  },
+  {
+    "id": "abigail",
+    "name": {
+      "de": "Abigail"
+    }
+  },
+  {
+    "id": "batseba",
+    "name": {
+      "de": "Batseba"
+    }
+  },
+  {
+    "id": "natan",
+    "name": {
+      "de": "Natan"
+    }
+  },
+  {
+    "id": "absalom",
+    "name": {
+      "de": "Absalom"
+    }
+  },
+  {
+    "id": "salomo",
+    "name": {
+      "de": "Salomo"
+    }
+  },
+  {
+    "id": "koenigin-saba",
+    "name": {
+      "de": "Königin von Saba"
+    }
+  },
+  {
+    "id": "rehabeam",
+    "name": {
+      "de": "Rehabeam"
+    }
+  },
+  {
+    "id": "jerobeam",
+    "name": {
+      "de": "Jerobeam I."
+    }
+  },
+  {
+    "id": "asa",
+    "name": {
+      "de": "Asa"
+    }
+  },
+  {
+    "id": "joschafat",
+    "name": {
+      "de": "Joschafat"
+    }
+  },
+  {
+    "id": "omri",
+    "name": {
+      "de": "Omri"
+    }
+  },
+  {
+    "id": "ahab",
+    "name": {
+      "de": "Ahab"
+    }
+  },
+  {
+    "id": "isebel",
+    "name": {
+      "de": "Isebel"
+    }
+  },
+  {
+    "id": "elia",
+    "name": {
+      "de": "Elia"
+    },
+    "aliases": [
+      "Elias"
+    ]
+  },
+  {
+    "id": "elisa",
+    "name": {
+      "de": "Elisa"
+    }
+  },
+  {
+    "id": "naaman",
+    "name": {
+      "de": "Naaman"
+    }
+  },
+  {
+    "id": "jehu",
+    "name": {
+      "de": "Jehu"
+    }
+  },
+  {
+    "id": "joasch",
+    "name": {
+      "de": "Joasch"
+    }
+  },
+  {
+    "id": "usija",
+    "name": {
+      "de": "Usija"
+    },
+    "aliases": [
+      "Asarja"
+    ]
+  },
+  {
+    "id": "jerobeam-ii",
+    "name": {
+      "de": "Jerobeam II."
+    }
+  },
+  {
+    "id": "ahas",
+    "name": {
+      "de": "Ahas"
+    }
+  },
+  {
+    "id": "hiskia",
+    "name": {
+      "de": "Hiskia"
+    },
+    "aliases": [
+      "Hesekia"
+    ]
+  },
+  {
+    "id": "manasse",
+    "name": {
+      "de": "Manasse"
+    }
+  },
+  {
+    "id": "josia",
+    "name": {
+      "de": "Josia"
+    }
+  },
+  {
+    "id": "jojakim",
+    "name": {
+      "de": "Jojakim"
+    }
+  },
+  {
+    "id": "jojachin",
+    "name": {
+      "de": "Jojachin"
+    },
+    "aliases": [
+      "Jechonja"
+    ]
+  },
+  {
+    "id": "zedekia",
+    "name": {
+      "de": "Zedekia"
+    }
+  },
+  {
+    "id": "gedalja",
+    "name": {
+      "de": "Gedalja"
+    }
+  },
+  {
+    "id": "jesaja",
+    "name": {
+      "de": "Jesaja"
+    }
+  },
+  {
+    "id": "jeremia",
+    "name": {
+      "de": "Jeremia"
+    }
+  },
+  {
+    "id": "baruch",
+    "name": {
+      "de": "Baruch"
+    }
+  },
+  {
+    "id": "hesekiel",
+    "name": {
+      "de": "Hesekiel"
+    },
+    "aliases": [
+      "Ezechiel"
+    ]
+  },
+  {
+    "id": "daniel",
+    "name": {
+      "de": "Daniel"
+    },
+    "aliases": [
+      "Beltschazar"
+    ]
+  },
+  {
+    "id": "amos",
+    "name": {
+      "de": "Amos"
+    }
+  },
+  {
+    "id": "hosea",
+    "name": {
+      "de": "Hosea"
+    }
+  },
+  {
+    "id": "joel",
+    "name": {
+      "de": "Joel"
+    }
+  },
+  {
+    "id": "jona",
+    "name": {
+      "de": "Jona"
+    }
+  },
+  {
+    "id": "micha",
+    "name": {
+      "de": "Micha"
+    }
+  },
+  {
+    "id": "obadja",
+    "name": {
+      "de": "Obadja"
+    }
+  },
+  {
+    "id": "nahum",
+    "name": {
+      "de": "Nahum"
+    }
+  },
+  {
+    "id": "habakuk",
+    "name": {
+      "de": "Habakuk"
+    }
+  },
+  {
+    "id": "zefanja",
+    "name": {
+      "de": "Zefanja"
+    }
+  },
+  {
+    "id": "haggai",
+    "name": {
+      "de": "Haggai"
+    }
+  },
+  {
+    "id": "sacharja",
+    "name": {
+      "de": "Sacharja"
+    }
+  },
+  {
+    "id": "maleachi",
+    "name": {
+      "de": "Maleachi"
+    }
+  },
+  {
+    "id": "nebukadnezar",
+    "name": {
+      "de": "Nebukadnezar II."
+    }
+  },
+  {
+    "id": "belsazar",
+    "name": {
+      "de": "Belsazar"
+    }
+  },
+  {
+    "id": "kyros",
+    "name": {
+      "de": "Kyros II."
+    },
+    "aliases": [
+      "Kores"
+    ]
+  },
+  {
+    "id": "darius",
+    "name": {
+      "de": "Darius I."
+    }
+  },
+  {
+    "id": "xerxes",
+    "name": {
+      "de": "Xerxes I."
+    },
+    "aliases": [
+      "Ahasveros"
+    ]
+  },
+  {
+    "id": "artaxerxes",
+    "name": {
+      "de": "Artaxerxes I."
+    }
+  },
+  {
+    "id": "serubbabel",
+    "name": {
+      "de": "Serubbabel"
+    }
+  },
+  {
+    "id": "jeschua",
+    "name": {
+      "de": "Jeschua"
+    },
+    "aliases": [
+      "Josua der Hohepriester"
+    ]
+  },
+  {
+    "id": "esra",
+    "name": {
+      "de": "Esra"
+    }
+  },
+  {
+    "id": "nehemia",
+    "name": {
+      "de": "Nehemia"
+    }
+  },
+  {
+    "id": "ester",
+    "name": {
+      "de": "Ester"
+    },
+    "aliases": [
+      "Hadassa"
+    ]
+  },
+  {
+    "id": "mordechai",
+    "name": {
+      "de": "Mordechai"
+    }
+  },
+  {
+    "id": "haman",
+    "name": {
+      "de": "Haman"
+    }
+  },
+  {
+    "id": "alexander",
+    "name": {
+      "de": "Alexander der Große"
+    }
+  },
+  {
+    "id": "antiochus-iv",
+    "name": {
+      "de": "Antiochus IV. Epiphanes"
+    }
+  },
+  {
+    "id": "judas-makkabaeus",
+    "name": {
+      "de": "Judas Makkabäus"
+    }
+  },
+  {
+    "id": "herodes-grosse",
+    "name": {
+      "de": "Herodes der Große"
+    }
+  },
+  {
+    "id": "maria",
+    "name": {
+      "de": "Maria"
+    },
+    "aliases": [
+      "Mirjam"
+    ]
+  },
+  {
+    "id": "josef-nt",
+    "name": {
+      "de": "Josef von Nazareth"
+    }
+  },
+  {
+    "id": "zacharias",
+    "name": {
+      "de": "Zacharias"
+    }
+  },
+  {
+    "id": "elisabet",
+    "name": {
+      "de": "Elisabet"
+    }
+  },
+  {
+    "id": "johannes-taeufer",
+    "name": {
+      "de": "Johannes der Täufer"
+    },
+    "aliases": [
+      "Täufer"
+    ]
+  },
+  {
+    "id": "jesus",
+    "name": {
+      "de": "Jesus von Nazareth"
+    },
+    "aliases": [
+      "Christus",
+      "Messias",
+      "Jeschua"
+    ]
+  },
+  {
+    "id": "petrus",
+    "name": {
+      "de": "Petrus"
+    },
+    "aliases": [
+      "Simon",
+      "Kephas",
+      "Simon Petrus"
+    ]
+  },
+  {
+    "id": "andreas",
+    "name": {
+      "de": "Andreas"
+    }
+  },
+  {
+    "id": "jakobus-zebedaeus",
+    "name": {
+      "de": "Jakobus der Ältere"
+    },
+    "aliases": [
+      "Jakobus, Sohn des Zebedäus"
+    ]
+  },
+  {
+    "id": "johannes",
+    "name": {
+      "de": "Johannes"
+    },
+    "aliases": [
+      "Der Jünger, den Jesus liebte"
+    ]
+  },
+  {
+    "id": "philippus",
+    "name": {
+      "de": "Philippus"
+    }
+  },
+  {
+    "id": "thomas",
+    "name": {
+      "de": "Thomas"
+    },
+    "aliases": [
+      "Didymus"
+    ]
+  },
+  {
+    "id": "matthaeus",
+    "name": {
+      "de": "Matthäus"
+    },
+    "aliases": [
+      "Levi"
+    ]
+  },
+  {
+    "id": "judas-iskariot",
+    "name": {
+      "de": "Judas Iskariot"
+    }
+  },
+  {
+    "id": "matthias",
+    "name": {
+      "de": "Matthias"
+    }
+  },
+  {
+    "id": "maria-magdalena",
+    "name": {
+      "de": "Maria von Magdala"
+    },
+    "aliases": [
+      "Maria Magdalena"
+    ]
+  },
+  {
+    "id": "marta",
+    "name": {
+      "de": "Marta"
+    }
+  },
+  {
+    "id": "maria-betanien",
+    "name": {
+      "de": "Maria von Betanien"
+    }
+  },
+  {
+    "id": "lazarus",
+    "name": {
+      "de": "Lazarus"
+    }
+  },
+  {
+    "id": "nikodemus",
+    "name": {
+      "de": "Nikodemus"
+    }
+  },
+  {
+    "id": "josef-arimathaea",
+    "name": {
+      "de": "Josef von Arimathäa"
+    }
+  },
+  {
+    "id": "herodes-antipas",
+    "name": {
+      "de": "Herodes Antipas"
+    }
+  },
+  {
+    "id": "pontius-pilatus",
+    "name": {
+      "de": "Pontius Pilatus"
+    }
+  },
+  {
+    "id": "kajaphas",
+    "name": {
+      "de": "Kajaphas"
+    }
+  },
+  {
+    "id": "hannas",
+    "name": {
+      "de": "Hannas"
+    }
+  },
+  {
+    "id": "barabbas",
+    "name": {
+      "de": "Barabbas"
+    }
+  },
+  {
+    "id": "simon-kyrene",
+    "name": {
+      "de": "Simon von Kyrene"
+    }
+  },
+  {
+    "id": "stephanus",
+    "name": {
+      "de": "Stephanus"
+    }
+  },
+  {
+    "id": "philippus-evangelist",
+    "name": {
+      "de": "Philippus der Evangelist"
+    }
+  },
+  {
+    "id": "paulus",
+    "name": {
+      "de": "Paulus"
+    },
+    "aliases": [
+      "Saulus",
+      "Saul von Tarsus"
+    ]
+  },
+  {
+    "id": "gamaliel",
+    "name": {
+      "de": "Gamaliel"
+    }
+  },
+  {
+    "id": "ananias-damaskus",
+    "name": {
+      "de": "Hananias von Damaskus"
+    }
+  },
+  {
+    "id": "barnabas",
+    "name": {
+      "de": "Barnabas"
+    },
+    "aliases": [
+      "Josef"
+    ]
+  },
+  {
+    "id": "kornelius",
+    "name": {
+      "de": "Kornelius"
+    }
+  },
+  {
+    "id": "jakobus-herrenbruder",
+    "name": {
+      "de": "Jakobus der Herrenbruder"
+    },
+    "aliases": [
+      "Jakobus der Gerechte"
+    ]
+  },
+  {
+    "id": "silas",
+    "name": {
+      "de": "Silas"
+    },
+    "aliases": [
+      "Silvanus"
+    ]
+  },
+  {
+    "id": "timotheus",
+    "name": {
+      "de": "Timotheus"
+    }
+  },
+  {
+    "id": "lukas",
+    "name": {
+      "de": "Lukas"
+    }
+  },
+  {
+    "id": "markus",
+    "name": {
+      "de": "Johannes Markus"
+    },
+    "aliases": [
+      "Markus"
+    ]
+  },
+  {
+    "id": "titus",
+    "name": {
+      "de": "Titus"
+    }
+  },
+  {
+    "id": "lydia",
+    "name": {
+      "de": "Lydia"
+    }
+  },
+  {
+    "id": "aquila",
+    "name": {
+      "de": "Aquila"
+    }
+  },
+  {
+    "id": "priszilla",
+    "name": {
+      "de": "Priszilla"
+    },
+    "aliases": [
+      "Priska"
+    ]
+  },
+  {
+    "id": "apollos",
+    "name": {
+      "de": "Apollos"
+    }
+  },
+  {
+    "id": "gallio",
+    "name": {
+      "de": "Gallio"
+    }
+  },
+  {
+    "id": "demetrius",
+    "name": {
+      "de": "Demetrius"
+    }
+  },
+  {
+    "id": "felix",
+    "name": {
+      "de": "Antonius Felix"
+    }
+  },
+  {
+    "id": "festus",
+    "name": {
+      "de": "Porcius Festus"
+    }
+  },
+  {
+    "id": "agrippa-ii",
+    "name": {
+      "de": "Herodes Agrippa II."
+    }
+  },
+  {
+    "id": "onesimus",
+    "name": {
+      "de": "Onesimus"
+    }
+  },
+  {
+    "id": "philemon",
+    "name": {
+      "de": "Philemon"
+    }
+  },
+  {
+    "id": "phoebe",
+    "name": {
+      "de": "Phöbe"
+    }
+  },
+  {
+    "id": "nero",
+    "name": {
+      "de": "Nero"
+    }
+  },
+  {
+    "id": "titus-feldherr",
+    "name": {
+      "de": "Titus (Feldherr)"
+    }
+  }
+]
