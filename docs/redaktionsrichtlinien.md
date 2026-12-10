@@ -15,6 +15,7 @@ Nimm nur **Schlüsselereignisse** auf, also geografisch bedeutsame Wendepunkte e
 - **Parallelberichte** (Mt/Mk/Lk, Könige/Chronik) werden **ein** Ereignis mit mehreren Stellen in `refs`.
 - **Briefe:** Je Brief erfasst du den Abfassungsort (`letter-written`), den Empfänger (`letter-recipient`) und die im Brief genannten Reisen.
 - **Stellen:** `refs` ist die Versspanne der ganzen Handlung, `key_verse` der Schlüsselvers innerhalb dieser Spanne.
+- **IDs:** Eine `id` änderst du nie, auch nicht, wenn sich der Titel ändert. Links wie `/ereignis/<id>` hängen daran (FR-15).
 
 ## Regeln
 
