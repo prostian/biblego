@@ -14,8 +14,9 @@ interface EventRecord {
   story_id: string;
 }
 
+/** „hoch“ ist kein Beleg; secure vergibt erst #36 mit Beleg. */
 const CERTAINTY: Record<string, string> = {
-  hoch: "secure",
+  hoch: "probable",
   mittel: "probable",
   niedrig: "reconstructed",
 };
@@ -36,6 +37,9 @@ function journeyReasons(journey: BiblelandJourney, fromLegs: string[]) {
   }
   if (kindOf(journey) === "campaign") {
     reasons.push("campaign: Titel nennt einen Feldzug");
+  }
+  if (journey.routeCertainty === "hoch") {
+    reasons.push("probable: bibleland „hoch“ ohne Beleg");
   }
   return reasons;
 }

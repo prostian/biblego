@@ -37,21 +37,21 @@
   {
     "id": "paulus-1",
     "kind": "journey",
-    "certainty": "secure"
+    "certainty": "probable"
   },
   {
     "id": "paulus-2",
     "kind": "journey",
-    "certainty": "secure"
+    "certainty": "probable"
   },
   {
     "id": "paulus-3",
     "kind": "journey",
-    "certainty": "secure"
+    "certainty": "probable"
   },
   {
     "id": "paulus-rom",
     "kind": "journey",
-    "certainty": "secure"
+    "certainty": "probable"
   }
 ]

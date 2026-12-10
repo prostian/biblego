@@ -92,3 +92,12 @@ test("Reise wird Erzählstrang und Route, Übriges vorläufig je Buch", () => {
     routes: [{ id: "reise", kind: "journey", certainty: "reconstructed" }],
   });
 });
+
+test("„hoch“ aus bibleland wird probable und steht im Bericht", () => {
+  const paulus = journey({ routeCertainty: "hoch" });
+  const { entries } = assignJourneys([paulus], []);
+  expect(entries[0].reasons).toContain("probable: bibleland „hoch“ ohne Beleg");
+  expect(buildStories([paulus], EVENTS, BOOK_NAMES).routes).toEqual([
+    { id: "reise", kind: "journey", certainty: "probable" },
+  ]);
+});
