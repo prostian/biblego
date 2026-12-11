@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | **Angenommen** (2026-12-08) – Framework: Vue 3. Ergänzt 2026-12-11: Kartendateien nach Spike S-01 (#63), Offline-Speicherung der Karte nach Spike S-02 (#64) |
+| **Status** | **Angenommen** (2026-12-08) – Framework: Vue 3. Ergänzt 2026-12-11: Kartendateien nach Spike S-01 (#63), Offline-Speicherung der Karte nach Spike S-02 (#64), Kartenstack nach #15 |
 | **Datum** | 2026-12-08 |
 | **Betrifft** | FR-10 (#15), NFR-03 (#42), NFR-09 (#57), NFR-01, NFR-04, NFR-06, NFR-08, NFR-11 |
 
@@ -52,15 +52,15 @@ Verglichen wurden:
 
 | Ebene | Quelle | Format | Ausgeliefert als |
 |---|---|---|---|
-| Wasser, Küsten, Landflächen, wenige moderne Orte | Protomaps-Basiskarte (OpenStreetMap-Daten, ODbL), Ausschnitt Spanien bis Persien | PMTiles (Vektor), **Zoom bis 9**, nur die Ebenen `earth` und `water` (S-01) | eine Datei unter `/karten/`, gelesen per HTTP-Range-Anfragen |
-| Heutige Staatsgrenzen und deutsche Ländernamen | Eurostat GISCO Countries, 1:3 Mio. (FR-17) | GeoJSON | statische Datei |
-| Relief (Atlas-Stil, NFR-10) | Natural Earth Schummerung (gemeinfrei) | Raster-PMTiles bis Zoom ca. 7 | statische Datei |
+| Wasser, Küsten, Landflächen, wenige moderne Orte | Protomaps-Basiskarte (OpenStreetMap-Daten, ODbL), Ausschnitt Spanien bis Persien | PMTiles (Vektor), **Zoom bis 9**, nur die Ebenen `earth` und `water` (S-01) | `/karten/basiskarte-<stand>.pmtiles`, gelesen per HTTP-Range-Anfragen |
+| Heutige Staatsgrenzen und deutsche Ländernamen | Eurostat GISCO Countries 2024, 1:3 Mio. (FR-17) | GeoJSON: Grenzen ohne Küsten; Beschriftungspunkte nur mit deutschem Namen | `/karten/grenzen-<stand>.geojson`, `/karten/laender-<stand>.geojson` |
+| Relief (Atlas-Stil, NFR-10) | Natural Earth Shaded Relief Basic (gemeinfrei) | Raster-PMTiles, WebP in Graustufen, Zoom 2 bis 7 | `/karten/relief-<stand>.pmtiles` |
 | Historische Grenzen | eigene Daten (`data/polities.json`) | GeoJSON aus den Daten | statische Datei |
-| Schriften für Kartenbeschriftung | freie Serifenschrift (SIL OFL), nur lateinische Zeichen | Glyphen-PBF | `/schriften/` |
+| Schriften für Kartenbeschriftung | Literata (SIL OFL), lateinischer Teilsatz (#60) | WOFF2. MapLibre 6 zeichnet die Glyphen selbst daraus (`font-faces` im Stil), Glyphen-PBF sind nicht nötig (#15) | `/schriften/` |
 
 - **Eigener Kartenstil „Atlas"** (NFR-10): Beschriftung nur aus `name:de`, Fallback `name:latin`, nie lokaler Name (FR-17); keine Straßen, keine Verwaltungsgrenzen unterhalb der Staatsebene.
 - PMTiles brauchen **HTTP-Range-Anfragen**. IONOS Deploy Now liefert sie korrekt aus; begrenzend ist das **Speicherkontingent von 50 MB je Deployment** → Ergebnis S-01 unten.
-- Kartendateien liegen **nicht im Git-Repo** (Größe). Sie werden per Skript erzeugt, als Asset eines GitHub-Release abgelegt und im Deploy-Build nach `dist/karten/` geladen → Ergebnis S-01 unten.
+- Kartendateien liegen **nicht im Git-Repo** (Größe). Sie werden per Skript erzeugt, als Asset eines GitHub-Release abgelegt und im Deploy-Build nach `dist/karten/` geladen → Ergebnis S-01 und Umsetzung #15 unten.
 
 ### 4. Datenaufbereitung im Build
 
@@ -131,12 +131,12 @@ Abgeleitet aus WebGL2 (MapLibre 6):
 ## Folgen
 
 - Positiv: eine Stelle für die Karte, eine Stelle für Fachlogik, Features unabhängig entfernbar; Daten unabhängig vom Code prüfbar; keine Laufzeitabhängigkeit von Dritten.
-- Negativ: Kartendaten (PMTiles, Relief, Glyphen) müssen selbst erzeugt und gepflegt werden; zusätzlicher Build-Schritt.
+- Negativ: Kartendaten (Basiskarte, Relief, heutige Grenzen) müssen selbst erzeugt und gepflegt werden; zusätzlicher Build-Schritt.
 - Zwei Spikes vor der eigentlichen Umsetzung: **S-01 (#63)** (IONOS: Range-Anfragen, Dateigröße, Ablage der Kartendateien) und **S-02 (#64)** (Offline-Speicherung von PMTiles). Beide sind abgeschlossen: PMTiles bleiben (S-01), und der Service Worker kann gesehene Ausschnitte daraus offline speichern (S-02). Der Ausweichweg über Einzelkacheln (`/{z}/{x}/{y}.pbf`) wird nicht gebraucht.
 
 ## Offene Punkte
 
-1. Freie Serifenschrift für den Atlas-Stil – wird mit dem Gestaltungsleitfaden (NFR-10) gewählt
+1. ~~Freie Serifenschrift für den Atlas-Stil~~ – entschieden in #60: Literata
 2. ~~Kartenausschnitt und maximale Zoomstufe~~ – entschieden in S-01 (#63): `-10,12,64,48`, Zoom bis 9
 
 ## Ergebnis Spike S-01 (#63), 2026-12-11
@@ -153,7 +153,7 @@ Getestet auf der IONOS-Adresse des Spike-Branches `63-spike-pmtiles` mit zufäll
 | Zwei Bereiche in einer Anfrage | `206`, `multipart/byteranges` |
 | Bereich hinter dem Dateiende | `416` |
 
-`mod_deflate` stört nicht, weil `.pmtiles` nicht in seiner Typenliste steht. Die `.htaccess` setzt für `.pmtiles` bisher weder `Content-Type` noch `Cache-Control`. Das ergänzt #48, mit einem Dateinamen, der den Stand enthält, und dann `immutable`.
+`mod_deflate` stört nicht, weil `.pmtiles` nicht in seiner Typenliste steht. Die `.htaccess` setzte für `.pmtiles` weder `Content-Type` noch `Cache-Control`. Das ergänzt #15: Der Dateiname enthält den Stand, deshalb `immutable`.
 
 ### 2. Dateigröße: 50 MB für das ganze Deployment
 
@@ -173,7 +173,7 @@ Das Kontingent beträgt **50 003 968 Byte**. Es entspricht dem Grundtarif von De
 | Im Deploy-Build erzeugen | Jeder Deploy lädt etwa 250 MB von build.protomaps.com. Die Tagesversionen verschwinden nach einiger Zeit, deshalb wäre der Build nicht wiederholbar, und jeder Deploy änderte die Karte |
 | Git LFS | Freies Kontingent 1 GB Speicher und 1 GB Download im Monat; jeder Deploy lädt die Datei, deshalb wäre das Kontingent schnell aufgebraucht |
 
-Das Skript, das die Datei erzeugt, kommt mit #48 unter `scripts/`. Den Ablauf mit Release und Download prüft #48 im ersten echten Durchlauf.
+Das Skript, das die Datei erzeugt, kommt mit #15 unter `scripts/`. Den Ablauf mit Release und Download prüft #15 im ersten echten Durchlauf.
 
 ### 4. Größe des Ausschnitts und Zoomstufe
 
@@ -250,3 +250,47 @@ Mit Playwright in Chromium, Viewport 360 × 640:
 - **#43:** Die Logik des Prototyps (rund 30 Zeilen) kommt als eigene Route in den Service Worker von `vite-plugin-pwa`. App und Grundpaket speichert Workbox vorab.
 - **#43, Safari:** Safari kann den Speicher einer Website löschen, wenn sie länger nicht besucht wurde. Für Web-Apps auf dem Home-Bildschirm gilt das nicht in gleicher Weise. #43 prüft das auf dem iPhone.
 - **#15:** MapLibre 6 lädt seinen Worker als eigene Datei. Mit Vite braucht es `import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url"` und `setWorkerUrl(workerUrl)`, sonst bleibt die Karte leer („Worker failed to load“).
+
+## Umsetzung #15 (Kartenstack), 2026-12-11
+
+### Kartendateien erzeugen und ausliefern
+
+- `scripts/karten.sh <stand> <ziel>` erzeugt alle Kartendateien. `pmtiles` (protomaps/go-pmtiles) schneidet den Ausschnitt aus der Protomaps-Basiskarte, `tile-join` (felt/tippecanoe) behält nur `earth` und `water`, GDAL erzeugt Relief und Grenzen. Die Downloads von Natural Earth und GISCO sind mit SHA-256 festgeschrieben.
+- Der Workflow `.github/workflows/karten.yml` führt das Skript unter Linux aus:
+  - in jedem Pull Request, der Skript oder Workflow ändert, als Probe mit der neuesten Protomaps-Tagesversion; das Ergebnis liegt als Artefakt bei;
+  - beim Tag `karten-<stand>` mit einem GitHub-Release, das die Lizenzhinweise enthält (ODbL für die Basiskarte).
+- Der Stand ist die Protomaps-Tagesversion, zum Beispiel `20261211`. Er steht in jedem Dateinamen, deshalb cacht die `.htaccess` die Dateien als `immutable`.
+- **Bytegleich wiederholbar:** Zwei Läufe mit demselben Stand ergaben dieselben SHA-256-Summen. Verschwindet die Tagesversion bei Protomaps, bleibt das Release die Quelle.
+- `npm run build` lädt die Dateien mit `scripts/karten-laden.ts` aus dem Release nach `public/karten/` und prüft sie gegen die Summen in `src/map/kartendateien.json`. Zum Schluss bricht `scripts/dist-groesse.ts` ab, wenn `dist/` 50 MB erreicht.
+
+| Datei | Größe |
+|---|---|
+| `basiskarte-20261211.pmtiles` | 17,1 MB |
+| `relief-20261211.pmtiles` | 1,6 MB |
+| `grenzen-20261211.geojson` | 0,26 MB |
+| `laender-20261211.geojson` | 0,01 MB |
+| **`dist/` gesamt** | **20,8 MB** von 50 MB |
+
+Zum Relief:
+
+- GDAL schreibt die niedrigeren Zoomstufen nur mit `gdaladdo -oo TILE_FORMAT=WEBP` als WebP, sonst als PNG. Mit PNG waren es 10,9 MB.
+- Graustufen statt eines Deckkraftkanals, weil WebP die Deckkraft verlustfrei speichert. Bei 14 % Deckkraft weicht die normale Überblendung um höchstens etwa 6 von 255 Stufen von der multiplikativen Schummerung aus `docs/design.md` ab.
+
+### Karte im Browser
+
+- `src/map/karte.ts` legt die Karte an. `src/map/stil.ts` enthält den Stil: Farben aus den CSS-Variablen von `docs/design.md`, Namensnennung aus `data/sources.json`.
+- Kann der Browser keine WebGL2-Fläche anlegen, wirft MapLibre `GPUInitializationError`, und die App zeigt den WebGL-Hinweis (#82).
+- MapLibre 6 startet seinen Worker als Modul (`.mjs`). Die `.htaccess` liefert `.mjs` deshalb als `text/javascript` aus, sonst verweigert der Browser den Worker.
+- **Schrift ohne Glyphen-PBF:** MapLibre 6 kennt `font-faces` im Stil und zeichnet die Glyphen im Browser aus der WOFF2-Datei. Geprüft mit Literata 600 auf der Testseite des Leistungstests: Die Beschriftung erscheint in Literata, geladen wird nur `/schriften/literata-latin-600-normal.woff2`.
+
+### Leistung
+
+`tests/e2e/karte-leistung.spec.ts`: der Kartenstil mit 2.000 Markern und 30 beschrifteten Flächen, 8 s Schwenken und Zoomen, CPU 4-fach gedrosselt wie bei Lighthouse (#40).
+
+| Ansicht | fps |
+|---|---|
+| mobil, 360 × 640 | 79–80 |
+| Desktop, 1280 × 720 | 50–53 |
+
+- Gemessen in vollem Chromium mit Grafikprozessor. Die Drosselung betrifft nur die CPU; die Grafikkarte des Messrechners ist schneller als die eines Handys. Die Grafikseite prüft der Gerätetest bei der Abnahme von M1.
+- Ohne Grafikprozessor rechnet Chromium WebGL mit SwiftShader in Software: mobil 11 fps, auch ohne Drosselung nur 16 fps. Das misst den Rechner, nicht die Karte. Der Test wird dann übersprungen. Die Runner von GitHub Actions haben keinen Grafikprozessor.

@@ -45,7 +45,7 @@ Stil: **klassischer Bibelatlas**, kein dunkler Modus (NFR-10). **Lesbarkeit geht
   | 600 | `literata-latin-600-normal.woff2` | 21 860 Byte |
   | **Summe** | | **63 428 Byte (62 KB)** |
 
-- **Karte:** MapLibre zeichnet Beschriftungen aus eigenen Glyphen-Dateien. Sie werden mit #48 aus Literata erzeugt.
+- **Karte:** MapLibre 6 zeichnet die Beschriftung selbst aus diesen Literata-Dateien (`font-faces` im Kartenstil, geprüft in #15). Eigene Glyphen-Dateien sind nicht nötig.
 
 **Größen:**
 
