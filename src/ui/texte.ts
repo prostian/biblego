@@ -1,0 +1,11 @@
+/** Alle UI-Texte (NFR-05). Vorerst nur Deutsch; Templates enthalten keinen festen Text. */
+export const texts = {
+  siteName: "BibleGo",
+  webglHint: {
+    title: "BibleGo kann hier nicht starten",
+    cause:
+      "Die Karte braucht eine Grafikfunktion (WebGL\u00a02), die dein Browser nicht bereitstellt.",
+    remedy:
+      "Öffne BibleGo in einem aktuellen Browser, zum Beispiel Chrome, Edge, Firefox oder Safari. Ist dein Browser schon aktuell, schalte in seinen Einstellungen die Hardwarebeschleunigung ein.",
+  },
+};

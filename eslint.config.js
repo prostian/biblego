@@ -38,6 +38,8 @@ export default defineConfigWithVueTs(
       "max-params": ["error", 3],
       "no-nested-ternary": "error",
       "vue/component-api-style": ["error", ["script-setup"]],
+      // NFR-05: UI-Texte stehen in src/ui/texte.ts, nicht im Template.
+      "vue/no-bare-strings-in-template": "error",
     },
   },
   {
