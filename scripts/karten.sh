@@ -30,13 +30,10 @@ pmtiles extract "https://build.protomaps.com/$stand.pmtiles" "$arbeit/voll.pmtil
 tile-join --no-tile-size-limit -l earth -l water \
   -o "$ziel/basiskarte-$stand.pmtiles" "$arbeit/voll.pmtiles"
 
-# Relief: Natural Earth Shaded Relief Basic 2.0.0, Auflösung bis Zoom 7.
-# Gespeichert als Schwarz mit Deckkraft 255 − Grauwert: So wirkt die normale Überblendung
-# mit der Deckkraft der Ebene wie die multiplikative Schummerung aus docs/design.md.
+# Relief: Natural Earth Shaded Relief Basic 2.0.0 in Graustufen, Auflösung bis Zoom 7.
 laden https://naciscdn.org/naturalearth/10m/raster/SR_HR.zip "$arbeit/sr.zip" \
   b2619fff2fc73c17152983c066adfaa25c4b626916b822bad2fae8bcd9be41a5
-gdal_translate -projwin "$west" "$north" "$east" "$south" -b 1 -b 1 \
-  -scale_1 0 255 0 0 -scale_2 0 255 255 0 -colorinterp gray,alpha \
+gdal_translate -projwin "$west" "$north" "$east" "$south" \
   "/vsizip/$arbeit/sr.zip/SR_HR.tif" "$arbeit/relief.tif"
 gdal_translate -of MBTILES -co TILE_FORMAT=WEBP -co ZOOM_LEVEL_STRATEGY=UPPER \
   "$arbeit/relief.tif" "$arbeit/relief.mbtiles"
