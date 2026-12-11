@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | **Angenommen** (2026-12-08) – Framework: Vue 3. Ergänzt 2026-12-11: Kartendateien nach Spike S-01 (#63) |
+| **Status** | **Angenommen** (2026-12-08) – Framework: Vue 3. Ergänzt 2026-12-11: Kartendateien nach Spike S-01 (#63), Offline-Speicherung der Karte nach Spike S-02 (#64) |
 | **Datum** | 2026-12-08 |
 | **Betrifft** | FR-10 (#15), NFR-03 (#42), NFR-09 (#57), NFR-01, NFR-04, NFR-06, NFR-08, NFR-11 |
 
@@ -126,13 +126,13 @@ Abgeleitet aus WebGL2 (MapLibre 6):
 ### 8. Offline (NFR-04)
 
 - `vite-plugin-pwa` (Workbox): Manifest, Service Worker, Vorab-Speicherung von App und Grundpaket; Detailpakete und Schlüsselverse beim Ansehen.
-- **Offene technische Frage:** Kartenkacheln aus PMTiles kommen über Range-Anfragen; deren Zwischenspeicherung im Service Worker ist nicht trivial → Spike S-02 (#64).
+- **Gesehene Kartenausschnitte:** Der Service Worker speichert jede Range-Antwort der Kartendatei und liefert sie offline wieder aus → Ergebnis S-02 unten.
 
 ## Folgen
 
 - Positiv: eine Stelle für die Karte, eine Stelle für Fachlogik, Features unabhängig entfernbar; Daten unabhängig vom Code prüfbar; keine Laufzeitabhängigkeit von Dritten.
 - Negativ: Kartendaten (PMTiles, Relief, Glyphen) müssen selbst erzeugt und gepflegt werden; zusätzlicher Build-Schritt.
-- Zwei Spikes vor der eigentlichen Umsetzung: **S-01 (#63)** (IONOS: Range-Anfragen, Dateigröße, Ablage der Kartendateien) und **S-02 (#64)** (Offline-Speicherung von PMTiles). S-01 ist abgeschlossen: PMTiles bleiben (Ergebnis unten). Einzelkacheln (`/{z}/{x}/{y}.pbf`) bleiben der Ausweichweg, falls S-02 die Offline-Speicherung von PMTiles nicht löst.
+- Zwei Spikes vor der eigentlichen Umsetzung: **S-01 (#63)** (IONOS: Range-Anfragen, Dateigröße, Ablage der Kartendateien) und **S-02 (#64)** (Offline-Speicherung von PMTiles). Beide sind abgeschlossen: PMTiles bleiben (S-01), und der Service Worker kann gesehene Ausschnitte daraus offline speichern (S-02). Der Ausweichweg über Einzelkacheln (`/{z}/{x}/{y}.pbf`) wird nicht gebraucht.
 
 ## Offene Punkte
 
@@ -193,3 +193,60 @@ Etwa 70–80 % der vollständigen Kacheln entfallen auf `landuse`, das der Atlas
 - **Zoom bis 9**, nur `earth` und `water`, etwa 17 MB. MapLibre vergrößert die Kacheln über Zoom 9 hinaus. Zoom 10 passt mit 44,5 MB nicht neben App, Relief, Grenzen und Glyphen ins Kontingent.
 - **Moderne Orte aus `places`** nimmt #48 nur in kleiner Auswahl auf, wenn der Stil sie braucht. Die vollständige Ebene kostet bis Zoom 9 weitere 10,5 MB.
 - **Kontingent:** Alles in `dist/` zusammen muss unter 50 MB bleiben.
+
+## Ergebnis Spike S-02 (#64), 2026-12-11
+
+Der Prototyp liegt nur auf dem Branch `64-spike-offline`: `spike/64/` und `public/spike-64-sw.js`. Er zeigt eine Karte aus einer PMTiles-Datei mit dem Ausschnitt `29,27,40,38` (Mittelägypten bis Südtürkei), Zoom bis 9, alle Ebenen, 11 MB. Die Datei hat das Programm `pmtiles` aus der Protomaps-Tagesversion `20261210` geschnitten. Geprüft wurde mit Playwright in Chromium bei 360 × 640 gegen `vite preview`.
+
+### Verglichene Wege
+
+| Weg | Bewertung |
+|---|---|
+| **Service Worker speichert die Range-Antworten** (gewählt) | Funktioniert im Prototyp. Liegt ganz im Service Worker, den NFR-04 ohnehin braucht. `src/map/` und pmtiles bleiben unverändert |
+| Protokoll-Handler speichert entpackte Kacheln (IndexedDB) | Nicht gebaut. Bräuchte Code in `src/map/` und eine zweite Ablage für Kopf und Verzeichnisse der Datei. Für die App-Dateien wäre der Service Worker trotzdem nötig |
+| Niedrige Zoomstufen vorab vollständig laden | Für NFR-04 nicht nötig, weil die Startansicht nach dem ersten Besuch gespeichert ist. Mit dem gewählten Weg wäre es später ohne neuen Mechanismus möglich: Die App ruft die Kacheln einmal ab. `earth` und `water` im ganzen Ausschnitt: bis Zoom 6 etwa 0,6 MB, bis Zoom 7 etwa 1,6 MB |
+
+### So funktioniert es
+
+- Der Service Worker beantwortet jede Anfrage mit `Range`-Kopf an die Kartendatei: zuerst aus dem Cache, sonst aus dem Netz, und dann speichert er die Antwort.
+- Die Cache API nimmt keine `206`-Antworten an. Jede Spanne liegt deshalb als `200` unter der Adresse der Datei mit der Spanne als Parameter, zum Beispiel `…/karte.pmtiles?bereich=bytes=0-16383`. Beim Ausliefern wird sie wieder zu `206`. pmtiles fragt für dieselbe Kachel immer dieselbe Spanne an.
+- **Ohne ETag.** IONOS bildet den ETag aus Größe und Änderungszeit, und jedes Deployment setzt die Änderungszeit neu. Belegt ist das an einer unveränderten Schrift auf dem Staging-Deployment: `ETag: "4fc4-6625e86116a00"`, `Last-Modified` ist die Zeit des letzten Deployments.
+  - Nach einem Deployment hätten gespeicherte und neue Spannen verschiedene ETags. pmtiles bricht dann mit `EtagMismatch` ab, und ungesehene Kacheln fehlen.
+  - Der Service Worker entfernt deshalb den ETag. Das ist sicher, weil sich der Inhalt unter einem Dateinamen nie ändert: Ein neuer Stand bekommt einen neuen Namen (S-01).
+- **Erster Besuch.** Anfragen, bevor der Service Worker die Seite steuert, laufen an ihm vorbei. Fehlt der Kopf der Datei im Cache, bleibt die Karte offline leer.
+  - Die Karte startet deshalb erst, wenn der Service Worker die Seite steuert. Im Test war das 110–170 ms nach Seitenstart der Fall.
+  - Gibt es keinen Service Worker, weil der Browser ihn nicht unterstützt oder die Registrierung scheitert, darf die Karte nicht warten. Das hat der Prototyp nicht umgesetzt.
+
+### Speicherbedarf
+
+Die Testsitzung: Übersicht, Jerusalem bis Zoom 9, Jericho, See Genezareth, Damaskus, Nildelta.
+
+| | Spannen | Gespeichert |
+|---|---|---|
+| Prototyp-Datei, alle Ebenen | 18 | 1,38 MB |
+| Dieselben Spannen, nur `earth` + `water`, umgerechnet mit `spike/64/gefiltert.mjs` | 18 | 0,07 MB |
+
+**Begrenzung:**
+
+- Jede Spanne wird einmal gespeichert. Der Cache enthält deshalb höchstens die ganze Kartendatei, mit Zoom 9 und `earth` + `water` etwa 17 MB (S-01).
+- Jede Kartendatei hat einen eigenen Cache. Lädt die Karte eine Datei mit neuem Namen, löscht der Service Worker die Caches der älteren Dateien.
+- Eine weitere Grenze für Anzahl oder Alter der Einträge ist nicht nötig.
+
+### Geprüft
+
+Mit Playwright in Chromium, Viewport 360 × 640:
+
+| Test | Ergebnis |
+|---|---|
+| Sitzung ansehen, Netz aus, neu laden | Alle gesehenen Ansichten erscheinen ohne Kachelfehler |
+| Ungesehener Ausschnitt ohne Netz (Zypern, Zoom 9) | Kachelfehler. MapLibre zeigt dort nur die gröbere Kachel aus der Übersicht, solange sie im Speicher liegt. Das belegt zugleich, dass das Netz wirklich aus ist |
+| Neuer ETag wie nach einem Deployment | Mit ETag 2 Kachelfehler (`EtagMismatch`), ohne ETag keiner |
+| Neuer Dateiname der Kartendatei | Nur noch der Cache der neuen Datei ist vorhanden |
+
+**Offen:** Der Flugmodus-Test auf Galaxy S25 und iPhone 15+ steht noch aus. Er braucht eine IONOS-Adresse für den Spike-Branch, sonst kommt er mit #43.
+
+### Für die Umsetzung
+
+- **#43:** Die Logik des Prototyps (rund 30 Zeilen) kommt als eigene Route in den Service Worker von `vite-plugin-pwa`. App und Grundpaket speichert Workbox vorab.
+- **#43, Safari:** Safari kann den Speicher einer Website löschen, wenn sie länger nicht besucht wurde. Für Web-Apps auf dem Home-Bildschirm gilt das nicht in gleicher Weise. #43 prüft das auf dem iPhone.
+- **#15:** MapLibre 6 lädt seinen Worker als eigene Datei. Mit Vite braucht es `import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url"` und `setWorkerUrl(workerUrl)`, sonst bleibt die Karte leer („Worker failed to load“).
