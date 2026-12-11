@@ -7,8 +7,18 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import { Protocol } from "pmtiles";
 
-const mapUrl = `${location.origin}/karten/spike-64.pmtiles`;
-const status = { entries: 0, bytes: 0, usage: 0, tileErrors: 0, swReadyMs: 0 };
+// ?karte=<name> simuliert einen neuen Stand der Kartendatei (offline.spec.ts).
+const mapFile =
+  new URLSearchParams(location.search).get("karte") ?? "spike-64.pmtiles";
+const mapUrl = `${location.origin}/karten/${mapFile}`;
+const status = {
+  entries: 0,
+  bytes: 0,
+  usage: 0,
+  tileErrors: 0,
+  swReadyMs: 0,
+  lastError: "",
+};
 Object.assign(window, { spikeStatus: status });
 
 // Beim ersten Besuch übernimmt der Service Worker die Seite erst nach der
@@ -17,12 +27,16 @@ async function serviceWorkerControls(): Promise<void> {
   await navigator.serviceWorker.register("/spike-64-sw.js");
   if (navigator.serviceWorker.controller) return;
   await new Promise((resolve) =>
-    navigator.serviceWorker.addEventListener("controllerchange", resolve, { once: true }),
+    navigator.serviceWorker.addEventListener("controllerchange", resolve, {
+      once: true,
+    }),
   );
   // Nur im Prototyp: Seite, JS und CSS des ersten Besuchs noch einmal über den
   // Service Worker laden, damit sie offline da sind. In #43 speichert Workbox
   // sie bei der Installation vorab.
-  const appFiles = performance.getEntriesByType("resource").map((entry) => entry.name);
+  const appFiles = performance
+    .getEntriesByType("resource")
+    .map((entry) => entry.name);
   await Promise.all([location.pathname, ...appFiles].map((url) => fetch(url)));
 }
 
@@ -38,19 +52,26 @@ async function measureMapCache(): Promise<void> {
       bytes += (await response!.blob()).size;
     }
   }
-  Object.assign(status, { entries, bytes, usage: (await navigator.storage.estimate()).usage ?? 0 });
+  Object.assign(status, {
+    entries,
+    bytes,
+    usage: (await navigator.storage.estimate()).usage ?? 0,
+  });
 }
 
 async function showStatus(): Promise<void> {
   await measureMapCache();
   const mb = (bytes: number) => (bytes / 1e6).toFixed(2).replace(".", ",");
-  document.querySelector("#netz")!.textContent = navigator.onLine ? "Online" : "Offline";
+  document.querySelector("#netz")!.textContent = navigator.onLine
+    ? "Online"
+    : "Offline";
   document.querySelector("#speicher")!.textContent =
     `Kartenteile: ${status.entries} Spannen, ${mb(status.bytes)} MB · Speicher der Seite: ${mb(status.usage)} MB`;
 }
 
 async function clearMapCache(): Promise<void> {
-  for (const name of await caches.keys()) if (name.startsWith("karte ")) await caches.delete(name);
+  for (const name of await caches.keys())
+    if (name.startsWith("karte ")) await caches.delete(name);
   await showStatus();
 }
 
@@ -58,7 +79,11 @@ function createMap(): maplibregl.Map {
   maplibregl.setWorkerUrl(workerUrl);
   const protocol = new Protocol();
   maplibregl.addProtocol("pmtiles", protocol.tile);
-  const polygons = ["==", ["geometry-type"], "Polygon"] as maplibregl.FilterSpecification;
+  const polygons = [
+    "==",
+    ["geometry-type"],
+    "Polygon",
+  ] as maplibregl.FilterSpecification;
   return new maplibregl.Map({
     container: "karte",
     hash: true,
@@ -68,7 +93,11 @@ function createMap(): maplibregl.Map {
       version: 8,
       sources: { basis: { type: "vector", url: `pmtiles://${mapUrl}` } },
       layers: [
-        { id: "papier", type: "background", paint: { "background-color": "#b9cfd6" } },
+        {
+          id: "papier",
+          type: "background",
+          paint: { "background-color": "#b9cfd6" },
+        },
         {
           id: "land",
           type: "fill",
@@ -97,7 +126,10 @@ async function measure(): Promise<typeof status> {
   return { ...status };
 }
 Object.assign(window, { spikeMap: map, spikeMeasure: measure });
-map.on("error", () => status.tileErrors++);
+map.on("error", (event) => {
+  status.tileErrors++;
+  status.lastError = event.error.message;
+});
 map.on("idle", showStatus);
 addEventListener("online", showStatus);
 addEventListener("offline", showStatus);

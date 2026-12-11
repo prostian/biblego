@@ -7,7 +7,11 @@ const baseURL = process.env.BASE_URL ?? "http://localhost:4174";
 export default defineConfig({
   testDir: ".",
   timeout: 120_000,
-  use: { ...devices["Pixel 7"], viewport: { width: 360, height: 640 }, baseURL },
+  use: {
+    ...devices["Pixel 7"],
+    viewport: { width: 360, height: 640 },
+    baseURL,
+  },
   webServer: process.env.BASE_URL
     ? undefined
     : {
