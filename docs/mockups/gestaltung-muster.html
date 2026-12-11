@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>BibleGo – Gestaltungsmuster (#60)</title>
+    <title>BibleGo – Gestaltungsmuster (#60, #55)</title>
     <!-- Aufruf über den Vite-Entwicklungsserver: npm run dev, dann
          /docs/mockups/gestaltung-muster.html -->
     <link rel="stylesheet" href="/src/ui/gestaltung.css" />
@@ -126,7 +126,11 @@
         stroke-width: 1.5;
       }
       .pin-symbol {
-        fill: #fff;
+        fill: none;
+        stroke: #fff;
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
       }
       .badge,
       .cluster {
@@ -294,7 +298,7 @@
       />
       <g>
         <text class="unit red" x="160.5" y="55.8">GALILÄA</text>
-        <text class="unit violet" x="133.7" y="191.6">SAMARIEN</text>
+        <text class="unit violet" x="133.7" y="266">SAMARIEN</text>
         <text class="unit ochre" x="92.6" y="412.4">JUDÄA</text>
         <text class="unit green" x="292.1" y="181.9">DEKAPOLIS</text>
       </g>
@@ -326,7 +330,7 @@
             class="pin"
             d="M0 0C-2 -6 -10 -11 -10 -18A10 10 0 1 1 10 -18C10 -11 2 -6 0 0Z"
           />
-          <circle class="pin-symbol" cy="-18" r="4" />
+          <path class="pin-symbol" data-category="verkuendigung" />
           <circle class="badge" cx="10" cy="-27" r="9" />
           <text class="badge-count" x="10" y="-22.8">3</text>
         </g>
@@ -338,21 +342,29 @@
             class="pin"
             d="M0 0C-2 -6 -10 -11 -10 -18A10 10 0 1 1 10 -18C10 -11 2 -6 0 0Z"
           />
-          <circle class="pin-symbol" cy="-18" r="4" />
+          <path class="pin-symbol" data-category="herrschaft" />
           <circle class="badge" cx="10" cy="-27" r="9" />
           <text class="badge-count" x="10" y="-22.8">3</text>
         </g>
         <text class="place" x="80.3" y="162.3" text-anchor="start">
           Cäsarea am Meer
         </text>
-        <circle class="dot" cx="132.7" cy="224.1" r="3.2" />
-        <text class="place" x="125.7" y="228.6" text-anchor="end">Samaria</text>
+        <g transform="translate(132.7 224.1)">
+          <path
+            class="pin"
+            d="M0 0C-2 -6 -10 -11 -10 -18A10 10 0 1 1 10 -18C10 -11 2 -6 0 0Z"
+          />
+          <path class="pin-symbol" data-category="gruendung-zerstoerung" />
+          <circle class="badge" cx="10" cy="-27" r="9" />
+          <text class="badge-count" x="10" y="-22.8">7</text>
+        </g>
+        <text class="place" x="120.7" y="214.6" text-anchor="end">Samaria</text>
         <g transform="translate(150.6 239.3)">
           <path
             class="pin"
             d="M0 0C-2 -6 -10 -11 -10 -18A10 10 0 1 1 10 -18C10 -11 2 -6 0 0Z"
           />
-          <circle class="pin-symbol" cy="-18" r="4" />
+          <path class="pin-symbol" data-category="geburt-tod" />
           <circle class="badge" cx="10" cy="-27" r="9" />
           <text class="badge-count" x="10" y="-22.8">6</text>
         </g>
@@ -364,7 +376,7 @@
             class="pin"
             d="M0 0C-2 -6 -10 -11 -10 -18A10 10 0 1 1 10 -18C10 -11 2 -6 0 0Z"
           />
-          <circle class="pin-symbol" cy="-18" r="4" />
+          <path class="pin-symbol" data-category="reise" />
         </g>
         <text class="place" x="51.8" y="270.4" text-anchor="start">Joppe</text>
         <g transform="translate(184 322.2)">
@@ -372,7 +384,7 @@
             class="pin"
             d="M0 0C-2 -6 -10 -11 -10 -18A10 10 0 1 1 10 -18C10 -11 2 -6 0 0Z"
           />
-          <circle class="pin-symbol" cy="-18" r="4" />
+          <path class="pin-symbol" data-category="schlacht" />
           <circle class="badge" cx="10" cy="-27" r="9" />
           <text class="badge-count" x="10" y="-22.8">5</text>
         </g>
@@ -390,7 +402,7 @@
             class="pin"
             d="M0 0C-2 -6 -10 -11 -10 -18A10 10 0 1 1 10 -18C10 -11 2 -6 0 0Z"
           />
-          <circle class="pin-symbol" cy="-18" r="4" />
+          <path class="pin-symbol" data-category="gotteserscheinung" />
           <circle class="badge" cx="10" cy="-27" r="9" />
           <text class="badge-count" x="10" y="-22.8">6</text>
         </g>
@@ -409,18 +421,8 @@
       <p class="ref">Matthäus 5,3<br />Die ganze Erzählung: Matthäus 5–7</p>
       <button type="button">Alle 6 Ereignisse am See Genezareth</button>
       <h3>Legende</h3>
+      <div id="kategorie-legende"></div>
       <ul>
-        <li>
-          <svg viewBox="0 0 40 36" aria-hidden="true">
-            <g transform="translate(20 33)">
-              <path
-                class="pin"
-                d="M0 0C-2 -6 -10 -11 -10 -18A10 10 0 1 1 10 -18C10 -11 2 -6 0 0Z"
-              />
-              <circle class="pin-symbol" cy="-18" r="4" />
-            </g></svg
-          >Ereignis
-        </li>
         <li>
           <svg viewBox="0 0 40 36" aria-hidden="true">
             <g transform="translate(17 33)">
@@ -428,7 +430,7 @@
                 class="pin"
                 d="M0 0C-2 -6 -10 -11 -10 -18A10 10 0 1 1 10 -18C10 -11 2 -6 0 0Z"
               />
-              <circle class="pin-symbol" cy="-18" r="4" />
+              <path class="pin-symbol" data-category="verkuendigung" />
               <circle class="badge" cx="10" cy="-27" r="9" />
               <text class="badge-count" x="10" y="-22.8">4</text>
             </g></svg
@@ -474,5 +476,17 @@
         </li>
       </ul>
     </main>
+    <script type="module">
+      // Symbole und Legende kommen aus src/ui/, damit das Muster zeigt, was die App nutzt.
+      import { createApp } from "vue";
+      import KategorieLegende from "/src/ui/KategorieLegende.vue";
+      import { categorySymbols, symbolInPin } from "/src/ui/symbole.ts";
+
+      for (const symbol of document.querySelectorAll("[data-category]")) {
+        symbol.setAttribute("d", categorySymbols[symbol.dataset.category]);
+        symbol.setAttribute("transform", symbolInPin);
+      }
+      createApp(KategorieLegende).mount("#kategorie-legende");
+    </script>
   </body>
 </html>
