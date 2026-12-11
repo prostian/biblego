@@ -136,6 +136,7 @@ Wird eine Grenze erreicht, wird nach Aufgaben aufgeteilt, nie gekürzt, nur um d
 - Build-Kette (Node 22): `npm ci` → `npm run validate` → `npm run build` → Ausgabe ausschließlich in `./dist`.
 - `npm run validate` prüft Schemata **und** alle Regeln aus `schema/README.md`, Abschnitt „Prüfungen". Ein Datenfehler bricht den Build ab.
 - Die von IONOS erzeugten Workflow-Dateien (`*-orchestration.yaml`, `deploy-to-ionos.yaml`) nicht ändern; nur die Build-Datei anpassen.
+  Ausnahme: deploy-to-ionos.yaml kürzt die Version auf 40 Zeichen (SHA-256-Repo, IONOS-Fehler, #45). Überschreibt IONOS die Datei, diese Änderung wiederherstellen.
 - `public/.htaccess`: SPA-Fallback auf `index.html`, Sicherheits-Header, Caching, `noindex` außer für exakt `biblego.info`.
 - Keine Zugangsdaten im Repo.
 

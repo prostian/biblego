@@ -1,3 +1,7 @@
 *.md
 data/
 schema/
+# Von IONOS Deploy Now erzeugt, nicht umformatieren
+.github/workflows/biblego-build.yaml
+.github/workflows/biblego-orchestration.yaml
+.github/workflows/deploy-to-ionos.yaml

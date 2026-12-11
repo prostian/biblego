@@ -46,6 +46,15 @@ jobs:
           action: update-status
           status: in_progress
 
+      # Exception approved in #45: the repository uses SHA-256 (64-character
+      # commits). biblego-build.yaml uploads with the first 40 characters, so the
+      # download must use the same. May need to be restored after an IONOS update.
+      - name: Shorten version for IONOS
+        id: version
+        run: echo "sha=${VERSION:0:40}" >> "$GITHUB_OUTPUT"
+        env:
+          VERSION: ${{ inputs.version }}
+
       - name: Retrieve stored deployment
         uses: ionos-deploy-now/artifact-action@v1
         with:
@@ -53,7 +62,7 @@ jobs:
           service-host: api-eu.ionos.space
           project-id: ${{ inputs.project-id }}
           branch-id: ${{ inputs.branch-id }}
-          version: ${{ inputs.version }}
+          version: ${{ steps.version.outputs.sha }}
           action: download
 
       - name: Fetch deployment info
