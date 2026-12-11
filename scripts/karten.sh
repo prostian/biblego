@@ -34,12 +34,12 @@ tile-join --no-tile-size-limit -l earth -l water \
 # Relief: Natural Earth Shaded Relief Basic 2.0.0 in Graustufen, Auflösung bis Zoom 7.
 laden https://naciscdn.org/naturalearth/10m/raster/SR_HR.zip "$arbeit/sr.zip" \
   b2619fff2fc73c17152983c066adfaa25c4b626916b822bad2fae8bcd9be41a5
-# Drei gleiche Kanäle, weil GDAL bei einem Kanal PNG statt WebP schreibt.
-gdal_translate -projwin "$west" "$north" "$east" "$south" -b 1 -b 1 -b 1 \
+gdal_translate -projwin "$west" "$north" "$east" "$south" \
   "/vsizip/$arbeit/sr.zip/SR_HR.tif" "$arbeit/relief.tif"
 gdal_translate -of MBTILES -co TILE_FORMAT=WEBP -co ZOOM_LEVEL_STRATEGY=UPPER \
   "$arbeit/relief.tif" "$arbeit/relief.mbtiles"
-gdaladdo -r average "$arbeit/relief.mbtiles"
+# Ohne -oo schreibt gdaladdo die niedrigeren Zoomstufen als PNG.
+gdaladdo -oo TILE_FORMAT=WEBP -r average "$arbeit/relief.mbtiles"
 pmtiles convert "$arbeit/relief.mbtiles" "$ziel/relief-$stand.pmtiles"
 
 # Heutige Staatsgrenzen (ohne Küsten) und Ländernamen: Eurostat GISCO Countries 2024, 1:3 Mio. (FR-17).
