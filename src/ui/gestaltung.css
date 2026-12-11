@@ -65,8 +65,8 @@ body {
   background: var(--panel);
   color: var(--ink);
   font: 100%/1.5 var(--font-ui);
-  /* Lange deutsche Wörter würden bei großer Systemschrift über den Rand laufen. */
-  hyphens: auto;
+  /* Lange deutsche Wörter würden bei großer Systemschrift über den Rand laufen;
+     sie brechen nur um, wenn sie nicht in die Zeile passen. */
   overflow-wrap: break-word;
 }
 

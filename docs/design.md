@@ -59,7 +59,7 @@ Stil: **klassischer Bibelatlas**, kein dunkler Modus (NFR-10). **Lesbarkeit geht
 | Bedienung | 15–16 px; Nebentext 14 px |
 | Mindestgröße | 12 px, auch für Zahlen in Markern |
 
-Text außerhalb der Karte folgt der Schriftgröße des Systems: Die Seite setzt `100 %` statt fester Pixel. Die Werte oben gelten für die Standardgröße 16 px. Lange Wörter werden automatisch getrennt (`hyphens: auto`), damit sie auch bei 200 % in die Zeile passen.
+Text außerhalb der Karte folgt der Schriftgröße des Systems: Die Seite setzt `100 %` statt fester Pixel. Die Werte oben gelten für die Standardgröße 16 px. Keine Silbentrennung. Ein langes Wort bricht nur um, wenn es nicht in die Zeile passt (`overflow-wrap: break-word`), damit auch bei 200 % nichts über den Rand läuft.
 
 Beschriftungen auf der Karte haben einen **Halo** von 3 px in der Farbe des Untergrunds (Papier, Wasser oder Fläche).
 
