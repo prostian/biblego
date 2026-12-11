@@ -16,8 +16,9 @@ stand=$1
 ziel=$2
 # West, Süd, Ost, Nord: Portugal bis Ostiran, Jemen bis zu den Alpen (ADR 0001, S-01)
 west=-10 south=12 east=64 north=48
-arbeit=$(mktemp -d)
-mkdir -p "$ziel"
+# Fester Arbeitsordner: tile-join schreibt den Pfad in die Datei, sonst wäre sie nicht bytegleich.
+arbeit=$ziel/arbeit
+mkdir -p "$arbeit"
 
 laden() { # <url> <datei> <sha256>
   curl -fsSL -o "$2" "$1"
@@ -33,7 +34,8 @@ tile-join --no-tile-size-limit -l earth -l water \
 # Relief: Natural Earth Shaded Relief Basic 2.0.0 in Graustufen, Auflösung bis Zoom 7.
 laden https://naciscdn.org/naturalearth/10m/raster/SR_HR.zip "$arbeit/sr.zip" \
   b2619fff2fc73c17152983c066adfaa25c4b626916b822bad2fae8bcd9be41a5
-gdal_translate -projwin "$west" "$north" "$east" "$south" \
+# Drei gleiche Kanäle, weil GDAL bei einem Kanal PNG statt WebP schreibt.
+gdal_translate -projwin "$west" "$north" "$east" "$south" -b 1 -b 1 -b 1 \
   "/vsizip/$arbeit/sr.zip/SR_HR.tif" "$arbeit/relief.tif"
 gdal_translate -of MBTILES -co TILE_FORMAT=WEBP -co ZOOM_LEVEL_STRATEGY=UPPER \
   "$arbeit/relief.tif" "$arbeit/relief.mbtiles"
