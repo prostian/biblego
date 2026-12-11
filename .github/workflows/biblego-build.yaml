@@ -41,6 +41,25 @@ jobs:
           npm run validate
           npm run build
 
+      # Spike #63, nur auf dem Spike-Branch: zufällige, nicht komprimierbare
+      # Testdateien in Kartengröße, dazu Prüfsummen einzelner Bereiche für den
+      # Vergleich mit Range-Anfragen.
+      - name: Spike 63 probe files
+        run: |
+          mkdir -p dist/karten
+          for mb in ${PROBE_MB}; do
+            f="dist/karten/probe-${mb}mb.pmtiles"
+            head -c "${mb}000000" /dev/urandom > "$f"
+            size=$(stat -c %s "$f")
+            for off in 0 $((size / 2)) $((size - 65536)); do
+              echo "$off $(tail -c +$((off + 1)) "$f" | head -c 65536 | sha256sum | cut -d' ' -f1)"
+            done > "dist/karten/probe-${mb}mb.sha256"
+            cat "dist/karten/probe-${mb}mb.sha256"
+          done
+          du -sh dist
+        env:
+          PROBE_MB: "250 600"
+
       # The repository uses SHA-256 (64-character commits); the IONOS API
       # presumably rejects that as version (HTTP 500). Pass the first 40 characters.
       - name: Shorten commit for IONOS
