@@ -50,17 +50,6 @@
     "attribution": "Schrift Literata, Copyright 2017 The Literata Project Authors, SIL Open Font License 1.1",
     "version": "3.103, über Fontsource 5.3.1",
     "retrieved": "2026-12-11",
-    "note": "Variante A in #60. Lateinischer Teilsatz von Fontsource (latin), Schnitte 400, 400 kursiv und 600; Lizenztext in public/schriften/literata-OFL.txt. Ohne reservierten Schriftnamen."
-  },
-  {
-    "id": "alegreya",
-    "title": "Alegreya (Schrift)",
-    "url": "https://github.com/huertatipografica/Alegreya",
-    "license": "OFL-1.1",
-    "commercial_use": true,
-    "attribution": "Schrift Alegreya, Copyright 2011 The Alegreya Project Authors, SIL Open Font License 1.1",
-    "version": "2.009, über Fontsource 5.3.1",
-    "retrieved": "2026-12-11",
-    "note": "Variante B in #60. Lateinischer Teilsatz von Fontsource (latin), Schnitte 400, 400 kursiv und 600; Lizenztext in public/schriften/alegreya-OFL.txt. Ohne reservierten Schriftnamen."
+    "note": "Gewählt in #60. Lateinischer Teilsatz von Fontsource (latin), Schnitte 400, 400 kursiv und 600; Lizenztext in public/schriften/literata-OFL.txt. Ohne reservierten Schriftnamen."
   }
 ]

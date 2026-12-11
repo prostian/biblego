@@ -5,12 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>BibleGo – Gestaltungsmuster (#60)</title>
     <!-- Aufruf über den Vite-Entwicklungsserver: npm run dev, dann
-         /docs/mockups/gestaltung-muster.html bzw. ?variant=b -->
+         /docs/mockups/gestaltung-muster.html -->
     <link rel="stylesheet" href="/src/ui/gestaltung.css" />
-    <script>
-      const variant = new URLSearchParams(location.search).get("variant");
-      if (variant) document.documentElement.dataset.variant = variant;
-    </script>
     <style>
       .map {
         display: block;
@@ -41,17 +37,6 @@
         stroke: var(--coast);
         stroke-width: 1.5;
         stroke-linejoin: round;
-      }
-      .graticule line {
-        stroke: var(--graticule);
-        stroke-width: 0.5;
-      }
-      .graticule text {
-        fill: var(--ink-muted);
-        font: 12px var(--font-serif);
-      }
-      :root:not([data-variant="b"]) .graticule {
-        display: none;
       }
       .red {
         --unit: var(--unit-red);
@@ -285,20 +270,6 @@
         class="river"
         d="M209.8 118.9 L207.8 145.5 L205.7 181.9 L201.6 218.3 L205.7 254.7 L205.7 291.1 L201.6 315.3 L205.7 339.6 L201.6 348.1"
       />
-      <g class="graticule">
-        <line x1="-10.3" y1="0" x2="-10.3" y2="497" />
-        <line x1="92.6" y1="0" x2="92.6" y2="497" />
-        <line x1="195.4" y1="0" x2="195.4" y2="497" />
-        <line x1="298.3" y1="0" x2="298.3" y2="497" />
-        <line x1="0" y1="412.4" x2="360" y2="412.4" />
-        <line x1="0" y1="291.1" x2="360" y2="291.1" />
-        <line x1="0" y1="169.8" x2="360" y2="169.8" />
-        <line x1="0" y1="48.5" x2="360" y2="48.5" />
-        <text x="95.6" y="14">35° O</text>
-        <text x="301.3" y="14">36° O</text>
-        <text x="356" y="287.1" text-anchor="end">32° N</text>
-        <text x="356" y="44.5" text-anchor="end">33° N</text>
-      </g>
       <g>
         <path
           class="area-border red"
