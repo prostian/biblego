@@ -41,6 +41,12 @@ jobs:
           npm run validate
           npm run build
 
+      # The repository uses SHA-256 (64-character commits); the IONOS API
+      # presumably rejects that as version (HTTP 500). Pass the first 40 characters.
+      - name: Shorten commit for IONOS
+        id: version
+        run: echo "sha=${GITHUB_SHA:0:40}" >> "$GITHUB_OUTPUT"
+
 # Please do not touch the following action
       - name: Store deployment content
         uses: ionos-deploy-now/artifact-action@v1
@@ -49,7 +55,7 @@ jobs:
           service-host: api-eu.ionos.space
           project-id: 06353a52-ddc0-4891-85dc-3a459d5466df
           branch-id: ${{ inputs.branch-id }}
-          version: ${{ github.sha }}
+          version: ${{ steps.version.outputs.sha }}
           folder: ${{ env.DEPLOYMENT_FOLDER }}
           config-file: .deploy-now/biblego/config.yaml
           action: upload
