@@ -58,7 +58,7 @@ jobs:
           done
           du -sh dist
         env:
-          PROBE_MB: "250 600"
+          PROBE_MB: "45"
 
       # The repository uses SHA-256 (64-character commits); the IONOS API
       # presumably rejects that as version (HTTP 500). Pass the first 40 characters.
