@@ -74,12 +74,29 @@ Beschriftungen auf der Karte haben einen **Halo** von 3 px in der Farbe des Unte
 
 | Element | Stil |
 |---|---|
-| Ereignis | Tropfen 20 × 28 px in `--marker`, weißer Rand 1,5 px, weißes Symbol (Symbole je Kategorie: #55) |
+| Ereignis | Tropfen 20 × 28 px in `--marker`, weißer Rand 1,5 px, weißes Symbol der Kategorie |
 | Mehrere Ereignisse an einem Ort | Tropfen mit Abzeichen: Kreis 18 px in `--cluster`, weißer Rand, Zahl weiß 12 px fett |
 | Gruppe naher Orte | Kreis 30 px in `--cluster`, weißer Rand 2 px, Zahl weiß 13 px fett |
 | Ort ohne Ereignis | Punkt 6,4 px in `--ink`, Rand in `--paper` |
 
 Darstellung der Unsicherheit (gesichert, wahrscheinlich, umstritten, geerbt) folgt mit #19.
+
+## Symbole
+
+Ein Symbol je Ereigniskategorie (FR-18), selbst gezeichnet, Pfade in `src/ui/symbole.ts`. Die Bedeutung trägt die Form, nicht die Farbe: Alle Marker sind gleich rot.
+
+- **Stil:** nur Linien, weiß, Strich 2,5 im Raster 24 × 24, runde Enden. Im Marker 14,4 px groß (Strich 1,5 px), mittig im Kopf des Tropfens.
+- **Legende:** `src/ui/KategorieLegende.vue`, je Kategorie Marker mit Symbol und Name. Wo sie in der App sitzt, entscheidet #16.
+
+| Kategorie | Symbol |
+|---|---|
+| `schlacht` | gekreuzte Schwerter |
+| `reise` | Pfeil |
+| `gotteserscheinung` | Strahlenkranz |
+| `herrschaft` | Krone |
+| `verkuendigung` | aufgeschlagenes Buch |
+| `geburt-tod` | Stern und Kreuz wie im Stammbaum (* geboren, † gestorben) |
+| `gruendung-zerstoerung` | Tempel |
 
 ## Flächen (Overlay)
 
@@ -119,7 +136,8 @@ Berechnet nach WCAG 2.2 aus den Werten in `src/ui/gestaltung.css`. Halbtranspare
 | Text | Gewässername (Halo Wasser) | `#2d5b5c` auf `#b9d3cf` | 4,8 : 1 | ≥ 4,5 : 1 |
 | Text | Zahl in Cluster und Abzeichen | `#ffffff` auf `#6e2c1c` | 10,3 : 1 | ≥ 4,5 : 1 |
 | Grafik | Marker auf Papier | `#a03a28` auf `#efe3c8` | 5,3 : 1 | ≥ 3,0 : 1 |
-| Grafik | Platzhalter-Symbol im Marker | `#ffffff` auf `#a03a28` | 6,7 : 1 | ≥ 3,0 : 1 |
+| Grafik | Symbol im Marker | `#ffffff` auf `#a03a28` | 6,7 : 1 | ≥ 3,0 : 1 |
+| Grafik | Marker in der Legende | `#a03a28` auf `#f8f1e1` | 6,0 : 1 | ≥ 3,0 : 1 |
 | Grafik | Route auf Papier | `#7a3b12` auf `#efe3c8` | 6,7 : 1 | ≥ 3,0 : 1 |
 | Grafik | Küstenlinie auf Papier | `#527f7a` auf `#efe3c8` | 3,5 : 1 | ≥ 3,0 : 1 |
 | Grafik | Heutige Grenze auf Papier | `#6f6a62` auf `#efe3c8` | 4,2 : 1 | ≥ 3,0 : 1 |

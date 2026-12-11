@@ -8,4 +8,13 @@ export const texts = {
     remedy:
       "Öffne BibleGo in einem aktuellen Browser, zum Beispiel Chrome, Edge, Firefox oder Safari. Ist dein Browser schon aktuell, schalte in seinen Einstellungen die Hardwarebeschleunigung ein.",
   },
+  categories: {
+    schlacht: "Schlacht",
+    reise: "Reise",
+    gotteserscheinung: "Gotteserscheinung",
+    herrschaft: "Herrschaft",
+    verkuendigung: "Verkündigung",
+    "geburt-tod": "Geburt und Tod",
+    "gruendung-zerstoerung": "Gründung und Zerstörung",
+  },
 };
