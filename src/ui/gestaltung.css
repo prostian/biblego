@@ -1,0 +1,134 @@
+/*
+ * Gestaltung „klassischer Bibelatlas“ (NFR-10): Farben, Schriften, Abstände.
+ * Entwurf mit zwei Varianten bis zur Wahl des Stakeholders (#60); danach
+ * bleibt nur die gewählte. Kontrastwerte stehen in docs/design.md.
+ */
+
+/* Schriften: SIL OFL, selbst gehostet, nur lateinischer Teilsatz. Der Browser
+   lädt einen Schnitt erst, wenn Text ihn braucht. */
+@font-face {
+  font-family: "Literata";
+  src: url("/schriften/literata-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Literata";
+  src: url("/schriften/literata-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Literata";
+  src: url("/schriften/literata-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alegreya";
+  src: url("/schriften/alegreya-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alegreya";
+  src: url("/schriften/alegreya-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alegreya";
+  src: url("/schriften/alegreya-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  /* Variante A: Literata, hell */
+  --font-serif: "Literata", Georgia, serif;
+  --font-ui: system-ui, sans-serif;
+  --label-size: 13px;
+
+  --paper: #f5f0e4;
+  --panel: #fbf8f1;
+  --water: #b9d3cf;
+  --coast: #5b8a85;
+  --water-ink: #2d5b5c;
+  --ink: #2a2621;
+  --ink-muted: #5c5449;
+  --marker: #a03a28;
+  --cluster: #6e2c1c;
+  --route: #7a3b12;
+  --border-today: #6f6a62;
+  --graticule: transparent;
+  --relief-opacity: 0.14;
+
+  /* Overlay: Fläche in der Farbe der Einheit mit --area-mix Deckkraft,
+     Grenzband und Name in der vollen Farbe (Mock-up). */
+  --area-mix: 16%;
+  --unit-red: #983226;
+  --unit-violet: #5f4691;
+  --unit-ochre: #874a0e;
+  --unit-green: #3a6224;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --touch: 44px;
+  --radius: 4px;
+}
+
+:root[data-variant="b"] {
+  /* Variante B: Alegreya, warm, mit Gradnetz */
+  --font-serif: "Alegreya", Georgia, serif;
+  --label-size: 14px;
+
+  --paper: #efe3c8;
+  --panel: #f8f1e1;
+  --water: #a9c5bb;
+  --coast: #557f74;
+  --water-ink: #234f47;
+  --ink: #2e251b;
+  --ink-muted: #5a4e3e;
+  --marker: #963524;
+  --cluster: #682a1b;
+  --route: #73380f;
+  --border-today: #6b6253;
+  --graticule: #8a7a5e;
+  --relief-opacity: 0.2;
+
+  --area-mix: 18%;
+  --unit-red: #8c3127;
+  --unit-violet: #584084;
+  --unit-ochre: #7b440e;
+  --unit-green: #385a22;
+}
+
+body {
+  margin: 0;
+  background: var(--panel);
+  color: var(--ink);
+  font: 16px/1.5 var(--font-ui);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+button {
+  min-height: var(--touch);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--ink-muted);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+}
