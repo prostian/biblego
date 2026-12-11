@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | **Angenommen** (2026-12-08) – Framework: Vue 3 |
+| **Status** | **Angenommen** (2026-12-08) – Framework: Vue 3. Ergänzt 2026-12-11: Kartendateien nach Spike S-01 (#63) |
 | **Datum** | 2026-12-08 |
 | **Betrifft** | FR-10 (#15), NFR-03 (#42), NFR-09 (#57), NFR-01, NFR-04, NFR-06, NFR-08, NFR-11 |
 
@@ -52,15 +52,15 @@ Verglichen wurden:
 
 | Ebene | Quelle | Format | Ausgeliefert als |
 |---|---|---|---|
-| Wasser, Küsten, Landflächen, wenige moderne Orte | Protomaps-Basiskarte (OpenStreetMap-Daten, ODbL), Ausschnitt Spanien bis Persien | PMTiles (Vektor), Zoom bis ca. 10 | eine Datei unter `/karten/`, gelesen per HTTP-Range-Anfragen |
+| Wasser, Küsten, Landflächen, wenige moderne Orte | Protomaps-Basiskarte (OpenStreetMap-Daten, ODbL), Ausschnitt Spanien bis Persien | PMTiles (Vektor), **Zoom bis 9**, nur die Ebenen `earth` und `water` (S-01) | eine Datei unter `/karten/`, gelesen per HTTP-Range-Anfragen |
 | Heutige Staatsgrenzen und deutsche Ländernamen | Eurostat GISCO Countries, 1:3 Mio. (FR-17) | GeoJSON | statische Datei |
 | Relief (Atlas-Stil, NFR-10) | Natural Earth Schummerung (gemeinfrei) | Raster-PMTiles bis Zoom ca. 7 | statische Datei |
 | Historische Grenzen | eigene Daten (`data/polities.json`) | GeoJSON aus den Daten | statische Datei |
 | Schriften für Kartenbeschriftung | freie Serifenschrift (SIL OFL), nur lateinische Zeichen | Glyphen-PBF | `/schriften/` |
 
 - **Eigener Kartenstil „Atlas"** (NFR-10): Beschriftung nur aus `name:de`, Fallback `name:latin`, nie lokaler Name (FR-17); keine Straßen, keine Verwaltungsgrenzen unterhalb der Staatsebene.
-- PMTiles brauchen **HTTP-Range-Anfragen**. Apache unterstützt sie grundsätzlich; ob IONOS Deploy Now sie liefert und große Dateien annimmt, ist **ungeprüft** → Spike S-01 (#63).
-- Kartendateien liegen **nicht im Git-Repo** (Größe). Sie werden per Skript erzeugt und im Build bereitgestellt; der Ablageort ist Teil von S-01.
+- PMTiles brauchen **HTTP-Range-Anfragen**. IONOS Deploy Now liefert sie korrekt aus; begrenzend ist das **Speicherkontingent von 50 MB je Deployment** → Ergebnis S-01 unten.
+- Kartendateien liegen **nicht im Git-Repo** (Größe). Sie werden per Skript erzeugt, als Asset eines GitHub-Release abgelegt und im Deploy-Build nach `dist/karten/` geladen → Ergebnis S-01 unten.
 
 ### 4. Datenaufbereitung im Build
 
@@ -132,9 +132,64 @@ Abgeleitet aus WebGL2 (MapLibre 6):
 
 - Positiv: eine Stelle für die Karte, eine Stelle für Fachlogik, Features unabhängig entfernbar; Daten unabhängig vom Code prüfbar; keine Laufzeitabhängigkeit von Dritten.
 - Negativ: Kartendaten (PMTiles, Relief, Glyphen) müssen selbst erzeugt und gepflegt werden; zusätzlicher Build-Schritt.
-- Zwei Spikes vor der eigentlichen Umsetzung: **S-01 (#63)** (IONOS: Range-Anfragen, Dateigröße, Ablage der Kartendateien) und **S-02 (#64)** (Offline-Speicherung von PMTiles). Scheitert S-01, ist die Alternative: Kacheln als einzelne Dateien (`/{z}/{x}/{y}.pbf`) ausliefern – mehr Dateien, aber ohne Range-Anfragen.
+- Zwei Spikes vor der eigentlichen Umsetzung: **S-01 (#63)** (IONOS: Range-Anfragen, Dateigröße, Ablage der Kartendateien) und **S-02 (#64)** (Offline-Speicherung von PMTiles). S-01 ist abgeschlossen: PMTiles bleiben (Ergebnis unten). Einzelkacheln (`/{z}/{x}/{y}.pbf`) bleiben der Ausweichweg, falls S-02 die Offline-Speicherung von PMTiles nicht löst.
 
 ## Offene Punkte
 
 1. Freie Serifenschrift für den Atlas-Stil – wird mit dem Gestaltungsleitfaden (NFR-10) gewählt
-2. Kartenausschnitt (Bounding Box) und maximale Zoomstufe – im Spike S-01 anhand der Dateigröße festlegen
+2. ~~Kartenausschnitt und maximale Zoomstufe~~ – entschieden in S-01 (#63): `-10,12,64,48`, Zoom bis 9
+
+## Ergebnis Spike S-01 (#63), 2026-12-11
+
+Getestet auf der IONOS-Adresse des Spike-Branches `63-spike-pmtiles` mit zufälligen, nicht komprimierbaren Testdateien. Die Größen sind gemessen an der Protomaps-Tagesversion `20261210`. Prototyp und Messskripte liegen nur auf diesem Branch.
+
+### 1. HTTP-Range-Anfragen: funktionieren
+
+| Anfrage | Antwort |
+|---|---|
+| `curl -I` auf `/karten/probe-45mb.pmtiles` | `200`, `Accept-Ranges: bytes`, `Content-Length: 45000000`, `ETag` |
+| `Range: bytes=22500000-22565535` mit `Accept-Encoding: gzip, br` | `206 Partial Content`, `Content-Range: bytes 22500000-22565535/45000000`, **kein** `Content-Encoding` |
+| Prüfsummen von drei 64-KiB-Bereichen (Anfang, Mitte, Ende) | gleich wie im Build |
+| Zwei Bereiche in einer Anfrage | `206`, `multipart/byteranges` |
+| Bereich hinter dem Dateiende | `416` |
+
+`mod_deflate` stört nicht, weil `.pmtiles` nicht in seiner Typenliste steht. Die `.htaccess` setzt für `.pmtiles` bisher weder `Content-Type` noch `Cache-Control`. Das ergänzt #48, mit einem Dateinamen, der den Stand enthält, und dann `immutable`.
+
+### 2. Dateigröße: 50 MB für das ganze Deployment
+
+Deploy Now prüft die **Summe von `dist/`**, nicht die einzelne Datei:
+
+- 45,2 MB: angenommen
+- 51,2 MB: abgelehnt mit `The deployment is larger (51202310) than the allowed quota (50003968)`
+- 850 MB: abgelehnt mit derselben Meldung
+
+Das Kontingent beträgt **50 003 968 Byte**. Es entspricht dem Grundtarif von Deploy Now; laut IONOS hat der Tarif „Static project“ 1 GB je Deployment. Jedes Branch-Deployment hat ein eigenes Kontingent.
+
+### 3. Ablage der Kartendateien: GitHub-Release
+
+| Weg | Bewertung |
+|---|---|
+| **Asset eines GitHub-Release** (gewählt) | Feste, versionierte Datei, zum Beispiel Release `karten-20261210`. Der Deploy-Build lädt sie über eine feste Adresse und prüft die SHA-256-Summe. Kein Kontingent für Downloads bei öffentlichen Repos. Bis 2 GiB je Datei |
+| Im Deploy-Build erzeugen | Jeder Deploy lädt etwa 250 MB von build.protomaps.com. Die Tagesversionen verschwinden nach einiger Zeit, deshalb wäre der Build nicht wiederholbar, und jeder Deploy änderte die Karte |
+| Git LFS | Freies Kontingent 1 GB Speicher und 1 GB Download im Monat; jeder Deploy lädt die Datei, deshalb wäre das Kontingent schnell aufgebraucht |
+
+Das Skript, das die Datei erzeugt, kommt mit #48 unter `scripts/`. Den Ablauf mit Release und Download prüft #48 im ersten echten Durchlauf.
+
+### 4. Größe des Ausschnitts und Zoomstufe
+
+Ausschnitt `-10,12,64,48` (West, Süd, Ost, Nord): Portugal bis Ostiran, Jemen bis zu den Alpen. Er umfasst alle Orte in `data/places.json` (derzeit Länge 12,5 bis 48,5, Breite 28,5 bis 41,9).
+
+| Bis Zoom | Alle Ebenen | `earth` + `water` | `earth` + `water` + `places` |
+|---|---|---|---|
+| 8 | 85,8 MB | 4,0 MB | 10,5 MB |
+| 9 | 244,0 MB | **17,1 MB** | 27,6 MB |
+| 10 | 584,0 MB | 44,5 MB | 81,7 MB |
+
+Etwa 70–80 % der vollständigen Kacheln entfallen auf `landuse`, das der Atlas-Stil nicht zeigt. `water` enthält Meere, Seen und Flüsse.
+
+**Entscheidung:**
+
+- **PMTiles**, weil Range-Anfragen funktionieren.
+- **Zoom bis 9**, nur `earth` und `water`, etwa 17 MB. MapLibre vergrößert die Kacheln über Zoom 9 hinaus. Zoom 10 passt mit 44,5 MB nicht neben App, Relief, Grenzen und Glyphen ins Kontingent.
+- **Moderne Orte aus `places`** nimmt #48 nur in kleiner Auswahl auf, wenn der Stil sie braucht. Die vollständige Ebene kostet bis Zoom 9 weitere 10,5 MB.
+- **Kontingent:** Alles in `dist/` zusammen muss unter 50 MB bleiben.
