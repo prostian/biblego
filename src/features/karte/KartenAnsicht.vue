@@ -25,5 +25,7 @@ onBeforeUnmount(() => removeMap?.());
 .karte {
   position: fixed;
   inset: 0;
+  /* MapLibre setzt 12px; in rem folgt die Namensnennung der Systemschrift (NFR-08). */
+  font: 0.75rem/1.6 var(--font-ui);
 }
 </style>
