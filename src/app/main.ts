@@ -1,4 +1,5 @@
 import { createApp } from "vue";
+import "../ui/gestaltung.css";
 import App from "./App.vue";
 import WebglHinweis from "./WebglHinweis.vue";
 
