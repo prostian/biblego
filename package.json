@@ -54,5 +54,10 @@
     "vite": "^8.4.2",
     "vitest": "^5.1.2",
     "vue-tsc": "^3.4.1"
+  },
+  "knip": {
+    "entry": [
+      "tests/e2e/karte-leistung.ts"
+    ]
   }
 }
