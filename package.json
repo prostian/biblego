@@ -12,8 +12,9 @@
   ],
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc && vite build && npm run build:data",
+    "build": "vue-tsc && npm run karten:laden && vite build && npm run build:data && node scripts/dist-groesse.ts",
     "build:data": "node scripts/build-data.ts",
+    "karten:laden": "node scripts/karten-laden.ts",
     "preview": "vite preview",
     "validate": "node scripts/validate.ts",
     "import:volltext": "node scripts/import-volltext.ts",
