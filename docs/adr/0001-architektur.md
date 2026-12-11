@@ -190,7 +190,7 @@ Etwa 70–80 % der vollständigen Kacheln entfallen auf `landuse`, das der Atlas
 **Entscheidung:**
 
 - **PMTiles**, weil Range-Anfragen funktionieren.
-- **Zoom bis 9**, nur `earth` und `water`, etwa 17 MB. MapLibre vergrößert die Kacheln über Zoom 9 hinaus. Zoom 10 passt mit 44,5 MB nicht neben App, Relief, Grenzen und Glyphen ins Kontingent.
+- **Zoom bis 9**, nur `earth` und `water`, etwa 17 MB. MapLibre vergrößert die Kacheln über Zoom 9 hinaus. Zoom 10 passt mit 44,5 MB nicht neben App, Relief, Grenzen und Schriften ins Kontingent.
 - **Moderne Orte aus `places`** nimmt #48 nur in kleiner Auswahl auf, wenn der Stil sie braucht. Die vollständige Ebene kostet bis Zoom 9 weitere 10,5 MB.
 - **Kontingent:** Alles in `dist/` zusammen muss unter 50 MB bleiben.
 
@@ -281,7 +281,7 @@ Zum Relief:
 - `src/map/karte.ts` legt die Karte an. `src/map/stil.ts` enthält den Stil: Farben aus den CSS-Variablen von `docs/design.md`, Namensnennung aus `data/sources.json`.
 - Kann der Browser keine WebGL2-Fläche anlegen, wirft MapLibre `GPUInitializationError`, und die App zeigt den WebGL-Hinweis (#82).
 - MapLibre 6 startet seinen Worker als Modul (`.mjs`). Die `.htaccess` liefert `.mjs` deshalb als `text/javascript` aus, sonst verweigert der Browser den Worker.
-- **Schrift ohne Glyphen-PBF:** MapLibre 6 kennt `font-faces` im Stil und zeichnet die Glyphen im Browser aus der WOFF2-Datei. Geprüft mit Literata 600 auf der Testseite des Leistungstests: Die Beschriftung erscheint in Literata, geladen wird nur `/schriften/literata-latin-600-normal.woff2`.
+- **Schrift ohne Glyphen-Dateien** (vom Stakeholder bestätigt, 2026-12-11): MapLibre 6 kennt `font-faces` im Stil und zeichnet die Glyphen im Browser aus der WOFF2-Datei. Geprüft mit Literata 600 auf der Testseite des Leistungstests: Die Beschriftung erscheint in Literata, geladen wird nur `/schriften/literata-latin-600-normal.woff2`.
 
 ### Leistung
 
