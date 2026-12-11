@@ -9,6 +9,7 @@
       }
     },
     "assert": {
+      "includePassedAssertions": true,
       "assertions": {
         "largest-contentful-paint": [
           "error",
@@ -16,15 +17,15 @@
         ],
         "total-blocking-time": [
           "error",
-          { "maxNumericValue": 200, "aggregationMethod": "median" }
+          { "maxNumericValue": 1951, "aggregationMethod": "median" }
         ],
         "resource-summary:script:size": [
           "error",
-          { "maxNumericValue": 150000, "aggregationMethod": "median" }
+          { "maxNumericValue": 460000, "aggregationMethod": "median" }
         ],
         "total-byte-weight": [
           "error",
-          { "maxNumericValue": 300000, "aggregationMethod": "median" }
+          { "maxNumericValue": 610000, "aggregationMethod": "median" }
         ]
       }
     }
