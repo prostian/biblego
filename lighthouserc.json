@@ -12,12 +12,12 @@
       "includePassedAssertions": true,
       "assertions": {
         "largest-contentful-paint": [
-          "error",
+          "warn",
           { "maxNumericValue": 2500, "aggregationMethod": "median" }
         ],
         "total-blocking-time": [
-          "error",
-          { "maxNumericValue": 1951, "aggregationMethod": "median" }
+          "warn",
+          { "maxNumericValue": 200, "aggregationMethod": "median" }
         ],
         "resource-summary:script:size": [
           "error",

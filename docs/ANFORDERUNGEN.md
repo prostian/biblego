@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Version** | **1.9 – Basis für die Umsetzung** |
-| **Datum** | 2026-12-11 |
+| **Version** | **1.10 – Basis für die Umsetzung** |
+| **Datum** | 2026-12-12 |
 | **Repository** | https://github.com/prostian/biblego |
 | **Stakeholder / Product Owner** | Markus |
 | **Status** | Fachlich vollständig. Änderungen ab hier nur über neue Issues; dieses Dokument wird dann nachgezogen. |
@@ -157,7 +157,7 @@ Kein griechischer oder hebräischer Originaltext und keine zusätzliche Wort-fü
 | NFR-09 | #57 | Wartbarkeit und **Clean Code**: Vue mit `<script setup>`, kein globaler Store, Feature-Module, Lint-Grenzen, `knip` | M0 |
 | NFR-07 | #49 | Lizenzen: kostenlos und rechtmäßig; Seite bleibt nicht-kommerziell | M0 |
 | NFR-06 | #45 | IONOS Deploy Now, Workflows und `.htaccess` aus bibleland; Staging = IONOS-Staging-Deployment des Branches `dev`; `main` erst zum Release | M0 |
-| NFR-01 | #40 | **Leichtgewichtig:** flüssig ab **Galaxy S10 / iPhone 11** und auf ca. 6 Jahre alten Laptops; LCP < 2,5 s, JS < 150 kB, ≥ 30 fps; in der CI mit CPU-Drosselung geprüft | M0 |
+| NFR-01 | #40 | **Leichtgewichtig:** flüssig ab **Galaxy S10 / iPhone 11** und auf ca. 6 Jahre alten Laptops; LCP < 2,5 s, JS < 150 kB ohne MapLibre, ≥ 30 fps; in der CI mit CPU-Drosselung geprüft: Script ≤ 460 kB und Gesamt ≤ 610 kB (je mit MapLibre) brechen den Build ab, LCP und TBT nur Warnung; jede Erhöhung nur mit Begründung im PR | M0 |
 | NFR-03 | #42 | Browser: aktuelle und vorherige Hauptversion, WebGL2 erforderlich | M0 |
 | DOC-01 | #46 | Abgrenzung in `docs/scope.md` | M0 |
 | S-02 | #64 | Spike: Kartenausschnitte offline speichern | M0 |
@@ -263,7 +263,8 @@ Siehe `docs/scope.md` (DOC-01, #46). Kurz: Suche, Link-Vorschau beim Teilen, Erz
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1–0.15 | 2026-12-08 | Erarbeitung in Abstimmungsrunden mit dem Stakeholder: Ziel, Zielgruppe, Kanon, Übersetzung, Datierung, Ortsvererbung, Overlay, Basiskarte, Lizenzen, Recht, Offline, Hosting, Nachfolge von bibleland, Datenmodell (PR #58), Architektur (ADR 0001, Vue 3) |
-| **1.9** | 2026-12-11 | FR-10: keine eigenen Glyphen-Dateien; MapLibre 6 zeichnet die Kartenbeschriftung selbst aus den Literata-Schriftdateien (#15) |
+| **1.10** | 2026-12-12 | NFR-01: Lighthouse-Grenzen mit Karte. MapLibre zählt nicht zum JS-Budget von 150 kB, daher Script ≤ 460 kB und Gesamt ≤ 610 kB (je Budget plus MapLibre) als harte Grenzen. LCP (2,5 s) und TBT (200 ms) in der CI nur als Warnung: Die GitHub-Rechner haben keine Grafikkarte, WebGL läuft dort in Software, und die Werte schwanken stark (TBT 1,6–4,2 s, LCP 0,75–2,75 s bei gleichem Stand). Start und Reaktion prüft die Abnahme auf den Geräten, INP misst #73. Jede spätere Erhöhung nur mit Begründung im PR (#15, #40) |
+| 1.9 | 2026-12-11 | FR-10: keine eigenen Glyphen-Dateien; MapLibre 6 zeichnet die Kartenbeschriftung selbst aus den Literata-Schriftdateien (#15) |
 | 1.8 | 2026-12-10 | FR-04 Ortsvererbung (#11) in M2 statt M1, wie im Issue bereits verschoben |
 | 1.7 | 2026-12-10 | Statt einer Stichprobe durch den Stakeholder prüft je Buch-PR ein unabhängiger zweiter Durchgang (eigener Agent ohne Kenntnis der Erstellung) alle Zusammenfassungen gegen die Wiedergaberegel; Befunde werden vor dem Merge behoben (FR-55, #59) |
 | 1.6 | 2026-12-09 | Verszählung: Stellenangaben folgen immer der Zählung des angezeigten Textes; die Elberfelder 1905 zählt englisch (`kjv` statt `masoretic` im Schema), Allioli/Arndt und die Zusätze zu Ester/Daniel nach der Vulgata (FR-40, #31) |
