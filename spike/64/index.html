@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spike #64: Karte offline</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #f8f1e1;
+        color: #2b2118;
+        font: 16px/1.3 Georgia, serif;
+      }
+      #karte {
+        position: absolute;
+        inset: 0 0 8rem 0;
+      }
+      #stand {
+        position: absolute;
+        inset: auto 0 0 0;
+        height: 8rem;
+        padding: 0.5rem 1rem;
+        box-sizing: border-box;
+      }
+      #stand p {
+        margin: 0 0 0.4rem;
+      }
+      button {
+        min-height: 44px;
+        font: inherit;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="karte"></div>
+    <div id="stand">
+      <p id="netz"></p>
+      <p id="speicher"></p>
+      <button id="leeren" type="button">Gespeicherte Kartenteile löschen</button>
+    </div>
+    <script type="module" src="./karte.ts"></script>
+  </body>
+</html>

@@ -27,6 +27,8 @@
     "knip": "knip"
   },
   "dependencies": {
+    "maplibre-gl": "^6.22.0",
+    "pmtiles": "^4.5.0",
     "vue": "^3.5.47"
   },
   "devDependencies": {
