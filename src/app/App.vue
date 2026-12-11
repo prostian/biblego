@@ -7,3 +7,9 @@ import { texts } from "../ui/texte";
     <h1>{{ texts.siteName }}</h1>
   </main>
 </template>
+
+<style scoped>
+main {
+  padding: 0 var(--space-4);
+}
+</style>

@@ -9,3 +9,9 @@ import { texts } from "../ui/texte";
     <p>{{ texts.webglHint.remedy }}</p>
   </main>
 </template>
+
+<style scoped>
+main {
+  padding: 0 var(--space-4);
+}
+</style>

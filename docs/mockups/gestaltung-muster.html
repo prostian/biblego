@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BibleGo – Gestaltungsmuster (#60)</title>
+    <!-- Aufruf über den Vite-Entwicklungsserver: npm run dev, dann
+         /docs/mockups/gestaltung-muster.html -->
+    <link rel="stylesheet" href="/src/ui/gestaltung.css" />
+    <style>
+      .map {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .water {
+        fill: var(--water);
+      }
+      .land {
+        fill: var(--paper);
+      }
+      .relief {
+        mix-blend-mode: multiply;
+        opacity: var(--relief-opacity);
+      }
+      .coast,
+      .lake {
+        stroke: var(--coast);
+        stroke-width: 1;
+        fill-rule: evenodd;
+      }
+      .coast {
+        fill: none;
+      }
+      .river {
+        fill: none;
+        stroke: var(--coast);
+        stroke-width: 1.5;
+        stroke-linejoin: round;
+      }
+      .red {
+        --unit: var(--unit-red);
+      }
+      .violet {
+        --unit: var(--unit-violet);
+      }
+      .ochre {
+        --unit: var(--unit-ochre);
+      }
+      .green {
+        --unit: var(--unit-green);
+      }
+      .area {
+        fill: color-mix(in srgb, var(--unit) var(--area-mix), var(--paper));
+      }
+      .area-border {
+        fill: none;
+        stroke: var(--unit);
+        stroke-width: 1.5;
+        stroke-dasharray: 6 3;
+      }
+      .unit {
+        fill: var(--unit);
+        font: 600 12px var(--font-serif);
+        letter-spacing: 0.16em;
+        text-anchor: middle;
+        paint-order: stroke;
+        stroke: color-mix(in srgb, var(--unit) var(--area-mix), var(--paper));
+        stroke-width: 3px;
+        stroke-linejoin: round;
+      }
+      .route {
+        fill: none;
+        stroke: var(--route);
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .route.reconstructed {
+        stroke-dasharray: 0.1 5;
+        stroke-width: 3;
+      }
+      .border-today {
+        fill: none;
+        stroke: var(--border-today);
+        stroke-width: 1;
+      }
+      .place,
+      .water-label,
+      .note {
+        paint-order: stroke;
+        stroke-width: 3px;
+        stroke-linejoin: round;
+      }
+      .place {
+        fill: var(--ink);
+        stroke: var(--paper);
+        font: var(--label-size) var(--font-serif);
+      }
+      .place.major {
+        font-weight: 600;
+        font-size: calc(var(--label-size) + 1px);
+      }
+      .water-label {
+        fill: var(--water-ink);
+        stroke: var(--water);
+        font: italic var(--label-size) var(--font-serif);
+      }
+      .water-label.sea {
+        font-size: calc(var(--label-size) + 2px);
+        letter-spacing: 0.12em;
+      }
+      .note {
+        fill: var(--ink-muted);
+        stroke: var(--paper);
+        font: 12px var(--font-ui);
+      }
+      .dot {
+        fill: var(--ink);
+        stroke: var(--paper);
+        stroke-width: 1.5;
+      }
+      .pin {
+        fill: var(--marker);
+        stroke: #fff;
+        stroke-width: 1.5;
+      }
+      .pin-symbol {
+        fill: #fff;
+      }
+      .badge,
+      .cluster {
+        fill: var(--cluster);
+        stroke: #fff;
+        stroke-width: 1.5;
+      }
+      .cluster {
+        stroke-width: 2;
+      }
+      .badge-count,
+      .cluster-count {
+        fill: #fff;
+        font: 700 12px var(--font-ui);
+        text-anchor: middle;
+      }
+      .cluster-count {
+        font-size: 13px;
+      }
+      main {
+        padding: var(--space-4);
+      }
+      h2 {
+        margin: 0 0 var(--space-2);
+        font-size: 22px;
+      }
+      h3 {
+        margin: var(--space-6) 0 var(--space-2);
+        font-size: 18px;
+      }
+      .verse {
+        margin: 0 0 var(--space-2);
+        font: 17px/1.5 var(--font-serif);
+      }
+      .ref {
+        margin: 0 0 var(--space-4);
+        color: var(--ink-muted);
+        font-size: 14px;
+      }
+      ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      li {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+        min-height: 36px;
+        font-size: 15px;
+      }
+      li svg {
+        flex: none;
+        width: 40px;
+        height: 36px;
+      }
+    </style>
+  </head>
+  <body>
+    <svg
+      class="map"
+      viewBox="0 0 360 497"
+      role="img"
+      aria-labelledby="map-title"
+    >
+      <title id="map-title">
+        Musterkarte: Galiläa, Samarien, Judäa und Dekapolis zur Zeit Jesu,
+        schematisch
+      </title>
+      <defs>
+        <clipPath id="land">
+          <path
+            d="M-51.4 533.7 L-51.4 446.3 L-24.7 407.5 L0 371.1 L16.5 339.6 L41.1 279 L51.4 249.9 L61.7 211 L69.9 169.8 L80.2 123.7 L84.3 89.8 L98.7 92.2 L107 67.9 L111.1 48.5 L113.1 26.7 L131.7 -17 L137.8 -36.4 L401.1 -36.4 L401.1 533.7 Z"
+          />
+        </clipPath>
+        <linearGradient id="heights">
+          <stop offset="0" stop-color="#000" />
+          <stop offset="0.2" stop-color="#444" />
+          <stop offset="0.32" stop-color="#fff" />
+          <stop offset="0.48" stop-color="#ddd" />
+          <stop offset="0.53" stop-color="#222" />
+          <stop offset="0.6" stop-color="#222" />
+          <stop offset="0.68" stop-color="#fff" />
+          <stop offset="1" stop-color="#bbb" />
+        </linearGradient>
+        <mask id="relief-mask">
+          <rect width="360" height="497" fill="url(#heights)" />
+        </mask>
+        <filter id="relief" x="0" y="0" width="100%" height="100%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.018 0.026"
+            numOctaves="5"
+            seed="11"
+          />
+          <feDiffuseLighting surfaceScale="5" lighting-color="#fff">
+            <feDistantLight azimuth="315" elevation="38" />
+          </feDiffuseLighting>
+        </filter>
+      </defs>
+      <rect class="water" width="360" height="497" />
+      <path
+        class="land"
+        d="M-51.4 533.7 L-51.4 446.3 L-24.7 407.5 L0 371.1 L16.5 339.6 L41.1 279 L51.4 249.9 L61.7 211 L69.9 169.8 L80.2 123.7 L84.3 89.8 L98.7 92.2 L107 67.9 L111.1 48.5 L113.1 26.7 L131.7 -17 L137.8 -36.4 L401.1 -36.4 L401.1 533.7 Z"
+      />
+      <g clip-path="url(#land)">
+        <path
+          class="area red"
+          d="M123.4 34 L185.1 19.4 L216 34 L220.1 70.3 L210.9 75.7 L201.6 80 L198.5 89.8 L202.6 99.5 L205.7 106.7 L209.8 118.9 L205.7 145.5 L154.3 150.4 L117.3 131 L115.2 77.6 Z"
+        />
+        <path
+          class="area violet"
+          d="M88.5 165 L154.3 155.2 L183.1 162.5 L201.6 218.3 L205.7 262 L201.6 288.7 L133.7 283.8 L92.6 271.7 L82.3 218.3 Z"
+        />
+        <path
+          class="area ochre"
+          d="M47.3 291.1 L92.6 271.7 L133.7 283.8 L201.6 288.7 L201.6 315.3 L205.7 339.6 L191.3 349.3 L183.1 388.1 L174.9 436.6 L174.9 497.3 L133.7 504.6 L82.3 485.1 L30.9 412.4 L16.5 339.6 L41.1 279 Z"
+        />
+        <path
+          class="area green"
+          d="M224.2 82.5 L226.3 97 L277.7 106.7 L339.4 140.7 L355.9 213.5 L294.2 247.4 L228.3 223.2 L207.8 181.9 L189.3 160.1 L205.7 145.5 L209.8 118.9 L220.1 114 Z"
+        />
+        <g class="relief" mask="url(#relief-mask)">
+          <rect width="360" height="497" filter="url(#relief)" />
+        </g>
+      </g>
+      <path
+        class="water lake"
+        d="M201.6 80 L198.5 89.8 L202.6 99.5 L205.7 106.7 L209.8 118.9 L220.1 114 L226.3 97 L224.2 82.5 L216 72.8 L210.9 75.7 Z"
+      />
+      <path
+        class="water lake"
+        d="M191.3 349.3 L211.9 346.9 L216 400.2 L207.8 448.8 L199.5 473 L195.4 509.4 L185.1 521.5 L174.9 497.3 L174.9 436.6 L183.1 388.1 Z"
+      />
+      <path
+        class="coast"
+        d="M-51.4 446.3 L-24.7 407.5 L0 371.1 L16.5 339.6 L41.1 279 L51.4 249.9 L61.7 211 L69.9 169.8 L80.2 123.7 L84.3 89.8 L98.7 92.2 L107 67.9 L111.1 48.5 L113.1 26.7 L131.7 -17 L137.8 -36.4"
+      />
+      <path class="river" d="M218.1 -36.4 L216 0 L220.1 36.4 L222.2 67.9" />
+      <path
+        class="river"
+        d="M209.8 118.9 L207.8 145.5 L205.7 181.9 L201.6 218.3 L205.7 254.7 L205.7 291.1 L201.6 315.3 L205.7 339.6 L201.6 348.1"
+      />
+      <g>
+        <path
+          class="area-border red"
+          d="M123.4 34 L185.1 19.4 L216 34 L220.1 70.3 L210.9 75.7 L201.6 80 L198.5 89.8 L202.6 99.5 L205.7 106.7 L209.8 118.9 L205.7 145.5 L154.3 150.4 L117.3 131 L115.2 77.6 Z"
+        />
+        <path
+          class="area-border violet"
+          d="M88.5 165 L154.3 155.2 L183.1 162.5 L201.6 218.3 L205.7 262 L201.6 288.7 L133.7 283.8 L92.6 271.7 L82.3 218.3 Z"
+        />
+        <path
+          class="area-border ochre"
+          d="M47.3 291.1 L92.6 271.7 L133.7 283.8 L201.6 288.7 L201.6 315.3 L205.7 339.6 L191.3 349.3 L183.1 388.1 L174.9 436.6 L174.9 497.3 L133.7 504.6 L82.3 485.1 L30.9 412.4 L16.5 339.6 L41.1 279 Z"
+        />
+        <path
+          class="area-border green"
+          d="M224.2 82.5 L226.3 97 L277.7 106.7 L339.4 140.7 L355.9 213.5 L294.2 247.4 L228.3 223.2 L207.8 181.9 L189.3 160.1 L205.7 145.5 L209.8 118.9 L220.1 114 Z"
+        />
+      </g>
+      <path
+        class="route"
+        d="M209.8 118.9 L224.2 157.7 L226.3 242.6 L220.1 303.2 L205.7 320.2 L183.9 322.1 L140.7 345.2"
+      />
+      <g>
+        <text class="unit red" x="160.5" y="55.8">GALILÄA</text>
+        <text class="unit violet" x="133.7" y="191.6">SAMARIEN</text>
+        <text class="unit ochre" x="92.6" y="412.4">JUDÄA</text>
+        <text class="unit green" x="292.1" y="181.9">DEKAPOLIS</text>
+      </g>
+      <text
+        class="water-label sea"
+        transform="translate(26.7 140.7) rotate(-80)"
+      >
+        Mittelmeer
+      </text>
+      <text class="water-label" x="233.9" y="88.4">See</text>
+      <text class="water-label" x="233.9" y="103.4">Genezareth</text>
+      <text
+        class="water-label"
+        transform="translate(213.9 271.7) rotate(-86)"
+        text-anchor="middle"
+      >
+        Jordan
+      </text>
+      <text
+        class="water-label"
+        transform="translate(199.4 416.5) rotate(-80)"
+        text-anchor="middle"
+      >
+        Totes Meer
+      </text>
+      <g>
+        <g transform="translate(153.8 120.8)">
+          <path
+            class="pin"
+            d="M0 0C-2 -6 -10 -11 -10 -18A10 10 0 1 1 10 -18C10 -11 2 -6 0 0Z"
+          />
+          <circle class="pin-symbol" cy="-18" r="4" />
+          <circle class="badge" cx="10" cy="-27" r="9" />
+          <text class="badge-count" x="10" y="-22.8">3</text>
+        </g>
+        <text class="place" x="141.8" y="111.3" text-anchor="end">
+          Nazareth
+        </text>
+        <g transform="translate(70.3 169.8)">
+          <path
+            class="pin"
+            d="M0 0C-2 -6 -10 -11 -10 -18A10 10 0 1 1 10 -18C10 -11 2 -6 0 0Z"
+          />
+          <circle class="pin-symbol" cy="-18" r="4" />
+          <circle class="badge" cx="10" cy="-27" r="9" />
+          <text class="badge-count" x="10" y="-22.8">3</text>
+        </g>
+        <text class="place" x="80.3" y="162.3" text-anchor="start">
+          Cäsarea am Meer
+        </text>
+        <circle class="dot" cx="132.7" cy="224.1" r="3.2" />
+        <text class="place" x="125.7" y="228.6" text-anchor="end">Samaria</text>
+        <g transform="translate(150.6 239.3)">
+          <path
+            class="pin"
+            d="M0 0C-2 -6 -10 -11 -10 -18A10 10 0 1 1 10 -18C10 -11 2 -6 0 0Z"
+          />
+          <circle class="pin-symbol" cy="-18" r="4" />
+          <circle class="badge" cx="10" cy="-27" r="9" />
+          <text class="badge-count" x="10" y="-22.8">6</text>
+        </g>
+        <text class="place" x="160.6" y="231.8" text-anchor="start">
+          Sichem
+        </text>
+        <g transform="translate(41.8 277.9)">
+          <path
+            class="pin"
+            d="M0 0C-2 -6 -10 -11 -10 -18A10 10 0 1 1 10 -18C10 -11 2 -6 0 0Z"
+          />
+          <circle class="pin-symbol" cy="-18" r="4" />
+        </g>
+        <text class="place" x="51.8" y="270.4" text-anchor="start">Joppe</text>
+        <g transform="translate(184 322.2)">
+          <path
+            class="pin"
+            d="M0 0C-2 -6 -10 -11 -10 -18A10 10 0 1 1 10 -18C10 -11 2 -6 0 0Z"
+          />
+          <circle class="pin-symbol" cy="-18" r="4" />
+          <circle class="badge" cx="10" cy="-27" r="9" />
+          <text class="badge-count" x="10" y="-22.8">5</text>
+        </g>
+        <text class="place" x="194" y="314.7" text-anchor="start">Jericho</text>
+        <circle class="dot major" cx="140.7" cy="345.3" r="4.5" />
+        <text class="place major" x="122.7" y="347.8" text-anchor="end">
+          Jerusalem
+        </text>
+        <circle class="dot" cx="135.3" cy="362.8" r="3.2" />
+        <text class="place" x="123.3" y="379.3" text-anchor="end">
+          Bethlehem
+        </text>
+        <g transform="translate(213.9 92.4)">
+          <path
+            class="pin"
+            d="M0 0C-2 -6 -10 -11 -10 -18A10 10 0 1 1 10 -18C10 -11 2 -6 0 0Z"
+          />
+          <circle class="pin-symbol" cy="-18" r="4" />
+          <circle class="badge" cx="10" cy="-27" r="9" />
+          <text class="badge-count" x="10" y="-22.8">6</text>
+        </g>
+        <circle class="cluster" cx="138" cy="353.9" r="15" />
+        <text class="cluster-count" x="138" y="358.4">85</text>
+      </g>
+      <text class="note" x="354" y="489" text-anchor="end">
+        Muster · Lage, Grenzen und Relief schematisch
+      </text>
+    </svg>
+    <main>
+      <h2>Die Bergpredigt</h2>
+      <p class="verse">
+        „Glückselig die Armen im Geiste, denn ihrer ist das Reich der Himmel.“
+      </p>
+      <p class="ref">Matthäus 5,3<br />Die ganze Erzählung: Matthäus 5–7</p>
+      <button type="button">Alle 6 Ereignisse am See Genezareth</button>
+      <h3>Legende</h3>
+      <ul>
+        <li>
+          <svg viewBox="0 0 40 36" aria-hidden="true">
+            <g transform="translate(20 33)">
+              <path
+                class="pin"
+                d="M0 0C-2 -6 -10 -11 -10 -18A10 10 0 1 1 10 -18C10 -11 2 -6 0 0Z"
+              />
+              <circle class="pin-symbol" cy="-18" r="4" />
+            </g></svg
+          >Ereignis
+        </li>
+        <li>
+          <svg viewBox="0 0 40 36" aria-hidden="true">
+            <g transform="translate(17 33)">
+              <path
+                class="pin"
+                d="M0 0C-2 -6 -10 -11 -10 -18A10 10 0 1 1 10 -18C10 -11 2 -6 0 0Z"
+              />
+              <circle class="pin-symbol" cy="-18" r="4" />
+              <circle class="badge" cx="10" cy="-27" r="9" />
+              <text class="badge-count" x="10" y="-22.8">4</text>
+            </g></svg
+          >Mehrere Ereignisse an einem Ort
+        </li>
+        <li>
+          <svg viewBox="0 0 40 36" aria-hidden="true">
+            <circle class="cluster" cx="20" cy="18" r="13" />
+            <text class="cluster-count" x="20" y="22.5">12</text></svg
+          >Gruppe naher Orte
+        </li>
+        <li>
+          <svg viewBox="0 0 40 36" aria-hidden="true">
+            <circle class="dot" cx="20" cy="18" r="3.2" /></svg
+          >Ort
+        </li>
+        <li>
+          <svg viewBox="0 0 40 36" aria-hidden="true">
+            <path class="route" d="M4 18 H36" /></svg
+          >Route
+        </li>
+        <li>
+          <svg viewBox="0 0 40 36" aria-hidden="true">
+            <path class="route reconstructed" d="M4 18 H36" /></svg
+          >Route, Verlauf rekonstruiert
+        </li>
+        <li>
+          <svg viewBox="0 0 40 36" aria-hidden="true">
+            <rect class="area red" x="4" y="8" width="32" height="20" />
+            <rect
+              class="area-border red"
+              x="4"
+              y="8"
+              width="32"
+              height="20"
+            /></svg
+          >Historische Einheit
+        </li>
+        <li>
+          <svg viewBox="0 0 40 36" aria-hidden="true">
+            <path class="border-today" d="M4 18 H36" /></svg
+          >Heutige Staatsgrenze
+        </li>
+      </ul>
+    </main>
+  </body>
+</html>

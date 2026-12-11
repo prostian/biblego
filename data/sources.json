@@ -40,5 +40,16 @@
     "attribution": "",
     "version": "Commit 3cc120b (Branch dev)",
     "note": "Startbestand für Ereignisse, Orte, Reisen und Personen (FR-54, #56). Von Claude Code erzeugt, Herkunft nicht dokumentiert; gilt als Eigenerstellung, ungeprüft. Koordinaten und Datierungen daraus nur mit Beleg übernommen."
+  },
+  {
+    "id": "literata",
+    "title": "Literata (Schrift)",
+    "url": "https://github.com/googlefonts/literata",
+    "license": "OFL-1.1",
+    "commercial_use": true,
+    "attribution": "Schrift Literata, Copyright 2017 The Literata Project Authors, SIL Open Font License 1.1",
+    "version": "3.103, über Fontsource 5.3.1",
+    "retrieved": "2026-12-11",
+    "note": "Gewählt in #60. Lateinischer Teilsatz von Fontsource (latin), Schnitte 400, 400 kursiv und 600; Lizenztext in public/schriften/literata-OFL.txt. Ohne reservierten Schriftnamen."
   }
 ]
