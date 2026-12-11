@@ -1,0 +1,58 @@
+# Übernommen aus bibleland (Commit 3cc120b), angepasst für BibleGo (#45).
+
+# Einzelseiten-Anwendung: Alle unbekannten Pfade gehen an die index.html.
+# BibleGo nutzt echte URLs (/ereignis/<id>, /ort/<id>, /buch/<id>). Die gibt es
+# nicht als Dateien, das Routing passiert im Browser. Ohne diese Regel antwortet
+# der Server beim Neuladen und bei jedem geteilten Link mit 404.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Vorhandene Dateien und Verzeichnisse unverändert ausliefern,
+  # sonst gingen auch /assets/*.js und /data/*.json an die App.
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # HTTPS merken: Nach dem ersten Besuch schaltet der Browser selbst auf HTTPS,
+  # bevor er etwas unverschlüsselt sendet. Ohne includeSubDomains und preload,
+  # damit es nur für diesen Host gilt und sich zurücknehmen lässt.
+  Header always set Strict-Transport-Security "max-age=31536000"
+
+  # Keine geratenen Inhaltstypen, keine Einbettung in fremde Seiten,
+  # keine vollständige Adresse an fremde Server.
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # Dateien mit Hash im Namen ändern sich bei jedem Build und dürfen ein Jahr
+  # im Cache bleiben. HTML und Daten nie, sonst zeigt der Browser nach einem
+  # Deploy den alten Stand.
+  <FilesMatch "\.(js|css|woff2|png|svg|jpg|webp)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(html|json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+# Nur die Produktionsadresse gehört in Suchmaschinen.
+# Die Staging-Adresse von dev und die Adressen, die Deploy Now für andere
+# Branches vergibt, bekommen noindex. Die Bedingung ist bewusst herum: Nur der
+# exakte Host biblego.info ist indexierbar, so kann keine neue Adresse
+# übersehen werden. Die Module sind geschachtelt: Fehlt mod_setenvif, wird gar
+# nichts gesetzt, statt auch die Produktion aus dem Index zu nehmen.
+<IfModule mod_setenvif.c>
+  <IfModule mod_headers.c>
+    SetEnvIf Host "^biblego\.info$" IS_PROD
+    Header always set X-Robots-Tag "noindex, nofollow" env=!IS_PROD
+  </IfModule>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
