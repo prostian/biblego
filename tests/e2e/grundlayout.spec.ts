@@ -145,10 +145,11 @@ test("Karte bleibt bei halb geöffnetem Sheet sichtbar und bedienbar", async ({
   await grip(page).click();
   await page.waitForLoadState("networkidle");
   const { height } = page.viewportSize()!;
+  // Half open (55 % content, #18), the sheet leaves almost a third to the map.
   await expect
     .poll(async () => (await box(page, "[data-stage]")).y)
-    .toBeGreaterThan(height * 0.4);
-  const mapArea = { x: 0, y: 0, width: 200, height: height * 0.35 };
+    .toBeGreaterThan(height * 0.25);
+  const mapArea = { x: 0, y: 0, width: 200, height: height * 0.25 };
   expect(await elementAt(page, 100, height * 0.2)).toBe("CANVAS");
   const before = await page.screenshot({ clip: mapArea });
   // Sideways: in portrait the map already shows its full height (maxBounds).

@@ -47,9 +47,10 @@ function endDrag() {
   dragHeight.value = undefined;
 }
 
+// Halfway between the heights of the stages: 0, 55 % and about 85 %.
 function nearestStage(shareOfScreen: number): Stage {
-  if (shareOfScreen < 0.2) return "griff";
-  return shareOfScreen < 0.6 ? "halb" : "voll";
+  if (shareOfScreen < 0.25) return "griff";
+  return shareOfScreen < 0.7 ? "halb" : "voll";
 }
 
 defineExpose({
@@ -154,8 +155,10 @@ defineExpose({
   content-visibility: hidden;
 }
 
+/* 55 %: So passen Titel, Schlüsselvers und Erzählspanne jedes Ereignisses
+   bei 360 × 640 ohne Scrollen hinein (#18). */
 [data-stage="halb"] .inhalt {
-  height: 40dvh;
+  height: 55dvh;
 }
 
 /* Die Höchsthöhe des Sheets begrenzt den Inhalt. */
