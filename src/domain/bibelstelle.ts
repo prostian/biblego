@@ -32,3 +32,12 @@ export function startsIn(ref: BibleRef, range: BibleRef): boolean {
 export function liesIn(ref: BibleRef, range: BibleRef): boolean {
   return startsIn(ref, range) && end(ref) <= end(range);
 }
+
+/** Stellenangabe wie in der Elberfelder Bibel, z. B. „1. Mose 37,12–36“. */
+export function formatRef(ref: BibleRef, bookName: string): string {
+  const start = ref.verse_from
+    ? `${ref.chapter},${ref.verse_from}`
+    : ref.chapter;
+  const end = [ref.chapter_to, ref.verse_to].filter(Boolean).join(",");
+  return end ? `${bookName} ${start}–${end}` : `${bookName} ${start}`;
+}

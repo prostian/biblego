@@ -30,5 +30,8 @@ export type Category = keyof typeof categorySymbols;
 export const pinPath =
   "M0 0C-2 -6 -10 -11 -10 -18A10 10 0 1 1 10 -18C10 -11 2 -6 0 0Z";
 
-/** Setzt ein Symbol 14,4 px groß in den Kopf des Tropfens. */
-export const symbolInPin = "translate(-7.2 -25.2) scale(0.6)";
+/** Lage des Symbols: 14,4 px groß im Kopf des Tropfens, linke obere Ecke bei x, y. */
+export const symbolPlacement = { x: -7.2, y: -25.2, scale: 0.6 };
+
+const { x, y, scale } = symbolPlacement;
+export const symbolInPin = `translate(${x} ${y}) scale(${scale})`;
