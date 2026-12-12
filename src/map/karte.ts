@@ -16,8 +16,12 @@ export function createMap(container: HTMLElement, title: string): () => void {
   const map = new maplibregl.Map({
     container,
     style: createStyle(getComputedStyle(container)),
-    center: [35.2, 31.8],
-    zoom: 4,
+    // Start view (FR-11): Mediterranean to Mesopotamia. On a phone in portrait
+    // maxBounds limits the zoom, so the Levant stays in the middle (#16).
+    bounds: [
+      [22, 28],
+      [48, 40],
+    ],
     // Extent of the map files (scripts/karten.sh); beyond it the map would be empty.
     maxBounds: [
       [-10, 12],
