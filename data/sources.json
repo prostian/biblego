@@ -91,6 +91,6 @@
     "attribution": "Grenzen: © EuroGeographics bezüglich der Verwaltungsgrenzen, © UN-FAO, © Turkstat. Quelle: Europäische Kommission – Eurostat/GISCO",
     "version": "Countries 2024, Stand 2026-09-25: CNTR_BN_03M_2024_4326_INLAND und CNTR_LB_2024_4326",
     "retrieved": "2026-12-11",
-    "note": "Heutige Staatsgrenzen ohne Küsten und deutsche Ländernamen (FR-17), erzeugt mit scripts/karten.sh (ogr2ogr), angezeigt ab #48. Nutzung nur nicht-kommerziell und nur generalisiert (1:1 Mio. oder gröber)."
+    "note": "Heutige Staatsgrenzen ohne Küsten und deutsche Ländernamen (FR-17), erzeugt mit scripts/karten.sh (ogr2ogr), angezeigt ab #48. Abweichende Namen korrigiert die Tabelle im Skript nach dem Länderverzeichnis des Auswärtigen Amts (#48). Nutzung nur nicht-kommerziell und nur generalisiert (1:1 Mio. oder gröber)."
   }
 ]

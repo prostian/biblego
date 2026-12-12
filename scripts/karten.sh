@@ -9,6 +9,7 @@
 #   pmtiles   – protomaps/go-pmtiles
 #   tile-join – felt/tippecanoe, weil pmtiles keine Ebenen filtern kann (#15)
 #   GDAL      – gdal_translate, gdaladdo, ogr2ogr
+#   jq        – Korrektur der Ländernamen
 # Quellen und Lizenzen: data/sources.json.
 set -euo pipefail
 
@@ -50,9 +51,15 @@ laden "$gisco/CNTR_LB_2024_4326.geojson" "$arbeit/laender.geojson" \
   bc1a0f0964d3e4e7815e78ce052b50ed79c5e19b6ceb4e8cebadda18f6aacf61
 ogr2ogr -clipsrc "$west" "$south" "$east" "$north" -lco COORDINATE_PRECISION=4 \
   "$ziel/grenzen-$stand.geojson" "$arbeit/grenzen.geojson"
+# Wo GISCO vom amtlichen Namen abweicht: CNTR_ID → Name nach dem Länderverzeichnis
+# des Auswärtigen Amts, Stand 28.07.2026 (www.auswaertiges-amt.de/terminologie)
+korrektur='{"AE": "Vereinigte Arabische Emirate"}'
+jq --argjson korrektur "$korrektur" \
+  '.features[].properties |= (.NAME_GERM = ($korrektur[.CNTR_ID] // .NAME_GERM))' \
+  "$arbeit/laender.geojson" > "$arbeit/laender-de.geojson"
 # Nur der deutsche Name, nie der lokale (FR-17)
 ogr2ogr -spat "$west" "$south" "$east" "$north" -select CNTR_ID,NAME_GERM \
-  "$ziel/laender-$stand.geojson" "$arbeit/laender.geojson"
+  "$ziel/laender-$stand.geojson" "$arbeit/laender-de.geojson"
 
 rm -r "$arbeit"
 (cd "$ziel" && sha256sum -- * && ls -l)
