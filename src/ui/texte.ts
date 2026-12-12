@@ -1,6 +1,8 @@
 /** Alle UI-Texte (NFR-05). Vorerst nur Deutsch; Templates enthalten keinen festen Text. */
 export const texts = {
   mapTitle: "Karte",
+  legend: "Legende",
+  sheet: { grow: "Bereich vergrößern", shrink: "Bereich verkleinern" },
   webglHint: {
     title: "BibleGo kann hier nicht starten",
     cause:

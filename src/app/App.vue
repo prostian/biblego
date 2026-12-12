@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { KartenAnsicht } from "../features/karte";
+import BottomSheet from "../ui/BottomSheet.vue";
+import KategorieLegende from "../ui/KategorieLegende.vue";
+import { texts } from "../ui/texte";
 import WebglHinweis from "./WebglHinweis.vue";
 
 // Only checks that WebGL2 exists: creating a context here would block the main
@@ -10,5 +13,11 @@ const mapFailed = ref(!("WebGL2RenderingContext" in window));
 
 <template>
   <WebglHinweis v-if="mapFailed" />
-  <KartenAnsicht v-else @failed="mapFailed = true" />
+  <template v-else>
+    <KartenAnsicht @failed="mapFailed = true" />
+    <BottomSheet>
+      <h2>{{ texts.legend }}</h2>
+      <KategorieLegende />
+    </BottomSheet>
+  </template>
 </template>
