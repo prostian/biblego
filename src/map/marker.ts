@@ -1,6 +1,7 @@
 import {
   type ExpressionSpecification,
   type GeoJSONSource,
+  type GeoJSONSourceSpecification,
   LngLatBounds,
   type Map as MapLibreMap,
   type MapMouseEvent,
@@ -33,6 +34,8 @@ export interface MarkerOptions {
 }
 
 const LAYER = "marker";
+// The chosen place on its own, above all groups: in a group it would not show (#18).
+const CHOSEN = "auswahl";
 // Half the touch target of 44 px (NFR-08): a tap next to a marker still hits it.
 const REACH = 22;
 
@@ -73,7 +76,7 @@ function markerAt(map: MapLibreMap, point: Point) {
   ];
   // A marker right under the finger wins over one that is merely near.
   return [point, near].flatMap((area) =>
-    map.queryRenderedFeatures(area, { layers: [LAYER] }),
+    map.queryRenderedFeatures(area, { layers: [CHOSEN, LAYER] }),
   )[0];
 }
 
@@ -111,6 +114,22 @@ function select(
   void showGroup(map, cluster_id, options.coveredBottom());
 }
 
+function points(places: PlaceMarker[]): GeoJSONSourceSpecification["data"] {
+  return {
+    type: "FeatureCollection",
+    features: places.map(({ lon, lat, ...properties }) => ({
+      type: "Feature",
+      properties,
+      geometry: { type: "Point", coordinates: [lon, lat] },
+    })),
+  };
+}
+
+/** Zeigt den gewählten Ort als eigenen Marker über allen Gruppen, ohne Ort keinen. */
+export function showChosen(map: MapLibreMap, place?: PlaceMarker) {
+  map.getSource<GeoJSONSource>(CHOSEN)?.setData(points(place ? [place] : []));
+}
+
 /** Marker und Gruppen naher Orte (FR-12): Gruppe antippen zoomt, Ort antippen wählt ihn. */
 export function addMarkers(
   map: MapLibreMap,
@@ -120,14 +139,7 @@ export function addMarkers(
   map.setMissingStyleImageResolver((id) => addImage(map, id, options.images));
   map.addSource(LAYER, {
     type: "geojson",
-    data: {
-      type: "FeatureCollection",
-      features: places.map(({ lon, lat, ...properties }) => ({
-        type: "Feature",
-        properties,
-        geometry: { type: "Point", coordinates: [lon, lat] },
-      })),
-    },
+    data: points(places),
     cluster: true,
     // Groups form on whole zoom levels, so on screen the radius grows up to twice
     // this between two levels. 25 px keeps Babylon, Egypt and Sinai apart from
@@ -137,5 +149,7 @@ export function addMarkers(
     clusterProperties: { count: ["+", ["get", "count"]] },
   });
   map.addLayer(markerLayer);
+  map.addSource(CHOSEN, { type: "geojson", data: points([]) });
+  map.addLayer({ ...markerLayer, id: CHOSEN, source: CHOSEN });
   map.on("click", (event) => select(map, event, options));
 }

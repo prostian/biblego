@@ -1,4 +1,4 @@
-import type { BasePackage, Place } from "../../data/grundpaket";
+import type { BasePackage, EventSummary, Place } from "../../data/grundpaket";
 import type { PlaceMarker } from "../../map/marker";
 
 const spot = ({ lon, lat }: Place) => `${lon},${lat}`;
@@ -7,6 +7,15 @@ const spot = ({ lon, lat }: Place) => `${lon},${lat}`;
 export function placesAt(id: string, places: Place[]): Place[] {
   const place = places.find((candidate) => candidate.id === id);
   return place ? places.filter((other) => spot(other) === spot(place)) : [];
+}
+
+/** Ereignisse an der Stelle des Orts `id`, in der Reihenfolge des Grundpakets */
+export function eventsAt(
+  id: string,
+  { places, events }: Pick<BasePackage, "places" | "events">,
+): EventSummary[] {
+  const ids = placesAt(id, places).map((place) => place.id);
+  return events.filter(({ place }) => ids.includes(place));
 }
 
 /**
@@ -24,7 +33,7 @@ export function placeMarkers({
     const ids = placesAt(id, places).map((place) => place.id);
     if (seen.has(ids[0])) return [];
     seen.add(ids[0]);
-    const here = events.filter(({ place }) => ids.includes(place));
+    const here = eventsAt(id, { places, events });
     if (here.length === 0) return [];
     const categories = new Set(here.map(({ category }) => category));
     const symbol = categories.size === 1 ? here[0].category : "gemischt";

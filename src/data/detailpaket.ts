@@ -14,3 +14,16 @@ export interface EventDetail {
   /** Belege als Text (FR-05) */
   sources: { place: string[]; date: string[] };
 }
+
+const requests = new Map<string, Promise<DetailPackage>>();
+
+/** Lädt das Detailpaket eines Buchs einmal, erst wenn ein Ereignis daraus geöffnet wird. */
+export function loadDetails(book: string): Promise<DetailPackage> {
+  if (!requests.has(book)) {
+    requests.set(
+      book,
+      fetch(`/data/buch/${book}.json`).then((response) => response.json()),
+    );
+  }
+  return requests.get(book)!;
+}

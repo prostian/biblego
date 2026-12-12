@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, useTemplateRef } from "vue";
+import { nextTick, ref, useTemplateRef } from "vue";
 import { texts } from "./texte";
 
 /** Only the header, about half the screen, full height (FR-11). */
@@ -54,9 +54,15 @@ function nearestStage(shareOfScreen: number): Stage {
 }
 
 defineExpose({
-  /** Opens at least to half height, e.g. for the list of a place (FR-12). */
-  open() {
+  /**
+   * Opens at least to half height, e.g. for the list of a place (FR-12).
+   * Resolves once the sheet has its new height, so the map can pan to fit (FR-13).
+   */
+  async open() {
     if (stage.value === "griff") stage.value = "halb";
+    await nextTick();
+    const growing = body.value!.getAnimations().map(({ finished }) => finished);
+    await Promise.allSettled(growing);
   },
 });
 </script>

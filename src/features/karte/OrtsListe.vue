@@ -1,32 +1,45 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, useTemplateRef } from "vue";
-import { type BasePackage, loadBasePackage } from "../../data/grundpaket";
+import { computed, nextTick, onMounted, ref, useTemplateRef } from "vue";
+import {
+  type BasePackage,
+  type EventSummary,
+  loadBasePackage,
+} from "../../data/grundpaket";
 import KategorieMarker from "../../ui/KategorieMarker.vue";
 import type { Category } from "../../ui/symbole";
 import { texts } from "../../ui/texte";
 import { groupByBook } from "./listengruppen";
-import { placesAt } from "./ortsmarker";
+import { eventsAt, placesAt } from "./ortsmarker";
 
 /** Auswahlliste eines Orts mit mehreren Ereignissen (FR-12), chronologisch. */
-const props = defineProps<{ placeId: string }>();
-const emit = defineEmits<{ close: [] }>();
+const props = defineProps<{
+  placeId: string;
+  /** Event opened from this list before; the list returns to it (FR-13). */
+  selected?: string;
+}>();
+const emit = defineEmits<{ close: []; select: [event: EventSummary] }>();
 
 const data = ref<BasePackage>();
-void loadBasePackage().then((loaded) => (data.value = loaded));
-
 // Places with the same coordinates share one marker and so one list.
 const places = computed(() =>
   placesAt(props.placeId, data.value?.places ?? []),
 );
-const events = computed(() => {
-  const ids = places.value.map(({ id }) => id);
-  return data.value?.events.filter(({ place }) => ids.includes(place)) ?? [];
-});
+const events = computed(() =>
+  data.value ? eventsAt(props.placeId, data.value) : [],
+);
 const groups = computed(() => groupByBook(events.value));
 
 const root = useTemplateRef<HTMLElement>("root");
-// A new place starts at the top of its list, not where the last one was left.
-onMounted(() => root.value?.scrollIntoView());
+const entryId = (id: string) => `eintrag-${id}`;
+// A new place starts at the top of its list, not where the last one was left;
+// back from an event, the list shows that event's entry.
+onMounted(async () => {
+  data.value = await loadBasePackage();
+  await nextTick();
+  const entry = document.getElementById(entryId(props.selected ?? ""));
+  if (entry) entry.scrollIntoView({ block: "center" });
+  else root.value?.scrollIntoView();
+});
 
 const jumpTo = (index: number) =>
   document.getElementById(`gruppe-${index}`)?.scrollIntoView();
@@ -69,11 +82,17 @@ const jumpTo = (index: number) =>
       </h3>
       <ul>
         <li v-for="event in group.events" :key="event.id">
-          <KategorieMarker :category="event.category as Category" />
-          <div>
-            <span class="titel">{{ event.title }}</span>
-            <span class="angabe">{{ event.ref }} · {{ event.time }}</span>
-          </div>
+          <button
+            :id="entryId(event.id)"
+            type="button"
+            @click="emit('select', event)"
+          >
+            <KategorieMarker :category="event.category as Category" />
+            <span>
+              <span class="titel">{{ event.title }}</span>
+              <span class="angabe">{{ event.ref }} · {{ event.time }}</span>
+            </span>
+          </button>
         </li>
       </ul>
     </section>
@@ -135,11 +154,15 @@ ul {
   padding: 0;
   list-style: none;
 }
-li {
+li button {
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  padding-block: var(--space-2);
+  width: 100%;
+  padding: var(--space-2) 0;
+  border: 0;
+  background: none;
+  text-align: start;
 }
 .titel,
 .angabe {
