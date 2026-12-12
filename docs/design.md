@@ -2,7 +2,7 @@
 
 Stil: **klassischer Bibelatlas**, kein dunkler Modus (NFR-10). **Lesbarkeit geht vor Anmutung:** Text ≥ 4,5 : 1, Grafik ≥ 3 : 1 (WCAG 2.2 AA, NFR-02). Atlas-Schmuck nur, wenn er am Handy keinen Platz kostet.
 
-- **Abnahme:** Der Stakeholder hat am 11.12.2026 die Referenz-Screenshots am Muster abgenommen (#60): Variante A (Literata, kein Gradnetz, dezente Schummerung) mit dem wärmeren Papierton aus Variante B. Die Abnahme auf der echten Karte folgt mit #48.
+- **Abnahme:** Der Stakeholder hat am 11.12.2026 die Referenz-Screenshots am Muster abgenommen (#60): Variante A (Literata, kein Gradnetz, dezente Schummerung) mit dem wärmeren Papierton aus Variante B. Auf der echten Karte hat er die Referenz-Screenshots am 12.12.2026 abgenommen (#48).
 - **Referenz-Screenshot (360 px):** [ganze Seite](https://raw.githubusercontent.com/prostian/biblego/screenshots/60/muster-final.png), [erster Bildschirm 360 × 640 px](https://raw.githubusercontent.com/prostian/biblego/screenshots/60/muster-final-360x640.png)
 - **Werte:** `src/ui/gestaltung.css` (CSS-Variablen), eingebunden in `src/app/main.ts`. Oberflächen nutzen nur diese Variablen, keine eigenen Farbwerte.
 - **Muster:** `docs/mockups/gestaltung-muster.html`, aufrufbar mit `npm run dev` unter `/docs/mockups/gestaltung-muster.html`. Die Musterkarte ist ein statisches SVG; Lage, Grenzen und Relief sind schematisch.
@@ -126,7 +126,7 @@ Kein Gradnetz.
 - **Gewässer** in Literata kursiv, `--water-ink`: Meere 15 px gesperrt, Buchten, Seen und Flüsse 13 px. Halo Wasser, bei Flüssen Halo Papier.
 - **Heutige Länder** dezent in `--ink-muted` mit Halo Papier.
 - **Vorrang:** Die Namen des Overlays liegen über der Basiskarte. Bei Kollision weichen die heutigen Ländernamen (FR-32).
-- **Datenstand:** Flüsse und Namen von Seen liefert die Basiskarte erst ab Zoom 9, Namen von Meeren je nach Zoomstufe als Teilmeer („Levantisches Meer“).
+- **Datenstand:** Flüsse und Namen von Seen liefert die Basiskarte erst ab Zoom 9, Namen von Meeren je nach Zoomstufe als Teilmeer („Levantisches Meer“). Eigene Gewässer- und Flussnamen regelt #103.
 
 ## Relief
 
