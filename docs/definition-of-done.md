@@ -7,6 +7,7 @@ Gilt für jeden Pull Request. Dieses Dokument ist maßgeblich. Die Checkliste st
 - [ ] Issue verlinkt (`Closes #<nr>`), Akzeptanzkriterien erfüllt und belegt
 - [ ] `npm run validate`, Lint, Typen, Unit- und E2E-Tests grün
 - [ ] Keine neue Datenquelle ohne Eintrag in `data/sources.json`
+- [ ] Neue Laufzeit-Abhängigkeit oder Datenquelle: Technologie-Tabelle in `README.md` nachgezogen
 
 ## Zusätzlich bei Oberfläche: Mobile first (NFR-08)
 

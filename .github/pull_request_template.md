@@ -13,6 +13,7 @@ Erläuterung: `docs/definition-of-done.md`
 - [ ] Issue verlinkt (`Closes #<nr>`), Akzeptanzkriterien erfüllt und belegt
 - [ ] `npm run validate`, Lint, Typen, Unit- und E2E-Tests grün
 - [ ] Keine neue Datenquelle ohne Eintrag in `data/sources.json`
+- [ ] Neue Laufzeit-Abhängigkeit oder Datenquelle: Technologie-Tabelle in `README.md` nachgezogen
 
 ## Mobile first (NFR-08)
 
