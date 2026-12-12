@@ -54,15 +54,23 @@ Was sich nicht belegen lässt, schätzt du nicht:
 
 Kapitel und Verse aus `refs` und `key_verse` müssen im Volltext der Übersetzung existieren, und `key_verse` muss in einer `refs`-Spanne liegen. `npm run validate` prüft das (Prüfung 11), ein Verstoß ist ein Fehler.
 
-### 6. Personen und Orte müssen in der Stelle vorkommen
+### 6. Schreib Namen wie die Übersetzung
+
+- **Bücher** heißen und kürzen sich ab wie in der Einheitsübersetzung: Genesis, 2 Samuel, Ijob; Gen, 2 Sam, Ijob.
+- **Personen und Orte** schreibst du überall wie die Elberfelder 1905, in deuterokanonischen Büchern wie Allioli/Arndt 1914: in `title` und `summary`, in `persons.json`, `places.json` und `stories.json`. Beispiel: Tarah, nicht Terach.
+- **Hauptname:** Schreibt die Übersetzung denselben Namen verschieden (Mose, Moses), gilt die häufigste Schreibung. Zähl dafür nur Stellen, die diese Person oder diesen Ort meinen.
+- Kommt ein Name in der Übersetzung nicht vor (Qumran, Masada), nimm die übliche deutsche Form. Feste Bezeichnungen heutiger Fundstücke bleiben (Mescha-Stele, Kyros-Zylinder).
+- Andere Schreibungen werden Aliase, bei Büchern `alt_names`. Verse bleiben wörtlich.
+
+### 7. Personen und Orte müssen in der Stelle vorkommen
 
 Jede Person und jeder Ort des Ereignisses muss mit Namen oder Alias in den Stellen vorkommen. `npm run validate` prüft das (Prüfung 11), ein Verstoß ist eine Warnung.
 
 Bei einer Warnung:
-- Schreibt der Text den Namen anders, ergänze ihn als Alias (z. B. „Joseph“ zu Josef).
+- Schreibt der Text den Namen anders, ergänze die Schreibung als Alias (z. B. „Moses“ zu Mose). Ist sie häufiger als der Hauptname, wird sie nach Regel 6 der Hauptname.
 - Sonst prüf die Zuordnung.
 
-### 7. Erfass buchweise
+### 8. Erfass buchweise
 
 Je Buch gibt es einen Pull Request. Arbeitsschritte:
 
