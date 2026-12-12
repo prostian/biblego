@@ -23,7 +23,7 @@ test("Ereignis mit Stelle und Zeitspanne als Text", () => {
     place: "babel",
     category: "gruendung-zerstoerung",
     book: "gen",
-    ref: "1. Mose 11,1–9",
+    ref: "Genesis 11,1–9",
     time: "symbolisch 2150–2101 v. Chr.",
   });
 });
@@ -38,7 +38,7 @@ test("nur Orte und Bücher, die in den Ereignissen vorkommen", () => {
     lat: expect.any(Number),
   });
   expect(books).toEqual({
-    gen: { name: "1. Mose", abbr: "1Mo" },
-    "2koen": { name: "2. Könige", abbr: "2Kön" },
+    gen: { name: "Genesis", abbr: "Gen" },
+    "2koen": { name: "2 Könige", abbr: "2 Kön" },
   });
 });

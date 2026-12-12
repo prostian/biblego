@@ -28,7 +28,7 @@
     },
     "abbr": {
       "type": "string",
-      "description": "Deutsche Abkürzung, z. B. '1Mo'"
+      "description": "Abkürzung nach der Einheitsübersetzung, z. B. '2 Sam'"
     },
     "testament": {
       "enum": [

@@ -2,14 +2,14 @@
   {
     "id": "gen",
     "name": {
-      "de": "1. Mose"
+      "de": "Genesis"
     },
     "alt_names": [
-      "Genesis",
-      "Gen",
+      "1. Mose",
+      "1Mo",
       "1. Buch Mose"
     ],
-    "abbr": "1Mo",
+    "abbr": "Gen",
     "testament": "at",
     "canonical_order": 1,
     "chapters": 50,
@@ -21,14 +21,14 @@
   {
     "id": "ex",
     "name": {
-      "de": "2. Mose"
+      "de": "Exodus"
     },
     "alt_names": [
-      "Exodus",
-      "Ex",
+      "2. Mose",
+      "2Mo",
       "2. Buch Mose"
     ],
-    "abbr": "2Mo",
+    "abbr": "Ex",
     "testament": "at",
     "canonical_order": 2,
     "chapters": 40,
@@ -40,14 +40,14 @@
   {
     "id": "lev",
     "name": {
-      "de": "3. Mose"
+      "de": "Levitikus"
     },
     "alt_names": [
-      "Levitikus",
-      "Lev",
+      "3. Mose",
+      "3Mo",
       "3. Buch Mose"
     ],
-    "abbr": "3Mo",
+    "abbr": "Lev",
     "testament": "at",
     "canonical_order": 3,
     "chapters": 27,
@@ -59,14 +59,14 @@
   {
     "id": "num",
     "name": {
-      "de": "4. Mose"
+      "de": "Numeri"
     },
     "alt_names": [
-      "Numeri",
-      "Num",
+      "4. Mose",
+      "4Mo",
       "4. Buch Mose"
     ],
-    "abbr": "4Mo",
+    "abbr": "Num",
     "testament": "at",
     "canonical_order": 4,
     "chapters": 36,
@@ -78,14 +78,14 @@
   {
     "id": "dtn",
     "name": {
-      "de": "5. Mose"
+      "de": "Deuteronomium"
     },
     "alt_names": [
-      "Deuteronomium",
-      "Dtn",
+      "5. Mose",
+      "5Mo",
       "5. Buch Mose"
     ],
-    "abbr": "5Mo",
+    "abbr": "Dtn",
     "testament": "at",
     "canonical_order": 5,
     "chapters": 34,
@@ -142,9 +142,13 @@
   {
     "id": "1sam",
     "name": {
-      "de": "1. Samuel"
+      "de": "1 Samuel"
     },
-    "abbr": "1Sam",
+    "alt_names": [
+      "1. Samuel",
+      "1Sam"
+    ],
+    "abbr": "1 Sam",
     "testament": "at",
     "canonical_order": 9,
     "chapters": 31,
@@ -156,9 +160,13 @@
   {
     "id": "2sam",
     "name": {
-      "de": "2. Samuel"
+      "de": "2 Samuel"
     },
-    "abbr": "2Sam",
+    "alt_names": [
+      "2. Samuel",
+      "2Sam"
+    ],
+    "abbr": "2 Sam",
     "testament": "at",
     "canonical_order": 10,
     "chapters": 24,
@@ -170,9 +178,13 @@
   {
     "id": "1koen",
     "name": {
-      "de": "1. Könige"
+      "de": "1 Könige"
     },
-    "abbr": "1Kön",
+    "alt_names": [
+      "1. Könige",
+      "1Kön"
+    ],
+    "abbr": "1 Kön",
     "testament": "at",
     "canonical_order": 11,
     "chapters": 22,
@@ -184,9 +196,13 @@
   {
     "id": "2koen",
     "name": {
-      "de": "2. Könige"
+      "de": "2 Könige"
     },
-    "abbr": "2Kön",
+    "alt_names": [
+      "2. Könige",
+      "2Kön"
+    ],
+    "abbr": "2 Kön",
     "testament": "at",
     "canonical_order": 12,
     "chapters": 25,
@@ -198,12 +214,14 @@
   {
     "id": "1chr",
     "name": {
-      "de": "1. Chronik"
+      "de": "1 Chronik"
     },
     "alt_names": [
+      "1. Chronik",
+      "1Chr",
       "1. Chronika"
     ],
-    "abbr": "1Chr",
+    "abbr": "1 Chr",
     "testament": "at",
     "canonical_order": 13,
     "chapters": 29,
@@ -215,12 +233,14 @@
   {
     "id": "2chr",
     "name": {
-      "de": "2. Chronik"
+      "de": "2 Chronik"
     },
     "alt_names": [
+      "2. Chronik",
+      "2Chr",
       "2. Chronika"
     ],
-    "abbr": "2Chr",
+    "abbr": "2 Chr",
     "testament": "at",
     "canonical_order": 14,
     "chapters": 36,
@@ -234,7 +254,10 @@
     "name": {
       "de": "Esra"
     },
-    "abbr": "Esr",
+    "alt_names": [
+      "Esr"
+    ],
+    "abbr": "Esra",
     "testament": "at",
     "canonical_order": 15,
     "chapters": 10,
@@ -307,13 +330,15 @@
   {
     "id": "1makk",
     "name": {
-      "de": "1. Makkabäer"
+      "de": "1 Makkabäer"
     },
     "alt_names": [
+      "1. Makkabäer",
+      "1Makk",
       "1. Buch der Makkabäer",
       "1. Machabäer"
     ],
-    "abbr": "1Makk",
+    "abbr": "1 Makk",
     "testament": "at",
     "canonical_order": 20,
     "chapters": 16,
@@ -323,13 +348,15 @@
   {
     "id": "2makk",
     "name": {
-      "de": "2. Makkabäer"
+      "de": "2 Makkabäer"
     },
     "alt_names": [
+      "2. Makkabäer",
+      "2Makk",
       "2. Buch der Makkabäer",
       "2. Machabäer"
     ],
-    "abbr": "2Makk",
+    "abbr": "2 Makk",
     "testament": "at",
     "canonical_order": 21,
     "chapters": 15,
@@ -339,13 +366,14 @@
   {
     "id": "hiob",
     "name": {
-      "de": "Hiob"
+      "de": "Ijob"
     },
     "alt_names": [
-      "Ijob",
+      "Hiob",
+      "Hi",
       "Job"
     ],
-    "abbr": "Hi",
+    "abbr": "Ijob",
     "testament": "at",
     "canonical_order": 22,
     "chapters": 42,
@@ -374,10 +402,10 @@
   {
     "id": "spr",
     "name": {
-      "de": "Sprüche"
+      "de": "Sprichwörter"
     },
     "alt_names": [
-      "Sprichwörter",
+      "Sprüche",
       "Sprüche Salomos"
     ],
     "abbr": "Spr",
@@ -392,14 +420,14 @@
   {
     "id": "pred",
     "name": {
-      "de": "Prediger"
+      "de": "Kohelet"
     },
     "alt_names": [
-      "Kohelet",
-      "Koh",
+      "Prediger",
+      "Pred",
       "Prediger Salomo"
     ],
-    "abbr": "Pred",
+    "abbr": "Koh",
     "testament": "at",
     "canonical_order": 25,
     "chapters": 12,
@@ -411,10 +439,10 @@
   {
     "id": "hld",
     "name": {
-      "de": "Hoheslied"
+      "de": "Hohelied"
     },
     "alt_names": [
-      "Hohelied",
+      "Hoheslied",
       "Hohes Lied"
     ],
     "abbr": "Hld",
@@ -521,13 +549,13 @@
   {
     "id": "hes",
     "name": {
-      "de": "Hesekiel"
+      "de": "Ezechiel"
     },
     "alt_names": [
-      "Ezechiel",
-      "Ez"
+      "Hesekiel",
+      "Hes"
     ],
-    "abbr": "Hes",
+    "abbr": "Ez",
     "testament": "at",
     "canonical_order": 33,
     "chapters": 48,
@@ -567,9 +595,12 @@
   {
     "id": "joel",
     "name": {
-      "de": "Joel"
+      "de": "Joël"
     },
-    "abbr": "Joel",
+    "alt_names": [
+      "Joel"
+    ],
+    "abbr": "Joël",
     "testament": "at",
     "canonical_order": 36,
     "chapters": 3,
@@ -611,7 +642,10 @@
     "name": {
       "de": "Jona"
     },
-    "abbr": "Jon",
+    "alt_names": [
+      "Jon"
+    ],
+    "abbr": "Jona",
     "testament": "at",
     "canonical_order": 39,
     "chapters": 4,
@@ -823,12 +857,14 @@
   {
     "id": "1kor",
     "name": {
-      "de": "1. Korinther"
+      "de": "1 Korinther"
     },
     "alt_names": [
+      "1. Korinther",
+      "1Kor",
       "1. Korintherbrief"
     ],
-    "abbr": "1Kor",
+    "abbr": "1 Kor",
     "testament": "nt",
     "canonical_order": 53,
     "chapters": 16,
@@ -840,12 +876,14 @@
   {
     "id": "2kor",
     "name": {
-      "de": "2. Korinther"
+      "de": "2 Korinther"
     },
     "alt_names": [
+      "2. Korinther",
+      "2Kor",
       "2. Korintherbrief"
     ],
-    "abbr": "2Kor",
+    "abbr": "2 Kor",
     "testament": "nt",
     "canonical_order": 54,
     "chapters": 13,
@@ -925,12 +963,14 @@
   {
     "id": "1thess",
     "name": {
-      "de": "1. Thessalonicher"
+      "de": "1 Thessalonicher"
     },
     "alt_names": [
+      "1. Thessalonicher",
+      "1Thess",
       "1. Thessalonicherbrief"
     ],
-    "abbr": "1Thess",
+    "abbr": "1 Thess",
     "testament": "nt",
     "canonical_order": 59,
     "chapters": 5,
@@ -942,12 +982,14 @@
   {
     "id": "2thess",
     "name": {
-      "de": "2. Thessalonicher"
+      "de": "2 Thessalonicher"
     },
     "alt_names": [
+      "2. Thessalonicher",
+      "2Thess",
       "2. Thessalonicherbrief"
     ],
-    "abbr": "2Thess",
+    "abbr": "2 Thess",
     "testament": "nt",
     "canonical_order": 60,
     "chapters": 3,
@@ -959,12 +1001,14 @@
   {
     "id": "1tim",
     "name": {
-      "de": "1. Timotheus"
+      "de": "1 Timotheus"
     },
     "alt_names": [
+      "1. Timotheus",
+      "1Tim",
       "1. Timotheusbrief"
     ],
-    "abbr": "1Tim",
+    "abbr": "1 Tim",
     "testament": "nt",
     "canonical_order": 61,
     "chapters": 6,
@@ -976,12 +1020,14 @@
   {
     "id": "2tim",
     "name": {
-      "de": "2. Timotheus"
+      "de": "2 Timotheus"
     },
     "alt_names": [
+      "2. Timotheus",
+      "2Tim",
       "2. Timotheusbrief"
     ],
-    "abbr": "2Tim",
+    "abbr": "2 Tim",
     "testament": "nt",
     "canonical_order": 62,
     "chapters": 4,
@@ -1061,12 +1107,14 @@
   {
     "id": "1petr",
     "name": {
-      "de": "1. Petrus"
+      "de": "1 Petrus"
     },
     "alt_names": [
+      "1. Petrus",
+      "1Petr",
       "1. Petrusbrief"
     ],
-    "abbr": "1Petr",
+    "abbr": "1 Petr",
     "testament": "nt",
     "canonical_order": 67,
     "chapters": 5,
@@ -1078,12 +1126,14 @@
   {
     "id": "2petr",
     "name": {
-      "de": "2. Petrus"
+      "de": "2 Petrus"
     },
     "alt_names": [
+      "2. Petrus",
+      "2Petr",
       "2. Petrusbrief"
     ],
-    "abbr": "2Petr",
+    "abbr": "2 Petr",
     "testament": "nt",
     "canonical_order": 68,
     "chapters": 3,
@@ -1095,12 +1145,14 @@
   {
     "id": "1joh",
     "name": {
-      "de": "1. Johannes"
+      "de": "1 Johannes"
     },
     "alt_names": [
+      "1. Johannes",
+      "1Joh",
       "1. Johannesbrief"
     ],
-    "abbr": "1Joh",
+    "abbr": "1 Joh",
     "testament": "nt",
     "canonical_order": 69,
     "chapters": 5,
@@ -1112,12 +1164,14 @@
   {
     "id": "2joh",
     "name": {
-      "de": "2. Johannes"
+      "de": "2 Johannes"
     },
     "alt_names": [
+      "2. Johannes",
+      "2Joh",
       "2. Johannesbrief"
     ],
-    "abbr": "2Joh",
+    "abbr": "2 Joh",
     "testament": "nt",
     "canonical_order": 70,
     "chapters": 1,
@@ -1129,12 +1183,14 @@
   {
     "id": "3joh",
     "name": {
-      "de": "3. Johannes"
+      "de": "3 Johannes"
     },
     "alt_names": [
+      "3. Johannes",
+      "3Joh",
       "3. Johannesbrief"
     ],
-    "abbr": "3Joh",
+    "abbr": "3 Joh",
     "testament": "nt",
     "canonical_order": 71,
     "chapters": 1,

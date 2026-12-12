@@ -2,7 +2,7 @@
   {
     "id": "gen-vorlaeufig",
     "title": {
-      "de": "1. Mose (vorläufig)"
+      "de": "Genesis (vorläufig)"
     },
     "kind": "episode",
     "event_ids": [
@@ -73,7 +73,7 @@
   {
     "id": "ex-vorlaeufig",
     "title": {
-      "de": "2. Mose (vorläufig)"
+      "de": "Exodus (vorläufig)"
     },
     "kind": "episode",
     "event_ids": [
@@ -114,7 +114,7 @@
   {
     "id": "lev-vorlaeufig",
     "title": {
-      "de": "3. Mose (vorläufig)"
+      "de": "Levitikus (vorläufig)"
     },
     "kind": "episode",
     "event_ids": [
@@ -124,7 +124,7 @@
   {
     "id": "num-vorlaeufig",
     "title": {
-      "de": "4. Mose (vorläufig)"
+      "de": "Numeri (vorläufig)"
     },
     "kind": "episode",
     "event_ids": [
@@ -196,7 +196,7 @@
   {
     "id": "1sam-vorlaeufig",
     "title": {
-      "de": "1. Samuel (vorläufig)"
+      "de": "1 Samuel (vorläufig)"
     },
     "kind": "episode",
     "event_ids": [
@@ -224,7 +224,7 @@
   {
     "id": "2sam-vorlaeufig",
     "title": {
-      "de": "2. Samuel (vorläufig)"
+      "de": "2 Samuel (vorläufig)"
     },
     "kind": "episode",
     "event_ids": [
@@ -244,7 +244,7 @@
   {
     "id": "1koen-vorlaeufig",
     "title": {
-      "de": "1. Könige (vorläufig)"
+      "de": "1 Könige (vorläufig)"
     },
     "kind": "episode",
     "event_ids": [
@@ -272,7 +272,7 @@
   {
     "id": "2koen-vorlaeufig",
     "title": {
-      "de": "2. Könige (vorläufig)"
+      "de": "2 Könige (vorläufig)"
     },
     "kind": "episode",
     "event_ids": [
@@ -316,7 +316,7 @@
   {
     "id": "2chr-vorlaeufig",
     "title": {
-      "de": "2. Chronik (vorläufig)"
+      "de": "2 Chronik (vorläufig)"
     },
     "kind": "episode",
     "event_ids": [
@@ -381,7 +381,7 @@
   {
     "id": "hiob-vorlaeufig",
     "title": {
-      "de": "Hiob (vorläufig)"
+      "de": "Ijob (vorläufig)"
     },
     "kind": "episode",
     "event_ids": [
@@ -401,7 +401,7 @@
   {
     "id": "spr-vorlaeufig",
     "title": {
-      "de": "Sprüche (vorläufig)"
+      "de": "Sprichwörter (vorläufig)"
     },
     "kind": "episode",
     "event_ids": [
@@ -411,7 +411,7 @@
   {
     "id": "pred-vorlaeufig",
     "title": {
-      "de": "Prediger (vorläufig)"
+      "de": "Kohelet (vorläufig)"
     },
     "kind": "episode",
     "event_ids": [
@@ -421,7 +421,7 @@
   {
     "id": "hld-vorlaeufig",
     "title": {
-      "de": "Hoheslied (vorläufig)"
+      "de": "Hohelied (vorläufig)"
     },
     "kind": "episode",
     "event_ids": [
@@ -466,7 +466,7 @@
   {
     "id": "hes-vorlaeufig",
     "title": {
-      "de": "Hesekiel (vorläufig)"
+      "de": "Ezechiel (vorläufig)"
     },
     "kind": "episode",
     "event_ids": [
@@ -846,7 +846,7 @@
   {
     "id": "1kor-vorlaeufig",
     "title": {
-      "de": "1. Korinther (vorläufig)"
+      "de": "1 Korinther (vorläufig)"
     },
     "kind": "episode",
     "event_ids": [
@@ -877,7 +877,7 @@
   {
     "id": "1thess-vorlaeufig",
     "title": {
-      "de": "1. Thessalonicher (vorläufig)"
+      "de": "1 Thessalonicher (vorläufig)"
     },
     "kind": "episode",
     "event_ids": [
@@ -887,7 +887,7 @@
   {
     "id": "2tim-vorlaeufig",
     "title": {
-      "de": "2. Timotheus (vorläufig)"
+      "de": "2 Timotheus (vorläufig)"
     },
     "kind": "episode",
     "event_ids": [
@@ -907,7 +907,7 @@
   {
     "id": "1petr-vorlaeufig",
     "title": {
-      "de": "1. Petrus (vorläufig)"
+      "de": "1 Petrus (vorläufig)"
     },
     "kind": "episode",
     "event_ids": [
@@ -917,7 +917,7 @@
   {
     "id": "2petr-vorlaeufig",
     "title": {
-      "de": "2. Petrus (vorläufig)"
+      "de": "2 Petrus (vorläufig)"
     },
     "kind": "episode",
     "event_ids": [
@@ -927,7 +927,7 @@
   {
     "id": "1joh-vorlaeufig",
     "title": {
-      "de": "1. Johannes (vorläufig)"
+      "de": "1 Johannes (vorläufig)"
     },
     "kind": "episode",
     "event_ids": [
