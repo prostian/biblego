@@ -79,7 +79,7 @@ Die Karte füllt den ganzen Bildschirm, der Bereich unten liegt darüber (FR-11,
 - **Kopfleiste:** Griffleiste (44 px hoch, Strich 36 × 4 px in `--ink-muted`) und 8 px darunter die Namensnennung der Karte.
 - **Breite Bildschirme** (ab 40 rem, also auch Querformat am Handy): Das Sheet sitzt links, höchstens 24 rem und die halbe Breite. Ganz geöffnet ist es die Seitenleiste, daneben bleibt die Karte bedienbar.
 - **Aussehen:** Hintergrund `--panel`, Ecken oben `--radius`, leichter Schatten nach oben. Die Safe Areas sind Innenabstand.
-- **Inhalt beim Start:** die Legende der Ereignissymbole. Liste und Detail folgen mit #17 und #18.
+- **Inhalt beim Start:** die Legende der Ereignissymbole. Antippen eines Orts zeigt dessen Auswahlliste (siehe unten); das Detail folgt mit #18.
 
 ## Namensnennung der Karte
 
@@ -93,11 +93,24 @@ Die Karte füllt den ganzen Bildschirm, der Bereich unten liegt darüber (FR-11,
 | Element | Stil |
 |---|---|
 | Ereignis | Tropfen 20 × 28 px in `--marker`, weißer Rand 1,5 px, weißes Symbol der Kategorie |
-| Mehrere Ereignisse an einem Ort | Tropfen mit Abzeichen: Kreis 18 px in `--cluster`, weißer Rand, Zahl weiß 12 px fett |
-| Gruppe naher Orte | Kreis 30 px in `--cluster`, weißer Rand 2 px, Zahl weiß 13 px fett |
+| Mehrere Ereignisse an einem Ort | Tropfen mit Abzeichen oben rechts am Kopf: Kreis 18 px in `--cluster`, weißer Rand 1,5 px, Zahl weiß 12 px fett. Zweistellige Zahlen machen es nach rechts breiter, weg vom Symbol. Haben alle Ereignisse dieselbe Kategorie, steht deren Symbol im Kopf, sonst ein weißer Punkt 7 px. Das Abzeichen verdeckt das Symbol nicht (`markerbild.test.ts`). |
+| Gruppe naher Orte | Kreis 30 px in `--cluster`, weißer Rand 2 px, Zahl weiß 13 px fett; die Zahl zählt die Ereignisse aller Orte der Gruppe |
 | Ort ohne Ereignis | Punkt 6,4 px in `--ink`, Rand in `--paper` |
 
+- **Ein Marker je Ort.** Orte mit denselben Koordinaten (Sichem und Sychar, Goschen und Ramses, Pnuel und Mahanajim) teilen sich einen Marker; die Liste nennt beide.
+- **Gruppen** bilden Orte, die auf dem Bildschirm näher als 25 px beieinanderliegen. Antippen zoomt so weit, dass alle Orte der Gruppe über dem Sheet stehen, mit 44 px Rand.
+- **Treffer:** Ein Tippen trifft den Marker im Umkreis von 44 px; liegt ein Marker direkt unter dem Finger, gewinnt dieser.
+
 Darstellung der Unsicherheit (gesichert, wahrscheinlich, umstritten, geerbt) folgt mit #19.
+
+## Auswahlliste eines Orts
+
+Antippen eines Orts öffnet seine Liste im Sheet, mindestens auf halber Höhe (FR-12, `src/features/karte/OrtsListe.vue`).
+
+- **Kopf:** Ortsname als Überschrift, darunter die Zahl der Ereignisse in 14 px `--ink-muted`; rechts „Liste schließen“ (×, 44 px), zurück zur Legende.
+- **Eintrag:** Marker mit Kategoriesymbol, Titel, darunter „Bibelstelle · Zeitspanne“ in 14 px `--ink-muted`.
+- **Reihenfolge:** chronologisch, bei gleicher Spanne in Erzählreihenfolge. Ein nicht datierbares Ereignis steht hinter dem datierten, das ihm in der Erzählung vorausgeht.
+- **Viele Ereignisse:** Ab 20 Einträgen Abschnitte je Buch mit dem Buchnamen als Überschrift. Darüber Sprungmarken mit den Buchkürzeln; die Leiste bleibt beim Scrollen oben stehen und lässt sich waagrecht wischen.
 
 ## Symbole
 
