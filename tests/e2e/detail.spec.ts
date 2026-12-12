@@ -52,7 +52,7 @@ test("Eintrag der Liste öffnet die Detailansicht, Zurück führt zur Liste bei 
   await openPlace(page, "mitte", "Ort mitte");
   for (const title of [
     "Die Mauern Jerichos fallen",
-    "Terach zieht von Ur nach Haran",
+    "Tarah zieht von Ur nach Haran",
   ]) {
     await page.getByRole("button", { name: title }).click();
     await expect(heading(page, title)).toBeVisible();
@@ -69,7 +69,7 @@ test("Vor/Zurück ist am Anfang und Ende der Reihe gesperrt", async ({
   await openPlace(page, "einzel", "Ereignis einzel");
   await expect(button(page, "Voriges Ereignis")).toBeDisabled();
   await button(page, "Nächstes Ereignis").click();
-  await expect(heading(page, "Terach zieht von Ur nach Haran")).toBeVisible();
+  await expect(heading(page, "Tarah zieht von Ur nach Haran")).toBeVisible();
   await expect(button(page, "Voriges Ereignis")).toBeEnabled();
 });
 

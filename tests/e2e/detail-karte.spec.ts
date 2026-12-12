@@ -40,7 +40,7 @@ test("Ort in einer Gruppe: Die Karte zeigt ihn als eigenen Marker über dem Shee
   await openApp(page, neighbour);
   await openPlace(page, "einzel", "Ereignis einzel");
   await button(page, "Nächstes Ereignis").click();
-  await expect(heading(page, "Terach zieht von Ur nach Haran")).toBeVisible();
+  await expect(heading(page, "Tarah zieht von Ur nach Haran")).toBeVisible();
   // MapLibre draws the new marker a few frames after its worker; the test cannot see the map.
   // Tapped too early, it would hit the group, which zooms and cannot be retried.
   await page.waitForTimeout(500);

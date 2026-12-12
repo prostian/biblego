@@ -37,7 +37,7 @@ const events = [
     ...summary("einzel-1", "Ereignis einzel", "einzel"),
     time: "symbolisch 2200–2101 v. Chr.",
   },
-  summary("terach", "Terach zieht von Ur nach Haran", "mitte"),
+  summary("terach", "Tarah zieht von Ur nach Haran", "mitte"),
   summary("jericho", "Die Mauern Jerichos fallen", "mitte"),
   summary("mitte-3", "Ereignis drei", "mitte"),
   summary("sinai-1", "Ereignis sinai", "sinai"),

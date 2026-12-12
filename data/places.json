@@ -95,10 +95,10 @@
   {
     "id": "babylon",
     "name": {
-      "de": "Babylon"
+      "de": "Babel"
     },
     "aliases": [
-      "Babel"
+      "Babylon"
     ],
     "type": "city",
     "confidence": "probable",
@@ -221,8 +221,11 @@
   {
     "id": "karkemisch",
     "name": {
-      "de": "Karkemisch"
+      "de": "Karchemis"
     },
+    "aliases": [
+      "Karkemisch"
+    ],
     "type": "city",
     "confidence": "probable",
     "primary_candidate": "openbible",
@@ -251,9 +254,10 @@
   {
     "id": "susa",
     "name": {
-      "de": "Susa"
+      "de": "Susan"
     },
     "aliases": [
+      "Susa",
       "Schuschan"
     ],
     "type": "city",
@@ -284,9 +288,10 @@
   {
     "id": "ekbatana",
     "name": {
-      "de": "Ekbatana"
+      "de": "Achmetha"
     },
     "aliases": [
+      "Ekbatana",
       "Achmeta"
     ],
     "type": "city",
@@ -359,9 +364,10 @@
   {
     "id": "antiochia-syrien",
     "name": {
-      "de": "Antiochia am Orontes"
+      "de": "Antiochien am Orontes"
     },
     "aliases": [
+      "Antiochia am Orontes",
       "Antiochien"
     ],
     "type": "city",
@@ -392,8 +398,11 @@
   {
     "id": "seleukia",
     "name": {
-      "de": "Seleukia Pieria"
+      "de": "Seleucia"
     },
+    "aliases": [
+      "Seleukia Pieria"
+    ],
     "type": "city",
     "confidence": "probable",
     "primary_candidate": "openbible",
@@ -455,10 +464,10 @@
   {
     "id": "sidon",
     "name": {
-      "de": "Sidon"
+      "de": "Zidon"
     },
     "aliases": [
-      "Zidon"
+      "Sidon"
     ],
     "type": "city",
     "confidence": "probable",
@@ -488,9 +497,10 @@
   {
     "id": "zarpat",
     "name": {
-      "de": "Zarpat"
+      "de": "Zarpath"
     },
     "aliases": [
+      "Zarpat",
       "Sarepta"
     ],
     "type": "city",
@@ -536,8 +546,11 @@
   {
     "id": "hamat",
     "name": {
-      "de": "Hamat"
+      "de": "Hamath"
     },
+    "aliases": [
+      "Hamat"
+    ],
     "type": "city",
     "confidence": "probable",
     "primary_candidate": "openbible",
@@ -665,8 +678,11 @@
   {
     "id": "betanien",
     "name": {
-      "de": "Betanien"
+      "de": "Bethanien"
     },
+    "aliases": [
+      "Betanien"
+    ],
     "type": "city",
     "confidence": "probable",
     "primary_candidate": "openbible",
@@ -695,8 +711,11 @@
   {
     "id": "betfage",
     "name": {
-      "de": "Betfage"
+      "de": "Bethphage"
     },
+    "aliases": [
+      "Betfage"
+    ],
     "type": "city",
     "confidence": "probable",
     "primary_candidate": "openbible",
@@ -793,9 +812,10 @@
   {
     "id": "beerscheba",
     "name": {
-      "de": "Beerscheba"
+      "de": "Beerseba"
     },
     "aliases": [
+      "Beerscheba",
       "Beersheba"
     ],
     "type": "city",
@@ -1015,8 +1035,11 @@
   {
     "id": "sychar",
     "name": {
-      "de": "Sychar"
+      "de": "Sichar"
     },
+    "aliases": [
+      "Sychar"
+    ],
     "type": "city",
     "confidence": "probable",
     "primary_candidate": "openbible",
@@ -1045,8 +1068,11 @@
   {
     "id": "garizim",
     "name": {
-      "de": "Berg Garizim"
+      "de": "Berg Gerisim"
     },
+    "aliases": [
+      "Berg Garizim"
+    ],
     "type": "mountain",
     "confidence": "probable",
     "primary_candidate": "openbible",
@@ -1172,8 +1198,11 @@
   {
     "id": "dotan",
     "name": {
-      "de": "Dotan"
+      "de": "Dothan"
     },
+    "aliases": [
+      "Dotan"
+    ],
     "type": "city",
     "confidence": "probable",
     "primary_candidate": "openbible",
@@ -1388,8 +1417,11 @@
   {
     "id": "anatot",
     "name": {
-      "de": "Anatot"
+      "de": "Anathoth"
     },
+    "aliases": [
+      "Anatot"
+    ],
     "type": "city",
     "confidence": "probable",
     "primary_candidate": "openbible",
@@ -1418,8 +1450,11 @@
   {
     "id": "bet-horon",
     "name": {
-      "de": "Bet-Horon"
+      "de": "Beth-Horon"
     },
+    "aliases": [
+      "Bet-Horon"
+    ],
     "type": "city",
     "confidence": "probable",
     "primary_candidate": "openbible",
@@ -1448,8 +1483,11 @@
   {
     "id": "ajalon",
     "name": {
-      "de": "Tal Ajalon"
+      "de": "Tal Ajjalon"
     },
+    "aliases": [
+      "Tal Ajalon"
+    ],
     "type": "region",
     "confidence": "probable",
     "primary_candidate": "openbible",
@@ -1478,8 +1516,11 @@
   {
     "id": "lachisch",
     "name": {
-      "de": "Lachisch"
+      "de": "Lachis"
     },
+    "aliases": [
+      "Lachisch"
+    ],
     "type": "city",
     "confidence": "probable",
     "primary_candidate": "openbible",
@@ -1520,8 +1561,11 @@
   {
     "id": "bet-schemesch",
     "name": {
-      "de": "Bet-Schemesch"
+      "de": "Beth-Semes"
     },
+    "aliases": [
+      "Bet-Schemesch"
+    ],
     "type": "city",
     "confidence": "probable",
     "primary_candidate": "openbible",
@@ -1550,8 +1594,11 @@
   {
     "id": "gat",
     "name": {
-      "de": "Gat"
+      "de": "Gath"
     },
+    "aliases": [
+      "Gat"
+    ],
     "type": "city",
     "confidence": "probable",
     "primary_candidate": "openbible",
@@ -1580,8 +1627,11 @@
   {
     "id": "aschkelon",
     "name": {
-      "de": "Aschkelon"
+      "de": "Askalon"
     },
+    "aliases": [
+      "Aschkelon"
+    ],
     "type": "city",
     "confidence": "probable",
     "primary_candidate": "openbible",
@@ -1610,9 +1660,10 @@
   {
     "id": "aschdod",
     "name": {
-      "de": "Aschdod"
+      "de": "Asdod"
     },
     "aliases": [
+      "Aschdod",
       "Azotus"
     ],
     "type": "city",
@@ -1673,8 +1724,11 @@
   {
     "id": "gaza",
     "name": {
-      "de": "Gaza"
+      "de": "Gasa"
     },
+    "aliases": [
+      "Gaza"
+    ],
     "type": "city",
     "confidence": "probable",
     "primary_candidate": "openbible",
@@ -1733,8 +1787,11 @@
   {
     "id": "zora",
     "name": {
-      "de": "Zora"
+      "de": "Zorha"
     },
+    "aliases": [
+      "Zora"
+    ],
     "type": "city",
     "confidence": "probable",
     "primary_candidate": "openbible",
@@ -1796,8 +1853,11 @@
   {
     "id": "keila",
     "name": {
-      "de": "Keïla"
+      "de": "Kehila"
     },
+    "aliases": [
+      "Keïla"
+    ],
     "type": "city",
     "confidence": "probable",
     "primary_candidate": "openbible",
@@ -1856,8 +1916,11 @@
   {
     "id": "en-gedi",
     "name": {
-      "de": "En-Gedi"
+      "de": "Engedi"
     },
+    "aliases": [
+      "En-Gedi"
+    ],
     "type": "city",
     "confidence": "probable",
     "primary_candidate": "openbible",
@@ -1922,10 +1985,10 @@
   {
     "id": "judaeische-wueste",
     "name": {
-      "de": "Judäische Wüste"
+      "de": "Wüste Juda"
     },
     "aliases": [
-      "Wüste Juda"
+      "Judäische Wüste"
     ],
     "type": "region",
     "confidence": "unknown",
@@ -1934,10 +1997,10 @@
   {
     "id": "totes-meer",
     "name": {
-      "de": "Totes Meer"
+      "de": "Salzmeer"
     },
     "aliases": [
-      "Salzmeer"
+      "Totes Meer"
     ],
     "type": "water",
     "confidence": "probable",
@@ -2078,8 +2141,11 @@
   {
     "id": "arimathaea",
     "name": {
-      "de": "Arimathäa"
+      "de": "Arimathia"
     },
+    "aliases": [
+      "Arimathäa"
+    ],
     "type": "city",
     "confidence": "probable",
     "primary_candidate": "openbible",
@@ -2363,8 +2429,11 @@
   {
     "id": "jesreel",
     "name": {
-      "de": "Jesreel"
+      "de": "Jisreel"
     },
+    "aliases": [
+      "Jesreel"
+    ],
     "type": "city",
     "confidence": "probable",
     "primary_candidate": "openbible",
@@ -2393,9 +2462,10 @@
   {
     "id": "bet-schean",
     "name": {
-      "de": "Bet-Schean"
+      "de": "Beth-Schean"
     },
     "aliases": [
+      "Bet-Schean",
       "Skythopolis"
     ],
     "type": "city",
@@ -2456,8 +2526,11 @@
   {
     "id": "schunem",
     "name": {
-      "de": "Schunem"
+      "de": "Sunem"
     },
+    "aliases": [
+      "Schunem"
+    ],
     "type": "city",
     "confidence": "probable",
     "primary_candidate": "openbible",
@@ -2654,8 +2727,11 @@
   {
     "id": "betsaida",
     "name": {
-      "de": "Betsaida"
+      "de": "Bethsaida"
     },
+    "aliases": [
+      "Betsaida"
+    ],
     "type": "city",
     "confidence": "probable",
     "primary_candidate": "openbible",
@@ -3036,8 +3112,11 @@
   {
     "id": "jabesch-gilead",
     "name": {
-      "de": "Jabesch in Gilead"
+      "de": "Jabes-Gilead"
     },
+    "aliases": [
+      "Jabesch in Gilead"
+    ],
     "type": "city",
     "confidence": "probable",
     "primary_candidate": "openbible",
@@ -3066,8 +3145,11 @@
   {
     "id": "sukkot-gilead",
     "name": {
-      "de": "Sukkot"
+      "de": "Sukkoth"
     },
+    "aliases": [
+      "Sukkot"
+    ],
     "type": "city",
     "confidence": "probable",
     "primary_candidate": "openbible",
@@ -3096,9 +3178,10 @@
   {
     "id": "pnuel",
     "name": {
-      "de": "Pnuël"
+      "de": "Pnuel"
     },
     "aliases": [
+      "Pnuël",
       "Penuel"
     ],
     "type": "city",
@@ -3126,8 +3209,11 @@
   {
     "id": "mahanajim",
     "name": {
-      "de": "Mahanajim"
+      "de": "Machanaim"
     },
+    "aliases": [
+      "Mahanajim"
+    ],
     "type": "city",
     "confidence": "disputed",
     "primary_candidate": "openbible",
@@ -3153,8 +3239,11 @@
   {
     "id": "ramot-gilead",
     "name": {
-      "de": "Ramot in Gilead"
+      "de": "Ramoth-Gilead"
     },
+    "aliases": [
+      "Ramot in Gilead"
+    ],
     "type": "city",
     "confidence": "probable",
     "primary_candidate": "openbible",
@@ -3243,8 +3332,11 @@
   {
     "id": "heschbon",
     "name": {
-      "de": "Heschbon"
+      "de": "Hesbon"
     },
+    "aliases": [
+      "Heschbon"
+    ],
     "type": "city",
     "confidence": "probable",
     "primary_candidate": "openbible",
@@ -3444,9 +3536,10 @@
   {
     "id": "kadesch-barnea",
     "name": {
-      "de": "Kadesch-Barnea"
+      "de": "Kades-Barnea"
     },
     "aliases": [
+      "Kadesch-Barnea",
       "Kadesch"
     ],
     "type": "region",
@@ -3511,8 +3604,11 @@
   {
     "id": "rafidim",
     "name": {
-      "de": "Rafidim"
+      "de": "Rephidim"
     },
+    "aliases": [
+      "Rafidim"
+    ],
     "type": "region",
     "confidence": "disputed",
     "primary_candidate": "openbible",
@@ -3622,9 +3718,10 @@
   {
     "id": "ramses",
     "name": {
-      "de": "Ramses"
+      "de": "Raemses"
     },
     "aliases": [
+      "Ramses",
       "Pi-Ramesse"
     ],
     "type": "city",
@@ -3655,8 +3752,11 @@
   {
     "id": "goschen",
     "name": {
-      "de": "Goschen"
+      "de": "Gosen"
     },
+    "aliases": [
+      "Goschen"
+    ],
     "type": "region",
     "confidence": "probable",
     "primary_candidate": "openbible",
@@ -3682,8 +3782,11 @@
   {
     "id": "pitom",
     "name": {
-      "de": "Pitom"
+      "de": "Pithom"
     },
+    "aliases": [
+      "Pitom"
+    ],
     "type": "city",
     "confidence": "probable",
     "primary_candidate": "openbible",
@@ -3712,9 +3815,10 @@
   {
     "id": "memphis",
     "name": {
-      "de": "Memphis"
+      "de": "Noph"
     },
     "aliases": [
+      "Memphis",
       "Nof"
     ],
     "type": "city",
@@ -3778,8 +3882,11 @@
   {
     "id": "tachpanhes",
     "name": {
-      "de": "Tachpanhes"
+      "de": "Tachpanches"
     },
+    "aliases": [
+      "Tachpanhes"
+    ],
     "type": "city",
     "confidence": "probable",
     "primary_candidate": "openbible",
@@ -3808,8 +3915,11 @@
   {
     "id": "alexandria",
     "name": {
-      "de": "Alexandria"
+      "de": "Alexandrien"
     },
+    "aliases": [
+      "Alexandria"
+    ],
     "type": "city",
     "confidence": "probable",
     "primary_candidate": "openbible",
@@ -3988,8 +4098,11 @@
   {
     "id": "antiochia-pisidien",
     "name": {
-      "de": "Antiochia in Pisidien"
+      "de": "Antiochien in Pisidien"
     },
+    "aliases": [
+      "Antiochia in Pisidien"
+    ],
     "type": "city",
     "confidence": "probable",
     "primary_candidate": "openbible",
@@ -4261,8 +4374,11 @@
   {
     "id": "pergamon",
     "name": {
-      "de": "Pergamon"
+      "de": "Pergamus"
     },
+    "aliases": [
+      "Pergamon"
+    ],
     "type": "city",
     "confidence": "probable",
     "primary_candidate": "openbible",
@@ -4381,8 +4497,11 @@
   {
     "id": "laodizea",
     "name": {
-      "de": "Laodizea"
+      "de": "Laodicäa"
     },
+    "aliases": [
+      "Laodizea"
+    ],
     "type": "city",
     "confidence": "probable",
     "primary_candidate": "openbible",
@@ -4501,8 +4620,11 @@
   {
     "id": "rhodos",
     "name": {
-      "de": "Rhodos"
+      "de": "Rhodus"
     },
+    "aliases": [
+      "Rhodos"
+    ],
     "type": "region",
     "confidence": "probable",
     "primary_candidate": "openbible",
@@ -4591,8 +4713,11 @@
   {
     "id": "knidos",
     "name": {
-      "de": "Knidos"
+      "de": "Knidus"
     },
+    "aliases": [
+      "Knidos"
+    ],
     "type": "city",
     "confidence": "probable",
     "primary_candidate": "openbible",
@@ -4621,11 +4746,11 @@
   {
     "id": "guthafen",
     "name": {
-      "de": "Guthafen auf Kreta"
+      "de": "Schönhafen"
     },
     "aliases": [
-      "Kaloi Limenes",
-      "Schönhafen"
+      "Guthafen auf Kreta",
+      "Kaloi Limenes"
     ],
     "type": "city",
     "confidence": "probable",
@@ -4655,10 +4780,10 @@
   {
     "id": "malta",
     "name": {
-      "de": "Malta"
+      "de": "Melite"
     },
     "aliases": [
-      "Melite"
+      "Malta"
     ],
     "type": "region",
     "confidence": "probable",
@@ -5081,8 +5206,11 @@
   {
     "id": "illyrien",
     "name": {
-      "de": "Illyrien"
+      "de": "Illyrikum"
     },
+    "aliases": [
+      "Illyrien"
+    ],
     "type": "region",
     "confidence": "unknown",
     "candidates": [],

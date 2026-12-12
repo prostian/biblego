@@ -29,10 +29,10 @@
   {
     "id": "set",
     "name": {
-      "de": "Set"
+      "de": "Seth"
     },
     "aliases": [
-      "Seth"
+      "Set"
     ]
   },
   {
@@ -62,8 +62,11 @@
   {
     "id": "jafet",
     "name": {
-      "de": "Jafet"
-    }
+      "de": "Japhet"
+    },
+    "aliases": [
+      "Jafet"
+    ]
   },
   {
     "id": "nimrod",
@@ -74,8 +77,11 @@
   {
     "id": "terach",
     "name": {
-      "de": "Terach"
-    }
+      "de": "Tarah"
+    },
+    "aliases": [
+      "Terach"
+    ]
   },
   {
     "id": "haran-person",
@@ -200,9 +206,10 @@
   {
     "id": "josef",
     "name": {
-      "de": "Josef"
+      "de": "Joseph"
     },
     "aliases": [
+      "Josef",
       "Zafenat-Paneach"
     ]
   },
@@ -215,8 +222,11 @@
   {
     "id": "potifar",
     "name": {
-      "de": "Potifar"
-    }
+      "de": "Potiphar"
+    },
+    "aliases": [
+      "Potifar"
+    ]
   },
   {
     "id": "mose",
@@ -242,9 +252,10 @@
   {
     "id": "jitro",
     "name": {
-      "de": "Jitro"
+      "de": "Jethro"
     },
     "aliases": [
+      "Jitro",
       "Reguël"
     ]
   },
@@ -272,8 +283,11 @@
   {
     "id": "korach",
     "name": {
-      "de": "Korach"
-    }
+      "de": "Korah"
+    },
+    "aliases": [
+      "Korach"
+    ]
   },
   {
     "id": "bileam",
@@ -317,8 +331,11 @@
   {
     "id": "jeftah",
     "name": {
-      "de": "Jeftah"
-    }
+      "de": "Jephtha"
+    },
+    "aliases": [
+      "Jeftah"
+    ]
   },
   {
     "id": "simson",
@@ -335,8 +352,11 @@
   {
     "id": "rut",
     "name": {
-      "de": "Rut"
-    }
+      "de": "Ruth"
+    },
+    "aliases": [
+      "Rut"
+    ]
   },
   {
     "id": "noomi",
@@ -374,8 +394,11 @@
   {
     "id": "jonatan",
     "name": {
-      "de": "Jonatan"
-    }
+      "de": "Jonathan"
+    },
+    "aliases": [
+      "Jonatan"
+    ]
   },
   {
     "id": "michal",
@@ -392,8 +415,11 @@
   {
     "id": "goliat",
     "name": {
-      "de": "Goliat"
-    }
+      "de": "Goliath"
+    },
+    "aliases": [
+      "Goliat"
+    ]
   },
   {
     "id": "abner",
@@ -416,14 +442,20 @@
   {
     "id": "batseba",
     "name": {
-      "de": "Batseba"
-    }
+      "de": "Bathseba"
+    },
+    "aliases": [
+      "Batseba"
+    ]
   },
   {
     "id": "natan",
     "name": {
-      "de": "Natan"
-    }
+      "de": "Nathan"
+    },
+    "aliases": [
+      "Natan"
+    ]
   },
   {
     "id": "absalom",
@@ -440,8 +472,11 @@
   {
     "id": "koenigin-saba",
     "name": {
-      "de": "Königin von Saba"
-    }
+      "de": "Königin von Scheba"
+    },
+    "aliases": [
+      "Königin von Saba"
+    ]
   },
   {
     "id": "rehabeam",
@@ -464,8 +499,11 @@
   {
     "id": "joschafat",
     "name": {
-      "de": "Joschafat"
-    }
+      "de": "Josaphat"
+    },
+    "aliases": [
+      "Joschafat"
+    ]
   },
   {
     "id": "omri",
@@ -515,15 +553,19 @@
   {
     "id": "joasch",
     "name": {
-      "de": "Joasch"
-    }
+      "de": "Joas"
+    },
+    "aliases": [
+      "Joasch"
+    ]
   },
   {
     "id": "usija",
     "name": {
-      "de": "Usija"
+      "de": "Ussija"
     },
     "aliases": [
+      "Usija",
       "Asarja"
     ]
   },
@@ -569,9 +611,10 @@
   {
     "id": "jojachin",
     "name": {
-      "de": "Jojachin"
+      "de": "Jojakin"
     },
     "aliases": [
+      "Jojachin",
       "Jechonja"
     ]
   },
@@ -602,8 +645,11 @@
   {
     "id": "baruch",
     "name": {
-      "de": "Baruch"
-    }
+      "de": "Baruk"
+    },
+    "aliases": [
+      "Baruch"
+    ]
   },
   {
     "id": "hesekiel",
@@ -674,8 +720,11 @@
   {
     "id": "zefanja",
     "name": {
-      "de": "Zefanja"
-    }
+      "de": "Zephanja"
+    },
+    "aliases": [
+      "Zefanja"
+    ]
   },
   {
     "id": "haggai",
@@ -710,10 +759,10 @@
   {
     "id": "kyros",
     "name": {
-      "de": "Kyros II."
+      "de": "Kores"
     },
     "aliases": [
-      "Kores"
+      "Kyros II."
     ]
   },
   {
@@ -725,17 +774,20 @@
   {
     "id": "xerxes",
     "name": {
-      "de": "Xerxes I."
+      "de": "Ahasveros"
     },
     "aliases": [
-      "Ahasveros"
+      "Xerxes I."
     ]
   },
   {
     "id": "artaxerxes",
     "name": {
-      "de": "Artaxerxes I."
-    }
+      "de": "Artasasta"
+    },
+    "aliases": [
+      "Artaxerxes I."
+    ]
   },
   {
     "id": "serubbabel",
@@ -767,17 +819,21 @@
   {
     "id": "ester",
     "name": {
-      "de": "Ester"
+      "de": "Esther"
     },
     "aliases": [
+      "Ester",
       "Hadassa"
     ]
   },
   {
     "id": "mordechai",
     "name": {
-      "de": "Mordechai"
-    }
+      "de": "Mordokai"
+    },
+    "aliases": [
+      "Mordechai"
+    ]
   },
   {
     "id": "haman",
@@ -821,8 +877,11 @@
   {
     "id": "josef-nt",
     "name": {
-      "de": "Josef von Nazareth"
-    }
+      "de": "Joseph von Nazareth"
+    },
+    "aliases": [
+      "Josef von Nazareth"
+    ]
   },
   {
     "id": "zacharias",
@@ -833,8 +892,11 @@
   {
     "id": "elisabet",
     "name": {
-      "de": "Elisabet"
-    }
+      "de": "Elisabeth"
+    },
+    "aliases": [
+      "Elisabet"
+    ]
   },
   {
     "id": "johannes-taeufer",
@@ -930,23 +992,30 @@
   {
     "id": "maria-magdalena",
     "name": {
-      "de": "Maria von Magdala"
+      "de": "Maria Magdalene"
     },
     "aliases": [
+      "Maria von Magdala",
       "Maria Magdalena"
     ]
   },
   {
     "id": "marta",
     "name": {
-      "de": "Marta"
-    }
+      "de": "Martha"
+    },
+    "aliases": [
+      "Marta"
+    ]
   },
   {
     "id": "maria-betanien",
     "name": {
-      "de": "Maria von Betanien"
-    }
+      "de": "Maria von Bethanien"
+    },
+    "aliases": [
+      "Maria von Betanien"
+    ]
   },
   {
     "id": "lazarus",
@@ -963,8 +1032,11 @@
   {
     "id": "josef-arimathaea",
     "name": {
-      "de": "Josef von Arimathäa"
-    }
+      "de": "Joseph von Arimathia"
+    },
+    "aliases": [
+      "Josef von Arimathäa"
+    ]
   },
   {
     "id": "herodes-antipas",
@@ -987,8 +1059,11 @@
   {
     "id": "hannas",
     "name": {
-      "de": "Hannas"
-    }
+      "de": "Annas"
+    },
+    "aliases": [
+      "Hannas"
+    ]
   },
   {
     "id": "barabbas",
@@ -1033,8 +1108,11 @@
   {
     "id": "ananias-damaskus",
     "name": {
-      "de": "Hananias von Damaskus"
-    }
+      "de": "Ananias von Damaskus"
+    },
+    "aliases": [
+      "Hananias von Damaskus"
+    ]
   },
   {
     "id": "barnabas",
@@ -1111,9 +1189,10 @@
   {
     "id": "priszilla",
     "name": {
-      "de": "Priszilla"
+      "de": "Priscilla"
     },
     "aliases": [
+      "Priszilla",
       "Priska"
     ]
   },
@@ -1126,8 +1205,11 @@
   {
     "id": "gallio",
     "name": {
-      "de": "Gallio"
-    }
+      "de": "Gallion"
+    },
+    "aliases": [
+      "Gallio"
+    ]
   },
   {
     "id": "demetrius",
