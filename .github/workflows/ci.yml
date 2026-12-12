@@ -20,4 +20,6 @@ jobs:
       - run: npm run build
       - run: npm run lighthouse
       - run: npx playwright install --with-deps chromium
+      # Probelauf für #110, wird vor dem Merge zurückgenommen
+      - run: npx playwright test tests/e2e/grundlayout.spec.ts -g "Antippen und Wischen" --repeat-each=20
       - run: npm run test:e2e
