@@ -21,7 +21,7 @@ const MARGIN = 44;
 const books = Object.fromEntries(
   Array.from({ length: 10 }, (_, i) => [
     `b${i + 1}`,
-    { name: `Buch ${i + 1}`, abbr: `B${i + 1}` },
+    { name: `Buch ${i + 1}`, abbr: `${i + 1}` },
   ]),
 );
 const categories = ["reise", "schlacht", "herrschaft"];
@@ -135,8 +135,19 @@ test("Ort mit 250 Ereignissen bleibt bedienbar: Abschnitte je Buch mit Sprungmar
   await expect(page.getByText("250 Ereignisse")).toBeVisible();
   await expect(entries(page)).toHaveCount(250);
   await expect(jumpMarks(page).getByRole("button")).toHaveCount(10);
+  // Touch targets (NFR-08), also for abbreviations as short as „1“
+  const sizes = await jumpMarks(page)
+    .getByRole("button")
+    .evaluateAll((buttons: HTMLElement[]) =>
+      buttons.map(({ offsetWidth, offsetHeight }) =>
+        Math.min(offsetWidth, offsetHeight),
+      ),
+    );
+  expect(Math.min(...sizes)).toBeGreaterThanOrEqual(44);
 
-  await jumpMarks(page).getByRole("button", { name: "B10" }).click();
+  await jumpMarks(page)
+    .getByRole("button", { name: "10", exact: true })
+    .click();
   const heading = page.getByRole("heading", { name: "Buch 10" });
   await expect(heading).toBeInViewport();
   const top = (await sheet(page).boundingBox())!.y;

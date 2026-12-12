@@ -122,6 +122,7 @@ header svg {
 }
 .sprungmarken button {
   flex: none;
+  min-width: var(--touch);
   padding-inline: var(--space-3);
 }
 h3 {
