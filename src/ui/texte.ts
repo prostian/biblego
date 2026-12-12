@@ -4,6 +4,12 @@ export const texts = {
   mapCredits: "Quellen der Karte",
   legend: "Legende",
   sheet: { grow: "Bereich vergrößern", shrink: "Bereich verkleinern" },
+  placeList: {
+    close: "Liste schließen",
+    jump: "Springen zum Buch",
+    events: (count: number) =>
+      count === 1 ? "1 Ereignis" : `${count} Ereignisse`,
+  },
   webglHint: {
     title: "BibleGo kann hier nicht starten",
     cause:

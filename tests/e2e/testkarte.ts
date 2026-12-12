@@ -1,14 +1,17 @@
-// Testseite für die Kartentests (karte-*.spec.ts): der Kartenstil der App mit
-// 2.000 Markern und 30 beschrifteten Overlay-Flächen aus Zufallsdaten (#15, #48).
+// Testseite für die Kartentests (karte-*.spec.ts): der Kartenstil und die Marker
+// der App mit 2.000 Orten und 30 beschrifteten Overlay-Flächen aus Zufallsdaten
+// (#15, #17, #48).
 // Läuft über den Vite-Entwicklungsserver, weil sie nicht in dist/ gehört.
 import * as maplibregl from "maplibre-gl";
 import type { GeoJSONSourceSpecification } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import { Protocol } from "pmtiles";
+import { markerImages } from "../../src/features/karte/markerbild";
+import { addMarkers } from "../../src/map/marker";
 import { createStyle } from "../../src/map/stil";
 import "../../src/ui/gestaltung.css";
-import { pinPath } from "../../src/ui/symbole";
+import { categorySymbols } from "../../src/ui/symbole";
 
 maplibregl.setWorkerUrl(workerUrl);
 maplibregl.addProtocol("pmtiles", new Protocol().tile);
@@ -30,14 +33,15 @@ const collection = (features: Feature[]): FeatureCollection => ({
   features,
 });
 
-function marker(): Feature {
-  const coordinates = [around(35.5, 16), around(32, 10)];
-  return {
-    type: "Feature",
-    properties: {},
-    geometry: { type: "Point", coordinates },
-  };
-}
+const symbols = [...Object.keys(categorySymbols), "gemischt"];
+
+const place = (index: number) => ({
+  id: `ort-${index}`,
+  lon: around(35.5, 16),
+  lat: around(32, 10),
+  count: 1 + Math.floor(random() * 3),
+  symbol: symbols[Math.floor(random() * symbols.length)],
+});
 
 function area(index: number): Feature {
   const [lng, lat] = [around(36, 24), around(33, 14)];
@@ -52,19 +56,6 @@ function area(index: number): Feature {
     properties: { name: `Reich ${index + 1}` },
     geometry: { type: "Polygon", coordinates: [[...ring, ring[0]]] },
   };
-}
-
-function pinImage(color: string): ImageData {
-  const context = document.createElement("canvas").getContext("2d")!;
-  context.canvas.width = 44;
-  context.canvas.height = 60;
-  context.setTransform(2, 0, 0, 2, 22, 58);
-  context.fillStyle = color;
-  context.strokeStyle = "#fff";
-  context.lineWidth = 1.5;
-  context.fill(new Path2D(pinPath));
-  context.stroke(new Path2D(pinPath));
-  return context.getImageData(0, 0, 44, 60);
 }
 
 function addAreas(map: maplibregl.Map, css: CSSStyleDeclaration) {
@@ -102,24 +93,6 @@ function addAreas(map: maplibregl.Map, css: CSSStyleDeclaration) {
   });
 }
 
-function addMarkers(map: maplibregl.Map, css: CSSStyleDeclaration) {
-  map.addImage("pin", pinImage(css.getPropertyValue("--marker")), {
-    pixelRatio: 2,
-  });
-  const markers = Array.from({ length: 2000 }, marker);
-  map.addSource("marker", { type: "geojson", data: collection(markers) });
-  map.addLayer({
-    id: "marker",
-    type: "symbol",
-    source: "marker",
-    layout: {
-      "icon-image": "pin",
-      "icon-anchor": "bottom",
-      "icon-allow-overlap": true,
-    },
-  });
-}
-
 const container = document.getElementById("karte")!;
 const css = getComputedStyle(container);
 const style = createStyle(css);
@@ -136,6 +109,11 @@ const map = new maplibregl.Map({
 
 map.on("load", () => {
   addAreas(map, css);
-  addMarkers(map, css);
+  const places = Array.from({ length: 2000 }, (_, index) => place(index));
+  addMarkers(map, places, {
+    images: markerImages(css),
+    onSelect: () => {},
+    coveredBottom: () => 0,
+  });
   map.once("idle", () => Object.assign(window, { testMap: map }));
 });

@@ -51,6 +51,13 @@ function nearestStage(shareOfScreen: number): Stage {
   if (shareOfScreen < 0.2) return "griff";
   return shareOfScreen < 0.6 ? "halb" : "voll";
 }
+
+defineExpose({
+  /** Opens at least to half height, e.g. for the list of a place (FR-12). */
+  open() {
+    if (stage.value === "griff") stage.value = "halb";
+  },
+});
 </script>
 
 <template>

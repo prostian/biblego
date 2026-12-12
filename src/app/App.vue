@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { type ComponentPublicInstance, ref, useTemplateRef } from "vue";
-import { KartenAnsicht, KartenQuellen } from "../features/karte";
+import { ref, useTemplateRef } from "vue";
+import { KartenAnsicht, KartenQuellen, OrtsListe } from "../features/karte";
 import BottomSheet from "../ui/BottomSheet.vue";
 import KategorieLegende from "../ui/KategorieLegende.vue";
 import { texts } from "../ui/texte";
@@ -12,20 +12,39 @@ const mapFailed = ref(!("WebGL2RenderingContext" in window));
 
 // The start view fits into the map above the collapsed sheet (#16). Vue sets
 // template refs before mounted hooks, so the sheet is there when the map starts.
-const sheet = useTemplateRef<ComponentPublicInstance>("sheet");
+const sheet = useTemplateRef<InstanceType<typeof BottomSheet>>("sheet");
 const sheetHeight = () => sheet.value?.$el.offsetHeight ?? 0;
+
+// Until #20 puts it into the URL as /ort/<id>, the chosen place lives here (#17).
+const place = ref<string>();
+function showPlace(placeId: string) {
+  place.value = placeId;
+  sheet.value?.open();
+}
 </script>
 
 <template>
   <WebglHinweis v-if="mapFailed" />
   <template v-else>
-    <KartenAnsicht :covered-bottom="sheetHeight" @failed="mapFailed = true" />
+    <KartenAnsicht
+      :covered-bottom="sheetHeight"
+      @failed="mapFailed = true"
+      @select="showPlace"
+    />
     <BottomSheet ref="sheet">
       <template #kopf>
         <KartenQuellen />
       </template>
-      <h2>{{ texts.legend }}</h2>
-      <KategorieLegende />
+      <OrtsListe
+        v-if="place"
+        :key="place"
+        :place-id="place"
+        @close="place = undefined"
+      />
+      <template v-else>
+        <h2>{{ texts.legend }}</h2>
+        <KategorieLegende />
+      </template>
     </BottomSheet>
   </template>
 </template>
