@@ -2,22 +2,51 @@ import { readFileSync } from "node:fs";
 import { expect, type Page, test } from "@playwright/test";
 import { button, heading, MIDDLE, openPlace, sheet } from "./detaildaten";
 
-// Alle Ereignisse der echten Daten (dist/): Schlüsselvers und Erzählspanne
-// passen ohne Scrollen ins halb offene Sheet, nichts steht über (FR-42, NFR-08, #18).
+// Die längsten Angaben der echten Daten (dist/): Schlüsselvers und Erzählspanne
+// passen bei 320 und 360 × 640 ohne Scrollen ins halb offene Sheet, nichts steht
+// über (FR-42, NFR-08, #18). Beide Breiten, weil unter 360 px eine kleinere
+// Schrift gilt. Die Auswahl hat eine feste Größe, damit die Laufzeit nicht mit
+// der Zahl der Ereignisse wächst (#110).
 
-const base = JSON.parse(readFileSync("dist/data/grundpaket.json", "utf8"));
+interface Summary {
+  id: string;
+  title: string;
+  book: string;
+}
+interface Detail {
+  verse: { text: string };
+  refs: string[];
+}
 
-/** All events at one place: one tap lists them all. The place does not change the layout of the detail. */
-async function openAllEvents(page: Page) {
+const read = (path: string) => JSON.parse(readFileSync(path, "utf8"));
+const base = read("dist/data/grundpaket.json");
+const events: Summary[] = base.events;
+const details: Record<string, Detail> = Object.assign(
+  {},
+  ...[...new Set(events.map(({ book }) => book))].map((book) =>
+    read(`dist/data/buch/${book}.json`),
+  ),
+);
+
+const COUNT = 15;
+const longest = (length: (event: Summary) => number) =>
+  [...events].sort((a, b) => length(b) - length(a)).slice(0, COUNT);
+const chosen = new Set([
+  ...longest(({ id }) => details[id].verse.text.length),
+  ...longest(({ title }) => title.length),
+  ...longest(({ id }) => details[id].refs.join(" · ").length),
+]);
+// In the order of the base package, as Vor/Zurück steps through them
+const selection = events.filter((event) => chosen.has(event));
+
+/** The chosen events at one place: one tap lists them. The place does not change the layout of the detail. */
+async function openSelection(page: Page) {
   await page.route("**/data/grundpaket.json", (route) =>
     route.fulfill({
       json: {
         ...base,
         places: [{ id: "mitte", name: "Ort mitte", ...MIDDLE }],
-        events: base.events.map((event: object) => ({
-          ...event,
-          place: "mitte",
-        })),
+        events: selection.map((event) => ({ ...event, place: "mitte" })),
       },
     }),
   );
@@ -41,19 +70,18 @@ const overhang = (page: Page) =>
   });
 
 for (const width of [320, 360]) {
-  test(`bei ${width} × 640 passen Vers und Erzählspanne jedes Ereignisses ins halb offene Sheet`, async ({
+  test(`bei ${width} × 640 passen die ${COUNT} längsten Verse, Titel und Erzählangaben ins halb offene Sheet`, async ({
     page,
   }) => {
     test.skip(
       test.info().project.name !== "mobil",
       "die Breite setzt der Test selbst",
     );
-    test.setTimeout(300_000);
     // The map then jumps instead of panning at every step.
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.setViewportSize({ width, height: 640 });
-    await openAllEvents(page);
-    for (const [index, event] of base.events.entries()) {
+    await openSelection(page);
+    for (const [index, event] of selection.entries()) {
       // Only the layout counts here; real clicks on Vor/Zurück are tested elsewhere.
       // A click would first scroll the bar into view, which doubles the run time.
       if (index > 0)

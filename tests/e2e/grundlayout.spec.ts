@@ -28,6 +28,21 @@ const widthWithoutScrolling = (page: Page) =>
 const elementAt = (page: Page, x: number, y: number) =>
   page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.tagName, [x, y]);
 
+/**
+ * The grip once the sheet has its new height. Measured earlier, a finger put
+ * there lands in the content once the sheet has grown (#110).
+ */
+async function settledGrip(page: Page) {
+  await page
+    .locator(".inhalt")
+    .evaluate((content) =>
+      Promise.allSettled(
+        content.getAnimations().map(({ finished }) => finished),
+      ),
+    );
+  return (await grip(page).boundingBox())!;
+}
+
 type Point = { x: number; y: number };
 
 /** Swipes with a finger on the phone, drags with the mouse on the desktop. */
@@ -129,11 +144,11 @@ test("Sheet: Antippen und Wischen wechseln die Stufe", async ({ page }) => {
   const { height } = page.viewportSize()!;
   await grip(page).click();
   await expect(sheet(page)).toHaveAttribute("data-stage", "halb");
-  const { x, y, width } = (await grip(page).boundingBox())!;
+  const { x, y, width } = await settledGrip(page);
   const middle = x + width / 2;
   await drag(page, { x: middle, y: y + 20 }, { x: middle, y: height * 0.1 });
   await expect(sheet(page)).toHaveAttribute("data-stage", "voll");
-  const top = (await grip(page).boundingBox())!.y;
+  const top = (await settledGrip(page)).y;
   await drag(page, { x: middle, y: top + 20 }, { x: middle, y: height - 10 });
   await expect(sheet(page)).toHaveAttribute("data-stage", "griff");
 });
