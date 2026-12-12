@@ -36,7 +36,7 @@ Stil: **klassischer Bibelatlas**, kein dunkler Modus (NFR-10). **Lesbarkeit geht
 
 - **Lizenz und Herkunft:** SIL OFL 1.1, ohne reservierten Schriftnamen, selbst gehostet unter `public/schriften/` mit Lizenztext; eingetragen in `data/sources.json` (`literata`).
 - **Zeichenumfang:** nur lateinischer Teilsatz (Latin-1, dazu u. a. „ “ – —). Er deckt alle deutschen Namen in `data/` ab.
-- **Schnitte und Dateigröße:** Der Browser lädt einen Schnitt erst, wenn Text ihn braucht; die Startseite lädt nur 600.
+- **Schnitte und Dateigröße:** Der Browser lädt einen Schnitt erst, wenn Text ihn braucht. Die Startseite lädt 400 und 400 kursiv für die Kartenbeschriftung, 600 erst mit geöffnetem Bereich unten.
 
   | Schnitt | Datei | Größe |
   |---|---|---|

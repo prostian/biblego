@@ -141,6 +141,12 @@ function nearestStage(shareOfScreen: number): Stage {
   transition: height 0.2s ease-out;
 }
 
+/* Eingeklappt wird der Inhalt nicht gerendert: Seine Schriften lädt der
+   Browser erst beim Öffnen (NFR-01). */
+[data-stage="griff"]:not(.ziehen) .inhalt {
+  content-visibility: hidden;
+}
+
 [data-stage="halb"] .inhalt {
   height: 40dvh;
 }
