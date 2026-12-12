@@ -98,7 +98,7 @@ for (const width of [360, 320]) {
   });
 }
 
-test("bei 320 px kein horizontales Scrollen, alle Schaltflächen ≥ 44 px", async ({
+test("bei 320 px kein horizontales Scrollen, Schaltflächen ≥ 44 px mit 8 px Abstand", async ({
   page,
 }) => {
   await open(page, { width: 320, height: 568 });
@@ -108,6 +108,9 @@ test("bei 320 px kein horizontales Scrollen, alle Schaltflächen ≥ 44 px", asy
     const { width, height } = (await button.boundingBox())!;
     expect(Math.min(width, height)).toBeGreaterThanOrEqual(44);
   }
+  const gripBox = (await grip(page).boundingBox())!;
+  const gap = (await info(page).boundingBox())!.y - gripBox.y - gripBox.height;
+  expect(gap).toBeGreaterThanOrEqual(8);
 });
 
 test("bei 200 % Schriftgröße kein Layout-Bruch", async ({ page }) => {

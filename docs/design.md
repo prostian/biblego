@@ -76,7 +76,7 @@ Beschriftungen auf der Karte haben einen **Halo** von 3 px in der Farbe des Unte
 Die Karte füllt den ganzen Bildschirm, der Bereich unten liegt darüber (FR-11, `src/ui/BottomSheet.vue`).
 
 - **Drei Stufen:** nur Kopfleiste, halb (Inhalt 40 % der Bildschirmhöhe), voll (bis 24 px unter den oberen Rand). Antippen der Griffleiste schaltet weiter, Wischen rastet auf der nächsten Stufe ein. Die Startansicht zeigt nur die Kopfleiste.
-- **Kopfleiste:** Griffleiste (44 px hoch, Strich 36 × 4 px in `--ink-muted`) und darunter die Namensnennung der Karte.
+- **Kopfleiste:** Griffleiste (44 px hoch, Strich 36 × 4 px in `--ink-muted`) und 8 px darunter die Namensnennung der Karte.
 - **Breite Bildschirme** (ab 40 rem, also auch Querformat am Handy): Das Sheet sitzt links, höchstens 24 rem und die halbe Breite. Ganz geöffnet ist es die Seitenleiste, daneben bleibt die Karte bedienbar.
 - **Aussehen:** Hintergrund `--panel`, Ecken oben `--radius`, leichter Schatten nach oben. Die Safe Areas sind Innenabstand.
 - **Inhalt beim Start:** die Legende der Ereignissymbole. Liste und Detail folgen mit #17 und #18.

@@ -118,6 +118,7 @@ function nearestStage(shareOfScreen: number): Stage {
 .griff {
   display: block;
   width: 100%;
+  margin-bottom: var(--space-2);
   border: 0;
   background: none;
 }
