@@ -78,6 +78,11 @@ h3 {
   line-height: 1.25;
 }
 
+/* Überschrift im Bereich unten (docs/design.md) */
+h2 {
+  font-size: 1.375rem;
+}
+
 button {
   min-height: var(--touch);
   padding: 0 var(--space-4);

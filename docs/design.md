@@ -36,7 +36,7 @@ Stil: **klassischer Bibelatlas**, kein dunkler Modus (NFR-10). **Lesbarkeit geht
 
 - **Lizenz und Herkunft:** SIL OFL 1.1, ohne reservierten Schriftnamen, selbst gehostet unter `public/schriften/` mit Lizenztext; eingetragen in `data/sources.json` (`literata`).
 - **Zeichenumfang:** nur lateinischer Teilsatz (Latin-1, dazu u. a. „ “ – —). Er deckt alle deutschen Namen in `data/` ab.
-- **Schnitte und Dateigröße:** Der Browser lädt einen Schnitt erst, wenn Text ihn braucht; die Startseite lädt nur 600.
+- **Schnitte und Dateigröße:** Der Browser lädt einen Schnitt erst, wenn Text ihn braucht. Die Startseite lädt 400 und 400 kursiv für die Kartenbeschriftung, 600 erst mit geöffnetem Bereich unten.
 
   | Schnitt | Datei | Größe |
   |---|---|---|
@@ -71,6 +71,23 @@ Beschriftungen auf der Karte haben einen **Halo** von 3 px in der Farbe des Unte
 - Touch-Ziele mindestens `--touch` 44 px (NFR-08), auch bei kleineren Markern
 - Ecken `--radius` 4 px; Schaltflächen schlicht: 1 px Rahmen in `--ink-muted`, Hintergrund `--panel`
 
+## Bereich unten (Bottom Sheet)
+
+Die Karte füllt den ganzen Bildschirm, der Bereich unten liegt darüber (FR-11, `src/ui/BottomSheet.vue`).
+
+- **Drei Stufen:** nur Kopfleiste, halb (Inhalt 40 % der Bildschirmhöhe), voll (bis 24 px unter den oberen Rand). Antippen der Griffleiste schaltet weiter, Wischen rastet auf der nächsten Stufe ein. Die Startansicht zeigt nur die Kopfleiste; der Kartenausschnitt richtet sich nach der Fläche darüber, Israel und das östliche Mittelmeer stehen dort in der Mitte.
+- **Kopfleiste:** Griffleiste (44 px hoch, Strich 36 × 4 px in `--ink-muted`) und 8 px darunter die Namensnennung der Karte.
+- **Breite Bildschirme** (ab 40 rem, also auch Querformat am Handy): Das Sheet sitzt links, höchstens 24 rem und die halbe Breite. Ganz geöffnet ist es die Seitenleiste, daneben bleibt die Karte bedienbar.
+- **Aussehen:** Hintergrund `--panel`, Ecken oben `--radius`, leichter Schatten nach oben. Die Safe Areas sind Innenabstand.
+- **Inhalt beim Start:** die Legende der Ereignissymbole. Liste und Detail folgen mit #17 und #18.
+
+## Namensnennung der Karte
+
+- **Eine Zeile** in der Kopfleiste des Sheets, also neben der Karte statt über ihr: 14 px, `--ink-muted`, verlinkt. Was nicht in die Zeile passt, endet mit „…“.
+- **Info-Schaltfläche** (44 px) rechts daneben klappt den vollen Wortlaut auf.
+- **Wortlaut und Links** aus `data/sources.json` (`mapCredits` in `src/map/stil.ts`). OpenStreetMap steht vorn, damit es auch bei 200 % Schriftgröße lesbar bleibt.
+- **Grundlage:** [Attribution Guidelines der OSMF](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines): ohne Antippen sichtbar, neben der Karte erlaubt, Link zur Lizenz.
+
 ## Marker
 
 | Element | Stil |
@@ -87,7 +104,7 @@ Darstellung der Unsicherheit (gesichert, wahrscheinlich, umstritten, geerbt) fol
 Ein Symbol je Ereigniskategorie (FR-18), selbst gezeichnet, Pfade in `src/ui/symbole.ts`. Die Bedeutung trägt die Form, nicht die Farbe: Alle Marker sind gleich rot.
 
 - **Stil:** nur Linien, weiß, Strich 2,5 im Raster 24 × 24, runde Enden. Im Marker 14,4 px groß (Strich 1,5 px), mittig im Kopf des Tropfens.
-- **Legende:** `src/ui/KategorieLegende.vue`, je Kategorie Marker mit Symbol und Name. Wo sie in der App sitzt, entscheidet #16.
+- **Legende:** `src/ui/KategorieLegende.vue`, je Kategorie Marker mit Symbol und Name. In der App steht sie im Bereich unten (#16).
 
 | Kategorie | Symbol |
 |---|---|
@@ -156,6 +173,7 @@ Berechnet nach WCAG 2.2 aus den Werten in `src/ui/gestaltung.css`. Halbtranspare
 | Text | Ländername (Halo Papier) | `#5c5449` auf `#efe3c8` | 5,8 : 1 | ≥ 4,5 : 1 |
 | Text | Flussname (Halo Papier) | `#2d5b5c` auf `#efe3c8` | 6,0 : 1 | ≥ 4,5 : 1 |
 | Grafik | Rahmen der Schaltfläche | `#5c5449` auf `#f8f1e1` | 6,6 : 1 | ≥ 3,0 : 1 |
+| Grafik | Griffleiste und Info-Symbol | `#5c5449` auf `#f8f1e1` | 6,6 : 1 | ≥ 3,0 : 1 |
 | Text | Name in der Fläche, Rot | `#8c3127` auf `#dfc7ae` | 5,0 : 1 | ≥ 4,5 : 1 |
 | Grafik | Grenzband auf Papier, Rot | `#8c3127` auf `#efe3c8` | 6,4 : 1 | ≥ 3,0 : 1 |
 | Grafik | Marker in der Fläche, Rot | `#a03a28` auf `#dfc7ae` | 4,1 : 1 | ≥ 3,0 : 1 |
