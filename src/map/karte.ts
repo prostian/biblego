@@ -23,7 +23,8 @@ export function createMap(container: HTMLElement, title: string): () => void {
       [-10, 12],
       [64, 48],
     ],
-    attributionControl: { compact: false },
+    // The app shows mapCredits next to the map instead (FR-11).
+    attributionControl: false,
     locale: { "Map.Title": title },
   });
   return () => map.remove();

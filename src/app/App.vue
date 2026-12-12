@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { KartenAnsicht } from "../features/karte";
+import { KartenAnsicht, KartenQuellen } from "../features/karte";
 import BottomSheet from "../ui/BottomSheet.vue";
 import KategorieLegende from "../ui/KategorieLegende.vue";
 import { texts } from "../ui/texte";
@@ -16,6 +16,9 @@ const mapFailed = ref(!("WebGL2RenderingContext" in window));
   <template v-else>
     <KartenAnsicht @failed="mapFailed = true" />
     <BottomSheet>
+      <template #kopf>
+        <KartenQuellen />
+      </template>
       <h2>{{ texts.legend }}</h2>
       <KategorieLegende />
     </BottomSheet>

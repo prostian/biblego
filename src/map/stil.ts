@@ -7,35 +7,29 @@ type CssValue = (name: string) => string;
 
 const file = (name: string) => `/karten/${name}-${stand}`;
 
-/** Attribution from data/sources.json, linked to the source's page (NFR-07). */
-function attribution(id: string): string {
+/** Attribution of the map files from data/sources.json (NFR-07); the app shows it next to the map (FR-11). */
+export const mapCredits = [
+  "protomaps-osm",
+  "natural-earth-relief",
+  "gisco-countries",
+].map((id) => {
   const source = sources.find((entry) => entry.id === id);
   if (!source) throw new Error(`Quelle ${id} fehlt in data/sources.json`);
-  return `<a href="${source.url}">${source.attribution}</a>`;
-}
+  return { text: source.attribution, url: source.url };
+});
 
 const mapSources: StyleSpecification["sources"] = {
   basiskarte: {
     type: "vector",
     url: `pmtiles://${file("basiskarte")}.pmtiles`,
-    attribution: attribution("protomaps-osm"),
   },
   relief: {
     type: "raster",
     url: `pmtiles://${file("relief")}.pmtiles`,
     tileSize: 256,
-    attribution: attribution("natural-earth-relief"),
   },
-  grenzen: {
-    type: "geojson",
-    data: `${file("grenzen")}.geojson`,
-    attribution: attribution("gisco-countries"),
-  },
-  laender: {
-    type: "geojson",
-    data: `${file("laender")}.geojson`,
-    attribution: attribution("gisco-countries"),
-  },
+  grenzen: { type: "geojson", data: `${file("grenzen")}.geojson` },
+  laender: { type: "geojson", data: `${file("laender")}.geojson` },
 };
 
 function landLayers(value: CssValue): LayerSpecification[] {
