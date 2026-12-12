@@ -54,6 +54,7 @@ Stil: **klassischer Bibelatlas**, kein dunkler Modus (NFR-10). **Lesbarkeit geht
 | Ortsname | 13 px (`--label-size`); Hauptort 14 px, 600 |
 | Gewässer | 13 px kursiv; Meer 15 px, gesperrt 0,12 em |
 | Name einer historischen Einheit | 12 px, 600, Versalien, Sperrung 0,16 em |
+| Heutiges Land | 12 px, Normalschnitt, `--ink-muted` |
 | Überschrift im Bereich unten | 22 px, 600 |
 | Bibeltext | 17 px, Zeilenhöhe 1,5 |
 | Bedienung | 15–16 px; Nebentext 14 px |
@@ -114,10 +115,18 @@ Wie im Mock-up `docs/mockups/mockup-overlay-v1.png`:
 | Route | 2,5 px durchgezogen, `--route`, runde Enden |
 | Route, Verlauf rekonstruiert | 3 px gepunktet, `--route` |
 | Heutige Staatsgrenze | 1 px, `--border-today` |
-| Küste | 1 px, `--coast` |
-| Fluss | 1,5 px, `--coast` |
+| Küste | 1 px, `--coast`, nur Meer und Seen; Teiche und Becken ohne Linie |
+| Fluss | 1,5 px, `--coast`, unter den Seen; Flussflächen ohne Füllung |
 
 Kein Gradnetz.
+
+## Beschriftung der Basiskarte
+
+- **Nur deutsch, nur lateinische Schrift** (FR-17): Name aus `name:de`, sonst `name:latin`, sonst `name:en`, nie `name`. Ländernamen kommen aus Eurostat GISCO (`NAME_GERM`). Geprüft in `tests/e2e/karte-beschriftung.spec.ts`.
+- **Gewässer** in Literata kursiv, `--water-ink`: Meere 15 px gesperrt, Buchten, Seen und Flüsse 13 px. Halo Wasser, bei Flüssen Halo Papier.
+- **Heutige Länder** dezent in `--ink-muted` mit Halo Papier.
+- **Vorrang:** Die Namen des Overlays liegen über der Basiskarte. Bei Kollision weichen die heutigen Ländernamen (FR-32).
+- **Datenstand:** Flüsse und Namen von Seen liefert die Basiskarte erst ab Zoom 9, Namen von Meeren je nach Zoomstufe als Teilmeer („Levantisches Meer“).
 
 ## Relief
 
@@ -141,6 +150,11 @@ Berechnet nach WCAG 2.2 aus den Werten in `src/ui/gestaltung.css`. Halbtranspare
 | Grafik | Route auf Papier | `#7a3b12` auf `#efe3c8` | 6,7 : 1 | ≥ 3,0 : 1 |
 | Grafik | Küstenlinie auf Papier | `#527f7a` auf `#efe3c8` | 3,5 : 1 | ≥ 3,0 : 1 |
 | Grafik | Heutige Grenze auf Papier | `#6f6a62` auf `#efe3c8` | 4,2 : 1 | ≥ 3,0 : 1 |
+| Grafik | Heutige Grenze auf Wasser | `#6f6a62` auf `#b9d3cf` | 3,4 : 1 | ≥ 3,0 : 1 |
+| Grafik | Heutige Grenze in der Fläche, Rot | `#6f6a62` auf `#dfc7ae` | 3,3 : 1 | ≥ 3,0 : 1 |
+| Grafik | Heutige Grenze in der Fläche, Violett, Ocker, Grün | `#6f6a62` auf `#d7c9bd`, `#dccaaa`, `#d2cdad` | 3,3 : 1 | ≥ 3,0 : 1 |
+| Text | Ländername (Halo Papier) | `#5c5449` auf `#efe3c8` | 5,8 : 1 | ≥ 4,5 : 1 |
+| Text | Flussname (Halo Papier) | `#2d5b5c` auf `#efe3c8` | 6,0 : 1 | ≥ 4,5 : 1 |
 | Grafik | Rahmen der Schaltfläche | `#5c5449` auf `#f8f1e1` | 6,6 : 1 | ≥ 3,0 : 1 |
 | Text | Name in der Fläche, Rot | `#8c3127` auf `#dfc7ae` | 5,0 : 1 | ≥ 4,5 : 1 |
 | Grafik | Grenzband auf Papier, Rot | `#8c3127` auf `#efe3c8` | 6,4 : 1 | ≥ 3,0 : 1 |
@@ -155,6 +169,6 @@ Berechnet nach WCAG 2.2 aus den Werten in `src/ui/gestaltung.css`. Halbtranspare
 | Grafik | Grenzband auf Papier, Grün | `#385a22` auf `#efe3c8` | 6,2 : 1 | ≥ 3,0 : 1 |
 | Grafik | Marker in der Fläche, Grün | `#a03a28` auf `#d2cdad` | 4,2 : 1 | ≥ 3,0 : 1 |
 
-Kleinster Wert: Text 4,8 : 1, Grafik 3,5 : 1. Schmuck ohne Information (Relief) ist nicht geprüft.
+Kleinster Wert: Text 4,8 : 1, Grafik 3,3 : 1. Schmuck ohne Information (Relief) ist nicht geprüft.
 
 Neue Farben müssen dieselben Grenzen einhalten. Auf dem warmen Papier wurden dafür die Overlay-Farben und die Küste gegenüber dem Muster der Variante A abgedunkelt.

@@ -191,7 +191,7 @@ Etwa 70–80 % der vollständigen Kacheln entfallen auf `landuse`, das der Atlas
 
 - **PMTiles**, weil Range-Anfragen funktionieren.
 - **Zoom bis 9**, nur `earth` und `water`, etwa 17 MB. MapLibre vergrößert die Kacheln über Zoom 9 hinaus. Zoom 10 passt mit 44,5 MB nicht neben App, Relief, Grenzen und Schriften ins Kontingent.
-- **Moderne Orte aus `places`** nimmt #48 nur in kleiner Auswahl auf, wenn der Stil sie braucht. Die vollständige Ebene kostet bis Zoom 9 weitere 10,5 MB.
+- **Moderne Orte aus `places`** nimmt #48 nur in kleiner Auswahl auf, wenn der Stil sie braucht. Die vollständige Ebene kostet bis Zoom 9 weitere 10,5 MB. Ergebnis in #48: nicht nötig, die abgenommene Musterkarte (#60) zeigt keine heutigen Orte.
 - **Kontingent:** Alles in `dist/` zusammen muss unter 50 MB bleiben.
 
 ## Ergebnis Spike S-02 (#64), 2026-12-11
