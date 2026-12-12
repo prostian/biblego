@@ -1,0 +1,9 @@
+{
+  "stand": "20261211",
+  "sha256": {
+    "basiskarte-20261211.pmtiles": "148823b718ec99b04ee65b8e30aca0ea83c85463ebb8a2fc374ba75ae11fc683",
+    "relief-20261211.pmtiles": "1afd701ecd3b6d4d917de9035bc9d09fdb54324a453f80be8dd941e9e1cb3447",
+    "grenzen-20261211.geojson": "641db58c6ce1fd6e41655292fda650f7554e973bc1de606befb2eba2d8c599a6",
+    "laender-20261211.geojson": "b5b00599ab63348bba4c0d41bfb902a0b66e2d108f509fc66fca4ddc5b819e6a"
+  }
+}

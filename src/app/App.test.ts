@@ -1,7 +1,19 @@
-import { mount } from "@vue/test-utils";
-import { expect, test } from "vitest";
+import { flushPromises, mount } from "@vue/test-utils";
+import { afterEach, expect, test, vi } from "vitest";
 import App from "./App.vue";
 
-test("zeigt den Namen der Seite", () => {
-  expect(mount(App).get("h1").text()).toBe("BibleGo");
+// happy-dom has no WebGL: the browser check fails, and so does MapLibre's context.
+const hint = "BibleGo kann hier nicht starten";
+
+afterEach(() => vi.unstubAllGlobals());
+
+test("ohne WebGL2 erscheint der Hinweis statt der Karte", () => {
+  expect(mount(App).get("h1").text()).toBe(hint);
+});
+
+test("scheitert das Anlegen der Karte, erscheint der Hinweis", async () => {
+  vi.stubGlobal("WebGL2RenderingContext", class {});
+  const app = mount(App, { attachTo: document.body });
+  await flushPromises();
+  expect(app.get("h1").text()).toBe(hint);
 });

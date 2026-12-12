@@ -1,6 +1,6 @@
 /** Alle UI-Texte (NFR-05). Vorerst nur Deutsch; Templates enthalten keinen festen Text. */
 export const texts = {
-  siteName: "BibleGo",
+  mapTitle: "Karte",
   webglHint: {
     title: "BibleGo kann hier nicht starten",
     cause:

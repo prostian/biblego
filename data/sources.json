@@ -59,5 +59,38 @@
     "commercial_use": true,
     "attribution": "",
     "note": "Selbst gezeichnet in #55 (FR-18), Pfade in src/ui/symbole.ts."
+  },
+  {
+    "id": "protomaps-osm",
+    "title": "Protomaps-Basiskarte aus OpenStreetMap-Daten",
+    "url": "https://www.openstreetmap.org/copyright",
+    "license": "ODbL-1.0",
+    "commercial_use": true,
+    "attribution": "Protomaps © OpenStreetMap-Mitwirkende",
+    "version": "Protomaps-Tagesversion 20261211, nur die Ebenen earth und water",
+    "retrieved": "2026-12-11",
+    "note": "Basiskarte (FR-10, #15): Ausschnitt -10,12,64,48, Zoom bis 9. Erzeugt mit scripts/karten.sh: Ausschnitt mit pmtiles (protomaps/go-pmtiles), Ebenen gefiltert mit tile-join (felt/tippecanoe). Abgelegt als Asset des GitHub-Release karten-20261211 mit ODbL-Hinweis."
+  },
+  {
+    "id": "natural-earth-relief",
+    "title": "Natural Earth, Shaded Relief Basic, 1:10 Mio.",
+    "url": "https://www.naturalearthdata.com/downloads/10m-raster-data/10m-shaded-relief/",
+    "license": "public-domain",
+    "commercial_use": true,
+    "attribution": "Relief: Natural Earth",
+    "version": "2.0.0, große Fassung (SR_HR)",
+    "retrieved": "2026-12-11",
+    "note": "Relief (FR-10, #15) in Graustufen bis Zoom 7, erzeugt mit scripts/karten.sh (GDAL, pmtiles)."
+  },
+  {
+    "id": "gisco-countries",
+    "title": "Eurostat GISCO Countries 2024, 1:3 Mio.",
+    "url": "https://ec.europa.eu/eurostat/web/gisco/geodata/administrative-units/countries",
+    "license": "EuroGeographics-GISCO",
+    "commercial_use": false,
+    "attribution": "Grenzen: © EuroGeographics bezüglich der Verwaltungsgrenzen, © UN-FAO, © Turkstat. Quelle: Europäische Kommission – Eurostat/GISCO",
+    "version": "Countries 2024, Stand 2026-09-25: CNTR_BN_03M_2024_4326_INLAND und CNTR_LB_2024_4326",
+    "retrieved": "2026-12-11",
+    "note": "Heutige Staatsgrenzen ohne Küsten und deutsche Ländernamen (FR-17), erzeugt mit scripts/karten.sh (ogr2ogr), angezeigt ab #48. Nutzung nur nicht-kommerziell und nur generalisiert (1:1 Mio. oder gröber)."
   }
 ]
