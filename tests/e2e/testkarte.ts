@@ -1,5 +1,5 @@
-// Testseite für karte-leistung.spec.ts (FR-10, #15): der Kartenstil der App mit
-// 2.000 Markern und 30 beschrifteten Overlay-Flächen aus Zufallsdaten.
+// Testseite für die Kartentests (karte-*.spec.ts): der Kartenstil der App mit
+// 2.000 Markern und 30 beschrifteten Overlay-Flächen aus Zufallsdaten (#15, #48).
 // Läuft über den Vite-Entwicklungsserver, weil sie nicht in dist/ gehört.
 import * as maplibregl from "maplibre-gl";
 import type { GeoJSONSourceSpecification } from "maplibre-gl";
@@ -89,9 +89,10 @@ function addAreas(map: maplibregl.Map, css: CSSStyleDeclaration) {
     source: "flaechen",
     layout: {
       "text-field": ["get", "name"],
-      "text-font": ["Literata"],
+      "text-font": ["Literata SemiBold"],
       "text-size": 12,
       "text-transform": "uppercase",
+      "text-letter-spacing": 0.16,
     },
     paint: {
       "text-color": color,
@@ -122,9 +123,9 @@ function addMarkers(map: maplibregl.Map, css: CSSStyleDeclaration) {
 const container = document.getElementById("karte")!;
 const css = getComputedStyle(container);
 const style = createStyle(css);
-// MapLibre 6 draws the glyphs from the font file itself (font-faces).
 style["font-faces"] = {
-  Literata: "/schriften/literata-latin-600-normal.woff2",
+  ...style["font-faces"],
+  "Literata SemiBold": "/schriften/literata-latin-600-normal.woff2",
 };
 const map = new maplibregl.Map({
   container,

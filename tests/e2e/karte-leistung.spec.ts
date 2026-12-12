@@ -40,7 +40,7 @@ test("Karte mit 2.000 Markern und 30 Flächen läuft mit mindestens 30 fps", asy
   page,
 }) => {
   test.setTimeout(120_000);
-  await page.goto("http://localhost:5174/tests/e2e/karte-leistung.html");
+  await page.goto("http://localhost:5174/tests/e2e/testkarte.html");
   await page.waitForFunction(() => "testMap" in window, null, {
     timeout: 60_000,
   });
