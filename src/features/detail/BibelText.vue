@@ -28,6 +28,13 @@ blockquote {
   margin: 0;
   font: 1.0625rem/1.5 var(--font-serif);
 }
+/* Unter 360 px passen die längsten Verse sonst nicht ins halb offene Sheet (#18). */
+@media (max-width: 22.49rem) {
+  blockquote {
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+}
 figcaption {
   margin-top: var(--space-1);
   font-size: 0.875rem;

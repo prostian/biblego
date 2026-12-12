@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, type Page, test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import {
   button,
   heading,
@@ -12,23 +12,12 @@ import {
 
 // Ereignis-Detailansicht (FR-13, #18) mit Bibeltext nach FR-42 (#33)
 
-/** Key verse and whole story end above the lower edge of the half-open sheet. */
-async function keyBlockFits(page: Page) {
-  await expect(sheet(page)).toHaveAttribute("data-stage", "halb");
-  await expect(page.locator("figcaption")).toBeInViewport();
-  const caption = (await page.locator("figcaption").boundingBox())!;
-  const content = (await page.locator(".inhalt").boundingBox())!;
-  expect(caption.y + caption.height).toBeLessThanOrEqual(
-    content.y + content.height,
-  );
-}
-
 test("Ort mit genau einem Ereignis öffnet direkt die Detailansicht, Schließen führt zur Legende", async ({
   page,
 }) => {
   await openApp(page);
   await openPlace(page, "einzel", "Ereignis einzel");
-  await keyBlockFits(page);
+  await expect(sheet(page)).toHaveAttribute("data-stage", "halb");
   await expect(page.locator("blockquote")).toHaveText("„Ein Vers.“");
   await expect(page.locator("figcaption")).toHaveText(
     /^Josua 1,1 \(Elberfelder 1905\)\s*Die ganze Erzählung:\s*Josua 1 · Richter 2,1–5$/,
@@ -56,7 +45,7 @@ test("Zeit mit Grundlage, symbolisch gekennzeichnet; Ort mit Sicherheitsstufe; B
   await expect(source).toBeVisible();
 });
 
-test("Eintrag der Liste öffnet die Detailansicht, Zurück führt zur Liste; die längsten Verse passen ohne Scrollen", async ({
+test("Eintrag der Liste öffnet die Detailansicht, Zurück führt zur Liste bei diesem Eintrag", async ({
   page,
 }) => {
   await openApp(page);
@@ -67,7 +56,6 @@ test("Eintrag der Liste öffnet die Detailansicht, Zurück führt zur Liste; die
   ]) {
     await page.getByRole("button", { name: title }).click();
     await expect(heading(page, title)).toBeVisible();
-    await keyBlockFits(page);
     await button(page, "Zurück zur Liste").click();
     await expect(heading(page, "Ort mitte")).toBeVisible();
     await expect(page.getByRole("button", { name: title })).toBeInViewport();

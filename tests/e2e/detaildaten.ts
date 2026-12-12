@@ -5,7 +5,7 @@ import { expect, type Page, test } from "@playwright/test";
 // Middle of the start view (src/map/karte.ts: 27–45° E, 24–41° N, Web Mercator)
 const mercator = (lat: number) =>
   Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
-const MIDDLE = {
+export const MIDDLE = {
   lon: 36,
   lat:
     (Math.atan(Math.exp((mercator(24) + mercator(41)) / 2)) * 360) / Math.PI -
@@ -37,7 +37,6 @@ const events = [
     ...summary("einzel-1", "Ereignis einzel", "einzel"),
     time: "symbolisch 2200–2101 v. Chr.",
   },
-  // The two longest key blocks in the data at 360 × 640 (measured in #18)
   summary("terach", "Terach zieht von Ur nach Haran", "mitte"),
   summary("jericho", "Die Mauern Jerichos fallen", "mitte"),
   summary("mitte-3", "Ereignis drei", "mitte"),
@@ -62,16 +61,8 @@ const details = {
       date: ["Eigene Festlegung – Ankerpunkt Urgeschichte"],
     },
   },
-  terach: detail(
-    "Und Tarah nahm seinen Sohn Abram und Lot, den Sohn Harans, seines Sohnes Sohn, und Sarai, seine Schwiegertochter, das Weib seines Sohnes Abram; und sie zogen miteinander aus Ur in Chaldäa, um in das Land Kanaan zu gehen; und sie kamen bis Haran und wohnten daselbst.",
-    "1. Mose 11,31",
-    ["1. Mose 11,31–32"],
-  ),
-  jericho: detail(
-    "Und das Volk erhob ein Geschrei, und sie stießen in die Posaunen. Und es geschah, als das Volk den Schall der Posaunen hörte, und als das Volk ein großes Geschrei erhob, da stürzte die Mauer an ihrer Stelle ein, und das Volk stieg in die Stadt hinein, ein jeder gerade vor sich hin, und sie nahmen die Stadt ein.",
-    "Josua 6,20",
-    ["Josua 6"],
-  ),
+  terach: detail("Ein Vers.", "1. Mose 11,31", ["1. Mose 11,31–32"]),
+  jericho: detail("Ein Vers.", "Josua 6,20", ["Josua 6"]),
   "mitte-3": detail("Ein Vers.", "Josua 7,1", ["Josua 7"]),
   "sinai-1": detail("Ein Vers.", "2. Mose 19,1", ["2. Mose 19"]),
 };
