@@ -3,9 +3,10 @@ import { expect, type Page, test } from "@playwright/test";
 import { button, heading, MIDDLE, openPlace, sheet } from "./detaildaten";
 
 // Die längsten Angaben der echten Daten (dist/): Schlüsselvers und Erzählspanne
-// passen bei 320 × 640 ohne Scrollen ins halb offene Sheet, nichts steht über
-// (FR-42, NFR-08, #18). Die Auswahl hat eine feste Größe, damit die Laufzeit
-// nicht mit der Zahl der Ereignisse wächst (#110).
+// passen bei 320 und 360 × 640 ohne Scrollen ins halb offene Sheet, nichts steht
+// über (FR-42, NFR-08, #18). Beide Breiten, weil unter 360 px eine kleinere
+// Schrift gilt. Die Auswahl hat eine feste Größe, damit die Laufzeit nicht mit
+// der Zahl der Ereignisse wächst (#110).
 
 interface Summary {
   id: string;
@@ -68,26 +69,28 @@ const overhang = (page: Page) =>
     };
   });
 
-test(`bei 320 × 640 passen die ${COUNT} längsten Verse, Titel und Erzählangaben ins halb offene Sheet`, async ({
-  page,
-}) => {
-  test.skip(
-    test.info().project.name !== "mobil",
-    "die Breite setzt der Test selbst",
-  );
-  // The map then jumps instead of panning at every step.
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.setViewportSize({ width: 320, height: 640 });
-  await openSelection(page);
-  for (const [index, event] of selection.entries()) {
-    // Only the layout counts here; real clicks on Vor/Zurück are tested elsewhere.
-    // A click would first scroll the bar into view, which doubles the run time.
-    if (index > 0)
-      await button(page, "Nächstes Ereignis").dispatchEvent("click");
-    await expect(sheet(page)).toHaveAttribute("data-stage", "halb");
-    await expect(heading(page, event.title)).toBeVisible();
-    await expect(page.locator("figcaption")).toBeVisible();
-    expect(await overhang(page), event.id).toEqual({ below: 0, beside: 0 });
-  }
-  await expect(button(page, "Nächstes Ereignis")).toBeDisabled();
-});
+for (const width of [320, 360]) {
+  test(`bei ${width} × 640 passen die ${COUNT} längsten Verse, Titel und Erzählangaben ins halb offene Sheet`, async ({
+    page,
+  }) => {
+    test.skip(
+      test.info().project.name !== "mobil",
+      "die Breite setzt der Test selbst",
+    );
+    // The map then jumps instead of panning at every step.
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.setViewportSize({ width, height: 640 });
+    await openSelection(page);
+    for (const [index, event] of selection.entries()) {
+      // Only the layout counts here; real clicks on Vor/Zurück are tested elsewhere.
+      // A click would first scroll the bar into view, which doubles the run time.
+      if (index > 0)
+        await button(page, "Nächstes Ereignis").dispatchEvent("click");
+      await expect(sheet(page)).toHaveAttribute("data-stage", "halb");
+      await expect(heading(page, event.title)).toBeVisible();
+      await expect(page.locator("figcaption")).toBeVisible();
+      expect(await overhang(page), event.id).toEqual({ below: 0, beside: 0 });
+    }
+    await expect(button(page, "Nächstes Ereignis")).toBeDisabled();
+  });
+}
