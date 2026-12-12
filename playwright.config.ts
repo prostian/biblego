@@ -4,13 +4,15 @@ const baseURL = "http://localhost:4173";
 
 export default defineConfig({
   testDir: "tests/e2e",
+  // One at a time: the fps test must not share the CPU with other tests (#48).
+  workers: 1,
   use: { baseURL },
   webServer: [
     { command: "npm run preview", url: baseURL, reuseExistingServer: true },
-    // Testseite des Leistungstests (karte-leistung.spec.ts), nicht in dist/
+    // Testseite der Karte (testkarte.html), nicht in dist/
     {
       command: "npx vite --port 5174 --strictPort",
-      url: "http://localhost:5174/tests/e2e/karte-leistung.html",
+      url: "http://localhost:5174/tests/e2e/testkarte.html",
       reuseExistingServer: true,
     },
   ],
