@@ -1,6 +1,13 @@
 <script setup lang="ts">
 import { ref, useTemplateRef } from "vue";
-import { KartenAnsicht, KartenQuellen, OrtsListe } from "../features/karte";
+import { type EventSummary, loadBasePackage } from "../data/grundpaket";
+import { EreignisDetail } from "../features/detail";
+import {
+  eventsAt,
+  KartenAnsicht,
+  KartenQuellen,
+  OrtsListe,
+} from "../features/karte";
 import BottomSheet from "../ui/BottomSheet.vue";
 import KategorieLegende from "../ui/KategorieLegende.vue";
 import { texts } from "../ui/texte";
@@ -14,12 +21,39 @@ const mapFailed = ref(!("WebGL2RenderingContext" in window));
 // template refs before mounted hooks, so the sheet is there when the map starts.
 const sheet = useTemplateRef<InstanceType<typeof BottomSheet>>("sheet");
 const sheetHeight = () => sheet.value?.$el.offsetHeight ?? 0;
+const map = useTemplateRef<InstanceType<typeof KartenAnsicht>>("map");
 
-// Until #20 puts it into the URL as /ort/<id>, the chosen place lives here (#17).
+// Until #20 puts them into the URL as /ort/<id> and /ereignis/<id>, the chosen
+// place and event live here.
 const place = ref<string>();
-function showPlace(placeId: string) {
+const event = ref<EventSummary>();
+// Several events at the place of the event: back leads to their list.
+const listed = ref(false);
+// The list returns to the event that was opened from it.
+const viewed = ref<string>();
+
+/** One event opens its detail, several open the list (FR-12). */
+async function showPlace(placeId: string) {
+  const here = eventsAt(placeId, await loadBasePackage());
+  if (here.length === 1) return showEvent(here[0]);
   place.value = placeId;
-  sheet.value?.open();
+  event.value = undefined;
+  await sheet.value?.open();
+}
+
+/** Opens the detail and pans the place above the sheet (FR-13). */
+async function showEvent(chosen: EventSummary) {
+  listed.value = eventsAt(chosen.place, await loadBasePackage()).length > 1;
+  place.value = chosen.place;
+  event.value = chosen;
+  viewed.value = chosen.id;
+  await sheet.value?.open();
+  map.value?.focus(chosen.place);
+}
+
+function close() {
+  place.value = undefined;
+  event.value = undefined;
 }
 </script>
 
@@ -27,7 +61,9 @@ function showPlace(placeId: string) {
   <WebglHinweis v-if="mapFailed" />
   <template v-else>
     <KartenAnsicht
+      ref="map"
       :covered-bottom="sheetHeight"
+      :chosen="place"
       @failed="mapFailed = true"
       @select="showPlace"
     />
@@ -35,11 +71,22 @@ function showPlace(placeId: string) {
       <template #kopf>
         <KartenQuellen />
       </template>
+      <EreignisDetail
+        v-if="event"
+        :key="event.id"
+        :event="event"
+        :listed="listed"
+        @close="close"
+        @list="event = undefined"
+        @select="showEvent"
+      />
       <OrtsListe
-        v-if="place"
+        v-else-if="place"
         :key="place"
         :place-id="place"
-        @close="place = undefined"
+        :selected="viewed"
+        @close="close"
+        @select="showEvent"
       />
       <template v-else>
         <h2>{{ texts.legend }}</h2>

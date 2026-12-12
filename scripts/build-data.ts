@@ -1,6 +1,7 @@
 /** Erzeugt aus data/ die ausgelieferten Datenpakete in dist/data (ADR 0001). */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { loadDataset } from "./datenpruefung.ts";
+import { detailPackages } from "./detailpaket.ts";
 import { basePackage } from "./grundpaket.ts";
 import { extractKeyVerses } from "./schluesselverse.ts";
 
@@ -8,15 +9,18 @@ const OUT = "dist/data";
 
 try {
   const dataset = loadDataset("data");
-  const keyVerses = extractKeyVerses(dataset);
   const base = basePackage(dataset);
-  mkdirSync(OUT, { recursive: true });
-  writeFileSync(`${OUT}/schluesselverse.json`, JSON.stringify(keyVerses));
+  const details = detailPackages(dataset, extractKeyVerses(dataset));
+  mkdirSync(`${OUT}/buch`, { recursive: true });
   writeFileSync(`${OUT}/grundpaket.json`, JSON.stringify(base));
-  const count = Object.keys(keyVerses).length;
-  console.log(`${count} Schlüsselverse nach ${OUT}/schluesselverse.json`);
+  for (const [book, events] of Object.entries(details)) {
+    writeFileSync(`${OUT}/buch/${book}.json`, JSON.stringify(events));
+  }
   console.log(
     `${base.events.length} Ereignisse an ${base.places.length} Orten nach ${OUT}/grundpaket.json`,
+  );
+  console.log(
+    `Detailpakete für ${Object.keys(details).length} Bücher nach ${OUT}/buch/`,
   );
 } catch (error) {
   console.error((error as Error).message);

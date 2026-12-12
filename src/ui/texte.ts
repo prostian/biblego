@@ -10,6 +10,33 @@ export const texts = {
     events: (count: number) =>
       count === 1 ? "1 Ereignis" : `${count} Ereignisse`,
   },
+  detail: {
+    backToList: "Zurück zur Liste",
+    close: "Schließen",
+    steps: "Ereignisse der Reihe nach",
+    previous: "Voriges Ereignis",
+    next: "Nächstes Ereignis",
+    share: "Teilen",
+    copied: "Link kopiert",
+    notCopied: (link: string) => `Kopieren nicht möglich. Link: ${link}`,
+    quoted: (verse: string) => `„${verse}“`,
+    wholeStory: "Die ganze Erzählung:",
+    place: "Ort",
+    time: "Zeit",
+    basis: "Grundlage:",
+    story: "Teil von",
+    position: (title: string, position: number, count: number) =>
+      `${title} (${position} von ${count})`,
+    confidence: {
+      secure: "Lage gesichert",
+      probable: "Lage wahrscheinlich",
+      disputed: "Lage umstritten",
+      unknown: "Lage unbekannt",
+    } as Record<string, string>,
+    sources: "Belege",
+    placeSources: "Lage",
+    dateSources: "Datierung",
+  },
   webglHint: {
     title: "BibleGo kann hier nicht starten",
     cause:

@@ -75,11 +75,11 @@ Beschriftungen auf der Karte haben einen **Halo** von 3 px in der Farbe des Unte
 
 Die Karte füllt den ganzen Bildschirm, der Bereich unten liegt darüber (FR-11, `src/ui/BottomSheet.vue`).
 
-- **Drei Stufen:** nur Kopfleiste, halb (Inhalt 40 % der Bildschirmhöhe), voll (bis 24 px unter den oberen Rand). Antippen der Griffleiste schaltet weiter, Wischen rastet auf der nächsten Stufe ein. Die Startansicht zeigt nur die Kopfleiste; der Kartenausschnitt richtet sich nach der Fläche darüber, Israel und das östliche Mittelmeer stehen dort in der Mitte.
+- **Drei Stufen:** nur Kopfleiste, halb (Inhalt 55 % der Bildschirmhöhe; so passen Titel, Schlüsselvers und Erzählspanne jedes Ereignisses bei 360 × 640 ohne Scrollen, #18), voll (bis 24 px unter den oberen Rand). Antippen der Griffleiste schaltet weiter, Wischen rastet auf der nächsten Stufe ein. Die Startansicht zeigt nur die Kopfleiste; der Kartenausschnitt richtet sich nach der Fläche darüber, Israel und das östliche Mittelmeer stehen dort in der Mitte.
 - **Kopfleiste:** Griffleiste (44 px hoch, Strich 36 × 4 px in `--ink-muted`) und 8 px darunter die Namensnennung der Karte.
 - **Breite Bildschirme** (ab 40 rem, also auch Querformat am Handy): Das Sheet sitzt links, höchstens 24 rem und die halbe Breite. Ganz geöffnet ist es die Seitenleiste, daneben bleibt die Karte bedienbar.
 - **Aussehen:** Hintergrund `--panel`, Ecken oben `--radius`, leichter Schatten nach oben. Die Safe Areas sind Innenabstand.
-- **Inhalt beim Start:** die Legende der Ereignissymbole. Antippen eines Orts zeigt dessen Auswahlliste (siehe unten); das Detail folgt mit #18.
+- **Inhalt beim Start:** die Legende der Ereignissymbole. Antippen eines Orts mit einem Ereignis zeigt dessen Detail, mit mehreren die Auswahlliste (beide unten).
 
 ## Namensnennung der Karte
 
@@ -99,18 +99,31 @@ Die Karte füllt den ganzen Bildschirm, der Bereich unten liegt darüber (FR-11,
 
 - **Ein Marker je Ort.** Orte mit denselben Koordinaten (Sichem und Sychar, Goschen und Ramses, Pnuel und Mahanajim) teilen sich einen Marker; die Liste nennt beide.
 - **Gruppen** bilden Orte, die auf dem Bildschirm näher als 25 px beieinanderliegen. Antippen zoomt so weit, dass alle Orte der Gruppe über dem Sheet stehen, mit 44 px Rand.
+- **Gewählter Ort:** Solange seine Liste oder ein Ereignis an ihm offen ist, steht sein Marker einzeln über allen Gruppen; die Gruppe darunter zählt ihn weiter mit. Sonst läge er nach dem Schwenken oft in einer Gruppe (Jerusalem bei Stufe 5,5 in einer mit 152 Ereignissen), getrennt erst ab etwa Stufe 10.
 - **Treffer:** Ein Tippen trifft den Marker im Umkreis von 44 px; liegt ein Marker direkt unter dem Finger, gewinnt dieser.
 
 Darstellung der Unsicherheit (gesichert, wahrscheinlich, umstritten, geerbt) folgt mit #19.
 
 ## Auswahlliste eines Orts
 
-Antippen eines Orts öffnet seine Liste im Sheet, mindestens auf halber Höhe (FR-12, `src/features/karte/OrtsListe.vue`).
+Antippen eines Orts mit mehreren Ereignissen öffnet seine Liste im Sheet, mindestens auf halber Höhe (FR-12, `src/features/karte/OrtsListe.vue`).
 
 - **Kopf:** Ortsname als Überschrift, darunter die Zahl der Ereignisse in 14 px `--ink-muted`; rechts „Liste schließen“ (×, 44 px), zurück zur Legende.
-- **Eintrag:** Marker mit Kategoriesymbol, Titel, darunter „Bibelstelle · Zeitspanne“ in 14 px `--ink-muted`.
+- **Eintrag:** Marker mit Kategoriesymbol, Titel, darunter „Bibelstelle · Zeitspanne“ in 14 px `--ink-muted`. Der ganze Eintrag ist die Schaltfläche zur Detailansicht; zurück öffnet die Liste bei diesem Eintrag.
 - **Reihenfolge:** chronologisch, bei gleicher Spanne in Erzählreihenfolge. Ein nicht datierbares Ereignis steht hinter dem datierten, das ihm in der Erzählung vorausgeht.
 - **Viele Ereignisse:** Ab 20 Einträgen Abschnitte je Buch mit dem Buchnamen als Überschrift. Darüber Sprungmarken mit den Buchkürzeln; die Leiste bleibt beim Scrollen oben stehen und lässt sich waagrecht wischen.
+
+## Detailansicht eines Ereignisses
+
+Antippen eines Eintrags oder eines Orts mit einem Ereignis öffnet das Detail im Sheet, mindestens auf halber Höhe (FR-13, `src/features/detail/`).
+
+- **Kopf:** Titel als Überschrift (22 px). Liegen am Ort mehrere Ereignisse, steht links „Zurück zur Liste“ (←, 44 px), sonst rechts „Schließen“ (×, 44 px), zurück zur Legende.
+- **Bibeltext (FR-42):** der Schlüsselvers in Anführungszeichen, 17 px Literata, Zeilenhöhe 1,5; unter 360 px Breite 16 px, Zeilenhöhe 1,4. Darunter in 14 px `--ink-muted` die Stelle mit der Übersetzung, z. B. „Josua 6,20 (Elberfelder 1905)“, und „Die ganze Erzählung:“ mit allen Stellen der Handlung, getrennt durch „ · “. Eine Stelle bricht nicht um. Kein Aufklappen. Bei halb offenem Sheet sind Titel, Vers und Erzählspanne ohne Scrollen zu sehen, bei 360 und 320 px Breite (`detail-alle.spec.ts` prüft alle Ereignisse).
+- **Leiste:** „Voriges Ereignis“ (‹), „Nächstes Ereignis“ (›) und „Teilen“, je mindestens 44 px. Vor/Zurück folgt der Reihenfolge des Grundpakets (chronologisch, Ereignisse mit Ort); am Anfang und Ende ist die Taste gesperrt. „Teilen“ kopiert den Link `/ereignis/<id>` und meldet „Link kopiert“ darunter.
+- **Angaben:** Zusammenfassung; dann „Ort“ mit Sicherheitsstufe („Lage wahrscheinlich“), „Zeit“ mit „Grundlage:“ aus den Belegen der Datierung, „Teil von“ mit Strang und Stelle darin („Josefsgeschichte (1 von 3)“). Bezeichnungen 14 px `--ink-muted`.
+- **Belege:** eingeklappt unter „Belege“ (Literata 600, 44 px hoch), gegliedert nach Lage und Datierung.
+- **Karte:** Beim Öffnen und bei Vor/Zurück schwenkt sie den Ort in die Mitte der Fläche über dem Sheet und zoomt dabei mindestens auf Stufe 5,5. Weiter draußen ließe `maxBounds` Orte im Süden (Sinai, Bethlehem) unter dem Sheet. Jede Berührung der Karte bricht das Schwenken ab; bei `prefers-reduced-motion` springt die Karte. Wischen nach unten schließt das Sheet, die Karte bleibt, wo sie ist.
+- **Daten:** Titel, Stelle, Zeit und Ort aus dem Grundpaket; Vers, Stellen, Zusammenfassung, Sicherheitsstufe, Strang und Belege aus dem Detailpaket des Buchs (`data/buch/<buch>.json`), geladen beim ersten Öffnen.
 
 ## Symbole
 

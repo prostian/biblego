@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import type { EventSummary } from "../../data/grundpaket";
-import { placeMarkers, placesAt } from "./ortsmarker";
+import { eventsAt, placeMarkers, placesAt } from "./ortsmarker";
 
 const places = [
   { id: "sichem", name: "Sichem", lon: 35.28, lat: 32.21 },
@@ -48,4 +48,16 @@ test("Orte mit derselben Koordinate teilen sich einen Marker, sonst wäre einer 
     "sichem",
     "sychar",
   ]);
+});
+
+test("Ereignisse an einer Stelle: auch die des Orts mit derselben Koordinate", () => {
+  const withSychar = [...events, event("sychar", "verkuendigung")];
+  const here = eventsAt("sychar", { places, events: withSychar });
+  expect(here.map(({ place }) => place)).toEqual([
+    "sichem",
+    "sichem",
+    "sichem",
+    "sychar",
+  ]);
+  expect(eventsAt("emmaus", { places, events })).toEqual([]);
 });

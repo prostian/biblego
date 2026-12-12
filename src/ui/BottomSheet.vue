@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, useTemplateRef } from "vue";
+import { nextTick, ref, useTemplateRef } from "vue";
 import { texts } from "./texte";
 
 /** Only the header, about half the screen, full height (FR-11). */
@@ -47,15 +47,22 @@ function endDrag() {
   dragHeight.value = undefined;
 }
 
+// Halfway between the heights of the stages: 0, 55 % and about 85 %.
 function nearestStage(shareOfScreen: number): Stage {
-  if (shareOfScreen < 0.2) return "griff";
-  return shareOfScreen < 0.6 ? "halb" : "voll";
+  if (shareOfScreen < 0.25) return "griff";
+  return shareOfScreen < 0.7 ? "halb" : "voll";
 }
 
 defineExpose({
-  /** Opens at least to half height, e.g. for the list of a place (FR-12). */
-  open() {
+  /**
+   * Opens at least to half height, e.g. for the list of a place (FR-12).
+   * Resolves once the sheet has its new height, so the map can pan to fit (FR-13).
+   */
+  async open() {
     if (stage.value === "griff") stage.value = "halb";
+    await nextTick();
+    const growing = body.value!.getAnimations().map(({ finished }) => finished);
+    await Promise.allSettled(growing);
   },
 });
 </script>
@@ -154,8 +161,10 @@ defineExpose({
   content-visibility: hidden;
 }
 
+/* 55 %: So passen Titel, Schlüsselvers und Erzählspanne jedes Ereignisses
+   bei 360 × 640 ohne Scrollen hinein (#18). */
 [data-stage="halb"] .inhalt {
-  height: 40dvh;
+  height: 55dvh;
 }
 
 /* Die Höchsthöhe des Sheets begrenzt den Inhalt. */
