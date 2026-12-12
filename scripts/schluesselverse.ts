@@ -11,7 +11,7 @@ interface EventRecord {
   id: string;
   key_verse: BibleRef;
 }
-interface KeyVerse {
+export interface KeyVerse {
   text: string;
   translation: string;
 }
