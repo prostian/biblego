@@ -776,6 +776,9 @@
     "name": {
       "de": "Ahasveros"
     },
+    "common_name": {
+      "de": "Xerxes"
+    },
     "aliases": [
       "Xerxes I."
     ]
@@ -784,6 +787,9 @@
     "id": "artaxerxes",
     "name": {
       "de": "Artasasta"
+    },
+    "common_name": {
+      "de": "Artaxerxes"
     },
     "aliases": [
       "Artaxerxes I."

@@ -42,3 +42,22 @@ test("nur Orte und Bücher, die in den Ereignissen vorkommen", () => {
     "2koen": { name: "2 Könige", abbr: "2 Kön" },
   });
 });
+
+test("gängiger Name in Klammern hinter Ort und Name im Titel (#111)", () => {
+  const withCommonNames = basePackage(
+    examplesWith({
+      "places/7/common_name": { de: "Babylon" },
+      "persons/1/common_name": { de: "Joseph" },
+    }),
+  );
+  expect(withCommonNames.places.find(({ id }) => id === "babel")?.name).toBe(
+    "Babel (Babylon)",
+  );
+  expect(withCommonNames.events.map(({ title }) => title)).toEqual(
+    expect.arrayContaining([
+      "Turmbau zu Babel (Babylon)",
+      "Josef (Joseph) wird in Dotan an Händler verkauft",
+      "Josef (Joseph) im Haus Potifars",
+    ]),
+  );
+});

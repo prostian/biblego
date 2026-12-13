@@ -256,6 +256,9 @@
     "name": {
       "de": "Susan"
     },
+    "common_name": {
+      "de": "Susa"
+    },
     "aliases": [
       "Susa",
       "Schuschan"
@@ -289,6 +292,9 @@
     "id": "ekbatana",
     "name": {
       "de": "Achmetha"
+    },
+    "common_name": {
+      "de": "Ekbatana"
     },
     "aliases": [
       "Ekbatana",
@@ -1987,6 +1993,9 @@
     "name": {
       "de": "Wüste Juda"
     },
+    "common_name": {
+      "de": "Judäische Wüste"
+    },
     "aliases": [
       "Judäische Wüste"
     ],
@@ -1998,6 +2007,9 @@
     "id": "totes-meer",
     "name": {
       "de": "Salzmeer"
+    },
+    "common_name": {
+      "de": "Totes Meer"
     },
     "aliases": [
       "Totes Meer"
@@ -3817,6 +3829,9 @@
     "name": {
       "de": "Noph"
     },
+    "common_name": {
+      "de": "Memphis"
+    },
     "aliases": [
       "Memphis",
       "Nof"
@@ -4748,6 +4763,9 @@
     "name": {
       "de": "Schönhafen"
     },
+    "common_name": {
+      "de": "Guthafen"
+    },
     "aliases": [
       "Guthafen auf Kreta",
       "Kaloi Limenes"
@@ -4781,6 +4799,9 @@
     "id": "malta",
     "name": {
       "de": "Melite"
+    },
+    "common_name": {
+      "de": "Malta"
     },
     "aliases": [
       "Malta"

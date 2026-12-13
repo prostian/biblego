@@ -61,6 +61,7 @@ Kapitel und Verse aus `refs` und `key_verse` müssen im Volltext der Übersetzun
 - **Hauptname:** Schreibt die Übersetzung denselben Namen verschieden (Mose, Moses), gilt die häufigste Schreibung. Zähl dafür nur Stellen, die diese Person oder diesen Ort meinen.
 - Kommt ein Name in der Übersetzung nicht vor (Qumran, Masada), nimm die übliche deutsche Form. Feste Bezeichnungen heutiger Fundstücke bleiben (Mescha-Stele, Kyros-Zylinder).
 - Andere Schreibungen werden Aliase, bei Büchern `alt_names`. Verse bleiben wörtlich.
+- **Gängiger Name:** Weicht der Elberfelder-Name deutlich vom gängigen ab (Noph – Memphis, Melite – Malta, Salzmeer – Totes Meer), trag den gängigen in `common_name` ein. Titel, Auswahlliste und Ortsangabe zeigen ihn dann in Klammern dahinter: „Der Schiffbruch vor Melite (Malta)“. Schreib ihn nicht selbst in den Titel, und nenn den Namen im Titel ungebeugt, sonst findet der Build ihn nicht. In Bibelkreisen bekannte Namen bekommen keinen Zusatz (Babel, Kores).
 
 ### 7. Personen und Orte müssen in der Stelle vorkommen
 
