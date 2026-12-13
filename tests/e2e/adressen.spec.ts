@@ -1,5 +1,13 @@
 import { expect, type Page, test } from "@playwright/test";
-import { button, heading, openApp, openPlace, sheet } from "./detaildaten";
+import {
+  button,
+  heading,
+  MIDDLE,
+  openApp,
+  openAt,
+  openPlace,
+  sheet,
+} from "./detaildaten";
 
 // Deutsche Pfade, Deep-Links und alte bibleland-Links (FR-15, #20)
 
@@ -78,4 +86,25 @@ test("Alte und noch nicht gebaute Pfade liefern nie 404, sondern die Startansich
     await expect(page.getByRole("region", { name: "Karte" })).toBeVisible();
     await expect(hint(page)).toHaveCount(0);
   }
+});
+
+test("Die Kartenposition steht in der URL: Neuladen und Zurück stellen den Ausschnitt wieder her", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  // A view with „einzel“ in the middle of the map
+  const view = `#karte=6/${MIDDLE.lat.toFixed(2)}/${MIDDLE.lon - 3}`;
+  await openApp(page, undefined, `/${view}`);
+  await page.reload();
+  const map = (await page
+    .getByRole("region", { name: "Karte" })
+    .boundingBox())!;
+  const middle = { x: map.x + map.width / 2, y: map.y + map.height / 2 };
+  await openAt(page, middle, "Ereignis einzel");
+  // The detail pans the place above the sheet, back restores the view.
+  await expect(page).not.toHaveURL(new RegExp(`${view}$`));
+  await page.goBack();
+  await expect(page).toHaveURL(new RegExp(`/${view}$`));
+  await expect(sheet(page)).toHaveAttribute("data-stage", "griff");
+  await openAt(page, middle, "Ereignis einzel");
 });

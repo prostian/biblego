@@ -133,7 +133,15 @@ export const button = (page: Page, name: string) =>
   page.getByRole("button", { name, exact: true });
 
 export async function openPlace(page: Page, placeId: string, title: string) {
-  const point = await startPosition(page, placeId);
+  await openAt(page, await startPosition(page, placeId), title);
+}
+
+/** Taps the pin at `point` until the sheet shows `title`. */
+export async function openAt(
+  page: Page,
+  point: { x: number; y: number },
+  title: string,
+) {
   // Retried until the map has drawn its markers.
   await expect(async () => {
     await tapPin(page, point);

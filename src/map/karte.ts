@@ -13,6 +13,11 @@ import { createStyle } from "./stil";
 // MapLibre 6 loads its worker as a separate file; Vite has to hand over its URL.
 maplibregl.setWorkerUrl(workerUrl);
 maplibregl.addProtocol("pmtiles", new Protocol().tile);
+// Chrome fires hashchange on back only within one path: back to another view
+// restores its map position (#karte=…) all the same (#20).
+addEventListener("popstate", () =>
+  dispatchEvent(new HashChangeEvent("hashchange")),
+);
 
 type MapOptions = MarkerOptions & { title: string };
 
@@ -75,6 +80,9 @@ export function createMap(
     ],
     // The app shows mapCredits next to the map instead (FR-11).
     attributionControl: false,
+    // Zoom and centre in the URL, e.g. #karte=7/31.78/35.23: reload and back
+    // restore the view; without it the bounds above apply (#20).
+    hash: "karte",
     locale: { "Map.Title": title },
   });
   const loaded = map.once("load");
