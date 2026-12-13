@@ -1,25 +1,23 @@
 <script setup lang="ts">
-import { ref } from "vue";
 import { mapCredits } from "../../map/stil";
 import { texts } from "../../ui/texte";
 
-// One line next to the map, full text on request (FR-11, OSMF attribution guidelines).
-const open = ref(false);
+// One line next to the map (FR-11, OSMF attribution guidelines); the legend
+// behind the info button lists the full text (#19).
+const emit = defineEmits<{ legend: [] }>();
 </script>
 
 <template>
   <div class="quellen">
-    <ul id="kartenquellen" :class="{ offen: open }">
+    <ul id="kartenquellen">
       <li v-for="credit in mapCredits" :key="credit.text">
         <a :href="credit.url">{{ credit.text }}</a>
       </li>
     </ul>
     <button
       type="button"
-      :aria-label="texts.mapCredits"
-      :aria-expanded="open"
-      aria-controls="kartenquellen"
-      @click="open = !open"
+      :aria-label="texts.legend.title"
+      @click="emit('legend')"
     >
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="12" r="9.5" />
@@ -47,10 +45,6 @@ ul {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-}
-
-.offen {
-  white-space: normal;
 }
 
 li {

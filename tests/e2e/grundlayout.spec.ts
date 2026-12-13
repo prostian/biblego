@@ -4,8 +4,7 @@ import { expect, type Page, test } from "@playwright/test";
 const sheet = (page: Page) => page.locator("[data-stage]");
 const grip = (page: Page) => page.getByRole("button", { name: /^Bereich/ });
 const credits = (page: Page) => page.locator("#kartenquellen");
-const info = (page: Page) =>
-  page.getByRole("button", { name: "Quellen der Karte" });
+const info = (page: Page) => page.getByRole("button", { name: "Legende" });
 
 async function open(page: Page, size?: { width: number; height: number }) {
   if (size) await page.setViewportSize(size);
@@ -87,7 +86,7 @@ test("Startansicht: Karte ohne Pop-up, das Sheet zeigt nur seine Kopfleiste", as
 });
 
 for (const width of [360, 320]) {
-  test(`Namensnennung bei ${width} px: eine Zeile, aufklappbar, nicht über der Karte`, async ({
+  test(`Namensnennung bei ${width} px: eine Zeile, nicht über der Karte; voller Wortlaut in der Legende`, async ({
     page,
   }) => {
     await open(page, { width, height: 640 });
@@ -102,14 +101,14 @@ for (const width of [360, 320]) {
     expect((await credits(page).boundingBox())!.y).toBeGreaterThanOrEqual(
       (await box(page, "[data-stage]")).y,
     );
+    // The info button opens the legend, which ends with the full credits (#19).
     await info(page).click();
-    await expect(info(page)).toHaveAttribute("aria-expanded", "true");
-    await expect(
-      page.getByRole("link", { name: /Eurostat\/GISCO/ }),
-    ).toBeVisible();
-    expect((await credits(page).boundingBox())!.height).toBeGreaterThan(
-      oneLine * 2,
-    );
+    await expect(sheet(page)).toHaveAttribute("data-stage", "halb");
+    const full = page.getByRole("heading", { name: "Quellen der Karte" });
+    await full.scrollIntoViewIfNeeded();
+    const legend = page.locator(".inhalt");
+    for (const name of [/OpenStreetMap/, /Natural Earth/, /Eurostat\/GISCO/])
+      await expect(legend.getByRole("link", { name })).toBeVisible();
   });
 }
 

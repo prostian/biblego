@@ -2,7 +2,11 @@
 export const texts = {
   mapTitle: "Karte",
   mapCredits: "Quellen der Karte",
-  legend: "Legende",
+  legend: {
+    title: "Legende",
+    place: "Lage des Orts",
+    unknown: "Lage unbekannt: kein Marker",
+  },
   sheet: { grow: "Bereich vergrößern", shrink: "Bereich verkleinern" },
   placeList: {
     close: "Liste schließen",
