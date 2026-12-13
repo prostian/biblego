@@ -1,6 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 import {
   button,
+  focusPosition,
   heading,
   MIDDLE,
   openApp,
@@ -58,6 +59,48 @@ test("Zurück geht Schritt für Schritt: Detail, Liste, Startansicht; die Legend
   await page.goBack();
   await expect(sheet(page)).toHaveAttribute("data-stage", "griff");
 });
+
+test("Verschieben und Zoomen der Karte legt keine Schritte an: Zurück führt zur vorigen Ansicht", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await openApp(page);
+  await openPlace(page, "mitte", "Ort mitte");
+  await moveMap(page);
+  await page.getByRole("button", { name: /^Ereignis drei/ }).click();
+  await expect(heading(page, "Ereignis drei")).toBeVisible();
+  await moveMap(page);
+  await button(page, "Legende").click();
+  await expect(heading(page, "Legende")).toBeVisible();
+  await moveMap(page);
+
+  await page.goBack();
+  await expect(heading(page, "Ereignis drei")).toBeVisible();
+  await expect(page).toHaveURL(/\/ereignis\/mitte-3#karte=/);
+  await page.goBack();
+  await expect(heading(page, "Ort mitte")).toBeVisible();
+  await expect(page).toHaveURL(/\/ort\/mitte#karte=/);
+  await page.goBack();
+  await expect(sheet(page)).toHaveAttribute("data-stage", "griff");
+  await expect(page).toHaveURL(startView);
+});
+
+/** Pans and zooms the map above the sheet; the history must not grow. */
+async function moveMap(page: Page) {
+  const steps = await page.evaluate(() => history.length);
+  const url = page.url();
+  const { x, y } = await focusPosition(page);
+  for (const dy of [-40, 40]) {
+    await page.mouse.move(x + 60, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 20, y + dy, { steps: 5 });
+    await page.mouse.up();
+    await page.mouse.wheel(0, dy * 5);
+  }
+  // The map writes its new position into the URL, without a new step.
+  await expect(page).not.toHaveURL(url);
+  expect(await page.evaluate(() => history.length)).toBe(steps);
+}
 
 test("Unbekannte IDs führen zur Startansicht mit kurzem Hinweis", async ({
   page,
