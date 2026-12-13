@@ -1,0 +1,104 @@
+[
+  {
+    "id": "grosses-meer",
+    "kind": "sea",
+    "name": { "de": "Großes Meer" },
+    "common_name": { "de": "Mittelmeer" },
+    "labels": [
+      { "lon": 19.5, "lat": 34.5 },
+      { "lon": 31.5, "lat": 32.6, "maxzoom": 7 },
+      { "lon": 34.45, "lat": 32.55, "angle": -80, "minzoom": 7 }
+    ],
+    "sources": [
+      { "type": "bible", "ref": "Num 34,6", "note": "„das große Meer“" },
+      {
+        "type": "dataset",
+        "dataset": "protomaps-osm",
+        "note": "name:de „Mittelmeer“"
+      }
+    ]
+  },
+  {
+    "id": "rotes-meer",
+    "kind": "sea",
+    "name": { "de": "Rotes Meer" },
+    "labels": [{ "lon": 35.9, "lat": 25.3, "angle": 60 }],
+    "sources": [
+      { "type": "bible", "ref": "Hebr 11,29", "note": "„das Rote Meer“" }
+    ]
+  },
+  {
+    "id": "salzmeer",
+    "kind": "lake",
+    "name": { "de": "Salzmeer" },
+    "common_name": { "de": "Totes Meer" },
+    "labels": [{ "lon": 35.5, "lat": 31.5, "angle": -81, "minzoom": 7 }],
+    "sources": [
+      { "type": "bible", "ref": "Gen 14,3", "note": "„das Salzmeer“" },
+      {
+        "type": "dataset",
+        "dataset": "protomaps-osm",
+        "note": "name:de „Totes Meer“"
+      }
+    ]
+  },
+  {
+    "id": "see-genezareth",
+    "kind": "lake",
+    "name": { "de": "See Genezareth" },
+    "labels": [{ "lon": 35.67, "lat": 32.83, "anchor": "left", "minzoom": 6 }],
+    "sources": [
+      { "type": "bible", "ref": "Lk 5,1", "note": "„an dem See Genezareth“" }
+    ]
+  },
+  {
+    "id": "jordan",
+    "kind": "river",
+    "name": { "de": "Jordan" },
+    "labels": [
+      { "lon": 35.57, "lat": 32.25, "angle": -89, "anchor": "bottom", "minzoom": 6 }
+    ],
+    "sources": [
+      { "type": "bible", "ref": "Mt 3,13", "note": "„an den Jordan“" }
+    ]
+  },
+  {
+    "id": "nil",
+    "kind": "river",
+    "name": { "de": "Nil" },
+    "labels": [
+      { "lon": 30.9, "lat": 27.67, "angle": -83, "anchor": "bottom" }
+    ],
+    "sources": [
+      { "type": "bible", "ref": "Jes 19,7", "note": "„am Ufer des Nil“" }
+    ]
+  },
+  {
+    "id": "euphrat",
+    "kind": "river",
+    "name": { "de": "Euphrat" },
+    "labels": [
+      { "lon": 40.66, "lat": 34.78, "angle": 47, "anchor": "bottom" }
+    ],
+    "sources": [
+      { "type": "bible", "ref": "Jer 13,4", "note": "„geh an den Euphrat“" }
+    ]
+  },
+  {
+    "id": "hiddekel",
+    "kind": "river",
+    "name": { "de": "Hiddekel" },
+    "common_name": { "de": "Tigris" },
+    "labels": [
+      { "lon": 43.71, "lat": 34.6, "angle": 64, "anchor": "bottom" }
+    ],
+    "sources": [
+      {
+        "type": "bible",
+        "ref": "Dan 10,4",
+        "note": "„des großen Stromes, das ist der Hiddekel“"
+      },
+      { "type": "dataset", "dataset": "protomaps-osm", "note": "name:de „Tigris“" }
+    ]
+  }
+]

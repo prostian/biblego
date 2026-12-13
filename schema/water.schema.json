@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://biblego.info/schema/water.schema.json",
+  "title": "Gewässername der Karte im Atlas-Maßstab (FR-17a)",
+  "description": "Eigene deutsche Namen für Meere, Seen und große Flüsse. Die Basiskarte liefert sie erst ab Zoom 9 oder an anderer Stelle (#103).",
+  "type": "object",
+  "required": ["id", "kind", "name", "labels", "sources"],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "kind": {
+      "enum": ["sea", "lake", "river"],
+      "description": "Bestimmt die Darstellung (docs/design.md): Meer 15 px gesperrt, See und Fluss 13 px; Flüsse mit Halo Papier."
+    },
+    "name": {
+      "$ref": "common.schema.json#/$defs/i18nText",
+      "description": "Schreibweise der Elberfelder, wo der Name im Bibeltext vorkommt, sonst gängiger deutscher Name."
+    },
+    "common_name": {
+      "$ref": "common.schema.json#/$defs/i18nText",
+      "description": "Gängiger Name, wenn der Elberfelder-Name abweicht. Die Karte setzt ihn in Klammern dahinter, z. B. „Salzmeer (Totes Meer)“ (#111)."
+    },
+    "labels": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Wo der Name steht. Große Gewässer können mehrere Stellen haben, je eine für einen Zoombereich.",
+      "items": {
+        "type": "object",
+        "required": ["lon", "lat"],
+        "properties": {
+          "lon": {
+            "$ref": "common.schema.json#/$defs/lon"
+          },
+          "lat": {
+            "$ref": "common.schema.json#/$defs/lat"
+          },
+          "angle": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90,
+            "description": "Drehung im Uhrzeigersinn in Grad, z. B. entlang eines Flusses. Gedrehte Namen brechen nicht um."
+          },
+          "anchor": {
+            "enum": ["left", "right", "top", "bottom"],
+            "description": "Seite des Namens, die am Punkt liegt; ohne Angabe die Mitte. „bottom“ setzt einen Flussnamen neben die Linie."
+          },
+          "minzoom": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 24
+          },
+          "maxzoom": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 24,
+            "description": "Erste Zoomstufe, ab der der Name hier nicht mehr steht."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Beleg für jeden Namen: Bibelstelle der Elberfelder für name, Datenquelle für common_name.",
+      "items": {
+        "$ref": "common.schema.json#/$defs/sourceRef"
+      }
+    }
+  },
+  "additionalProperties": false
+}

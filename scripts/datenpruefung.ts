@@ -16,6 +16,7 @@ const SCHEMA_OF = {
   persons: "person",
   sources: "source",
   translations: "translation",
+  waters: "water",
 } as const;
 
 export type FileName = keyof typeof SCHEMA_OF;
