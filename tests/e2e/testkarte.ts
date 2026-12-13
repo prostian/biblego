@@ -41,6 +41,8 @@ const place = (index: number) => ({
   lat: around(32, 10),
   count: 1 + Math.floor(random() * 3),
   symbol: symbols[Math.floor(random() * symbols.length)],
+  // All three looks, so the frame rate includes the blur of disputed places (#19).
+  confidence: ["secure", "probable", "disputed"][Math.floor(random() * 3)],
 });
 
 function area(index: number): Feature {

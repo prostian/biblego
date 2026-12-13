@@ -1,4 +1,4 @@
-import type { MarkerImages } from "../../map/marker";
+import type { MarkerImages, PlaceMarker } from "../../map/marker";
 import {
   type Category,
   categorySymbols,
@@ -19,6 +19,7 @@ const WHITE = "#fff";
 interface Look {
   marker: string;
   cluster: string;
+  panel: string;
   font: string;
 }
 
@@ -60,9 +61,27 @@ function circleWithNumber(
   context.fillText(text, x - radius + width / 2, y);
 }
 
-function drawSymbol(context: CanvasRenderingContext2D, symbol: string) {
-  context.fillStyle = WHITE;
-  context.strokeStyle = WHITE;
+/** Gesichert: gefüllter Tropfen. Sonst hohl mit dünnem Rand, damit nichts sicherer wirkt, als es ist (FR-14). */
+function drawPin(
+  context: CanvasRenderingContext2D,
+  look: Look,
+  solid: boolean,
+) {
+  context.fillStyle = solid ? look.marker : look.panel;
+  context.strokeStyle = solid ? WHITE : look.marker;
+  context.lineWidth = 1.5;
+  const pin = new Path2D(pinPath);
+  context.fill(pin);
+  context.stroke(pin);
+}
+
+function drawSymbol(
+  context: CanvasRenderingContext2D,
+  symbol: string,
+  color: string,
+) {
+  context.fillStyle = color;
+  context.strokeStyle = color;
   if (!(symbol in categorySymbols)) {
     context.beginPath();
     context.arc(0, DOT.y, DOT.radius, 0, 2 * Math.PI);
@@ -80,7 +99,11 @@ function drawSymbol(context: CanvasRenderingContext2D, symbol: string) {
 
 function place(
   look: Look,
-  [symbol, count]: [string, number],
+  {
+    symbol,
+    count,
+    confidence,
+  }: Pick<PlaceMarker, "symbol" | "count" | "confidence">,
   pixelRatio: number,
 ) {
   const text = count > 1 ? String(count) : "";
@@ -98,13 +121,9 @@ function place(
     y: -top,
   };
   const context = canvas(size, pixelRatio);
-  context.fillStyle = look.marker;
-  context.strokeStyle = WHITE;
-  context.lineWidth = 1.5;
-  const pin = new Path2D(pinPath);
-  context.fill(pin);
-  context.stroke(pin);
-  drawSymbol(context, symbol);
+  const solid = confidence === "secure";
+  drawPin(context, look, solid);
+  drawSymbol(context, symbol, solid ? WHITE : look.marker);
   if (text) {
     context.fillStyle = look.cluster;
     context.lineWidth = badge.border;
@@ -139,11 +158,11 @@ export function markerImages(css: CSSStyleDeclaration): MarkerImages {
   const look = {
     marker: css.getPropertyValue("--marker"),
     cluster: css.getPropertyValue("--cluster"),
+    panel: css.getPropertyValue("--panel"),
     font: css.getPropertyValue("--font-ui"),
   };
   return {
-    place: (symbol, count, pixelRatio) =>
-      place(look, [symbol, count], pixelRatio),
+    place: (marker, pixelRatio) => place(look, marker, pixelRatio),
     group: (count, pixelRatio) => group(look, count, pixelRatio),
   };
 }

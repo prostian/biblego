@@ -36,7 +36,9 @@ test("nur Orte und Bücher, die in den Ereignissen vorkommen", () => {
     name: "Sichem",
     lon: expect.any(Number),
     lat: expect.any(Number),
+    confidence: "secure",
   });
+  expect(places.find(({ id }) => id === "ur")?.confidence).toBe("probable");
   expect(books).toEqual({
     gen: { name: "Genesis", abbr: "Gen" },
     "2koen": { name: "2 Könige", abbr: "2 Kön" },

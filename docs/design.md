@@ -79,12 +79,12 @@ Die Karte füllt den ganzen Bildschirm, der Bereich unten liegt darüber (FR-11,
 - **Kopfleiste:** Griffleiste (44 px hoch, Strich 36 × 4 px in `--ink-muted`) und 8 px darunter die Namensnennung der Karte.
 - **Breite Bildschirme** (ab 40 rem, also auch Querformat am Handy): Das Sheet sitzt links, höchstens 24 rem und die halbe Breite. Ganz geöffnet ist es die Seitenleiste, daneben bleibt die Karte bedienbar.
 - **Aussehen:** Hintergrund `--panel`, Ecken oben `--radius`, leichter Schatten nach oben. Die Safe Areas sind Innenabstand.
-- **Inhalt beim Start:** die Legende der Ereignissymbole. Antippen eines Orts mit einem Ereignis zeigt dessen Detail, mit mehreren die Auswahlliste (beide unten).
+- **Inhalt beim Start:** die Legende mit Ereignissymbolen, Lage des Orts und den Quellen der Karte. Antippen eines Orts mit einem Ereignis zeigt dessen Detail, mit mehreren die Auswahlliste (beide unten).
 
 ## Namensnennung der Karte
 
 - **Eine Zeile** in der Kopfleiste des Sheets, also neben der Karte statt über ihr: 14 px, `--ink-muted`, verlinkt. Was nicht in die Zeile passt, endet mit „…“.
-- **Info-Schaltfläche** (44 px) rechts daneben klappt den vollen Wortlaut auf.
+- **Info-Schaltfläche „Legende“** (44 px) rechts daneben öffnet die Legende, mindestens auf halber Höhe, auch aus einer offenen Liste oder einem Detail (wie „Schließen“). An ihrem Ende steht der volle Wortlaut der Quellen, je Quelle ein Link mit 44 px Höhe (#19).
 - **Wortlaut und Links** aus `data/sources.json` (`mapCredits` in `src/map/stil.ts`). OpenStreetMap steht vorn, damit es auch bei 200 % Schriftgröße lesbar bleibt.
 - **Grundlage:** [Attribution Guidelines der OSMF](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines): ohne Antippen sichtbar, neben der Karte erlaubt, Link zur Lizenz.
 
@@ -102,7 +102,21 @@ Die Karte füllt den ganzen Bildschirm, der Bereich unten liegt darüber (FR-11,
 - **Gewählter Ort:** Solange seine Liste oder ein Ereignis an ihm offen ist, steht sein Marker einzeln über allen Gruppen; die Gruppe darunter zählt ihn weiter mit. Sonst läge er nach dem Schwenken oft in einer Gruppe (Jerusalem bei Stufe 5,5 in einer mit 152 Ereignissen), getrennt erst ab etwa Stufe 10.
 - **Treffer:** Ein Tippen trifft den Marker im Umkreis von 44 px; liegt ein Marker direkt unter dem Finger, gewinnt dieser.
 
-Darstellung der Unsicherheit (gesichert, wahrscheinlich, umstritten, geerbt) folgt mit #19.
+### Lage des Orts (FR-14, #19)
+
+Die Form zeigt, wie sicher die Lage ist, nicht die Farbe: Alle Marker sind rot.
+
+| Lage | Marker |
+|---|---|
+| gesichert | gefüllter Tropfen wie oben |
+| wahrscheinlich | hohler Tropfen: Füllung `--panel`, Rand 1,5 px und Symbol in `--marker` |
+| umstritten | hohler Tropfen, dazu der Unschärfe-Radius: weicher Kreis 22 px um die Spitze in `--marker`, Deckkraft 45 % zur Mitte, nach außen auslaufend (MapLibre `circle-blur`) |
+| unbekannt | kein Marker; das Ereignis bleibt in den Daten (Detailpaket) und kommt mit Buch- und Strangansicht (#53, #51) |
+
+- **Mehrere Orte an einer Stelle:** Der Marker zeigt die unsicherste Lage.
+- **Gruppen** zeigen keine Lage; sie zählen nur.
+- **Geerbter Ort** (gestrichelter Rand) folgt mit #11, **andere mögliche Lagen** eines umstrittenen Orts mit #114.
+- **Legende:** `src/features/karte/KartenLegende.vue` zeigt die drei Marker in Originalgröße unter „Lage des Orts“, dazu „Lage unbekannt: kein Marker“.
 
 ## Auswahlliste eines Orts
 
@@ -190,6 +204,8 @@ Berechnet nach WCAG 2.2 aus den Werten in `src/ui/gestaltung.css`. Halbtranspare
 | Grafik | Marker auf Papier | `#a03a28` auf `#efe3c8` | 5,3 : 1 | ≥ 3,0 : 1 |
 | Grafik | Symbol im Marker | `#ffffff` auf `#a03a28` | 6,7 : 1 | ≥ 3,0 : 1 |
 | Grafik | Marker in der Legende | `#a03a28` auf `#f8f1e1` | 6,0 : 1 | ≥ 3,0 : 1 |
+| Grafik | Hohler Marker: Rand auf Papier | `#a03a28` auf `#efe3c8` | 5,3 : 1 | ≥ 3,0 : 1 |
+| Grafik | Hohler Marker: Symbol auf der Füllung | `#a03a28` auf `#f8f1e1` | 6,0 : 1 | ≥ 3,0 : 1 |
 | Grafik | Route auf Papier | `#7a3b12` auf `#efe3c8` | 6,7 : 1 | ≥ 3,0 : 1 |
 | Grafik | Küstenlinie auf Papier | `#527f7a` auf `#efe3c8` | 3,5 : 1 | ≥ 3,0 : 1 |
 | Grafik | Heutige Grenze auf Papier | `#6f6a62` auf `#efe3c8` | 4,2 : 1 | ≥ 3,0 : 1 |

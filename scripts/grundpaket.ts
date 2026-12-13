@@ -20,6 +20,7 @@ interface Named {
 }
 interface PlaceRecord extends Named {
   id: string;
+  confidence: Place["confidence"];
   primary_candidate?: string;
   candidates: { id: string; lat: number; lon: number }[];
 }
@@ -51,11 +52,11 @@ const titleWithCommonNames = (title: string, named: Named[]) =>
 function locatedPlaces(records: PlaceRecord[]): Map<string, Place> {
   const places = new Map<string, Place>();
   for (const record of records) {
-    const { id, primary_candidate, candidates } = record;
+    const { id, primary_candidate, candidates, confidence } = record;
     const located = candidates.find(({ id }) => id === primary_candidate);
     if (located) {
       const { lon, lat } = located;
-      places.set(id, { id, name: displayName(record), lon, lat });
+      places.set(id, { id, name: displayName(record), lon, lat, confidence });
     }
   }
   return places;

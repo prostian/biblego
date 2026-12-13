@@ -1,6 +1,8 @@
 import { expect, test } from "vitest";
 import { examplesWith } from "./beispieldaten.ts";
+import { loadDataset } from "./datenpruefung.ts";
 import { detailPackages } from "./detailpaket.ts";
+import { basePackage } from "./grundpaket.ts";
 import { extractKeyVerses } from "./schluesselverse.ts";
 
 function packagesWith(changes: Record<string, unknown>) {
@@ -12,6 +14,17 @@ test("ein Paket je Buch mit allen Ereignissen, auch ohne Ort", () => {
   const packages = packagesWith({});
   expect(Object.keys(packages).sort()).toEqual(["2koen", "gen"]);
   expect(Object.keys(packages.gen)).toContain("josef-herrscher-aegypten");
+});
+
+test("echte Daten: Ereignisse ohne Ort gehen nicht verloren (FR-14)", () => {
+  const dataset = loadDataset("data");
+  const events = (dataset.events ?? []) as { id: string }[];
+  const kept = Object.values(
+    detailPackages(dataset, extractKeyVerses(dataset)),
+  ).flatMap(Object.keys);
+  const onMap = new Set(basePackage(dataset).events.map(({ id }) => id));
+  expect(kept.sort()).toEqual(events.map(({ id }) => id).sort());
+  expect(events.filter(({ id }) => !onMap.has(id)).length).toBeGreaterThan(0);
 });
 
 test("Schlüsselvers mit Stelle und Übersetzung, Stellen der Handlung, Strang", () => {

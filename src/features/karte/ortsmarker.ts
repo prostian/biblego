@@ -3,6 +3,12 @@ import type { PlaceMarker } from "../../map/marker";
 
 const spot = ({ lon, lat }: Place) => `${lon},${lat}`;
 
+/** Die unsicherste Lage der Orte an einer Stelle: Nichts wirkt sicherer, als es ist (FR-14). */
+const weakest = (here: Place[]) =>
+  (["disputed", "probable", "secure"] as const).find((level) =>
+    here.some(({ confidence }) => confidence === level),
+  )!;
+
 /** Der Ort `id` und alle Orte mit derselben Koordinate in den Daten */
 export function placesAt(id: string, places: Place[]): Place[] {
   const place = places.find((candidate) => candidate.id === id);
@@ -30,13 +36,14 @@ export function placeMarkers({
 }: Pick<BasePackage, "places" | "events">): PlaceMarker[] {
   const seen = new Set<string>();
   return places.flatMap(({ id, lon, lat }) => {
-    const ids = placesAt(id, places).map((place) => place.id);
-    if (seen.has(ids[0])) return [];
-    seen.add(ids[0]);
+    const shared = placesAt(id, places);
+    if (seen.has(shared[0].id)) return [];
+    seen.add(shared[0].id);
     const here = eventsAt(id, { places, events });
     if (here.length === 0) return [];
     const categories = new Set(here.map(({ category }) => category));
     const symbol = categories.size === 1 ? here[0].category : "gemischt";
-    return [{ id, lon, lat, count: here.length, symbol }];
+    const confidence = weakest(shared);
+    return [{ id, lon, lat, count: here.length, symbol, confidence }];
   });
 }

@@ -5,12 +5,11 @@ import { EreignisDetail } from "../features/detail";
 import {
   eventsAt,
   KartenAnsicht,
+  KartenLegende,
   KartenQuellen,
   OrtsListe,
 } from "../features/karte";
 import BottomSheet from "../ui/BottomSheet.vue";
-import KategorieLegende from "../ui/KategorieLegende.vue";
-import { texts } from "../ui/texte";
 import WebglHinweis from "./WebglHinweis.vue";
 
 // Only checks that WebGL2 exists: creating a context here would block the main
@@ -55,6 +54,12 @@ function close() {
   place.value = undefined;
   event.value = undefined;
 }
+
+/** The legend is the sheet's start content; the info button leads there (#19). */
+async function showLegend() {
+  close();
+  await sheet.value?.open();
+}
 </script>
 
 <template>
@@ -69,7 +74,7 @@ function close() {
     />
     <BottomSheet ref="sheet">
       <template #kopf>
-        <KartenQuellen />
+        <KartenQuellen @legend="showLegend" />
       </template>
       <EreignisDetail
         v-if="event"
@@ -88,10 +93,7 @@ function close() {
         @close="close"
         @select="showEvent"
       />
-      <template v-else>
-        <h2>{{ texts.legend }}</h2>
-        <KategorieLegende />
-      </template>
+      <KartenLegende v-else />
     </BottomSheet>
   </template>
 </template>
