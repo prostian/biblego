@@ -105,3 +105,49 @@ test("Stichprobe: Länder mit deutschem Namen aus GISCO", async ({ page }) => {
     expect(labels, name).toContain(name);
   }
 });
+
+// FR-17a (#103): eigene Gewässernamen und Flusslinien im Atlas-Maßstab, Zoom 4–8.
+const ownWaters: [View, string[]][] = [
+  [
+    [30, 30, 4],
+    ["Großes Meer (Mittelmeer)", "Rotes Meer", "Nil"],
+  ],
+  [
+    [43, 33.5, 5],
+    ["Euphrat", "Hiddekel (Tigris)"],
+  ],
+  [[31.5, 27.5, 6], ["Nil"]],
+  // Ausschnitt der Musterkarte (#60)
+  [
+    [35.23, 32.26, 7],
+    [
+      "Großes Meer (Mittelmeer)",
+      "See Genezareth",
+      "Jordan",
+      "Salzmeer (Totes Meer)",
+    ],
+  ],
+  [
+    [35.5, 32.5, 8],
+    ["Jordan", "See Genezareth"],
+  ],
+];
+
+test("eigene Gewässernamen und Flusslinien, Zoom 4–8", async ({ page }) => {
+  test.setTimeout(120_000);
+  await openTestMap(page);
+  for (const [view, names] of ownWaters) {
+    const labels = await labelsAt(page, view, ["gewaessername-atlas"]);
+    expect(labels, String(view)).toEqual(expect.arrayContaining(names));
+    const rivers = await page.evaluate(
+      () =>
+        (window as unknown as { testMap: Map }).testMap.queryRenderedFeatures({
+          layers: ["fluss-atlas"],
+        }).length,
+    );
+    expect(rivers, String(view)).toBeGreaterThan(0);
+  }
+  // Die Basiskarte benennt dieselben Gewässer nicht ein zweites Mal.
+  const all = await labelsAt(page, [30, 30, 4]);
+  expect(all).not.toContain("Mittelmeer");
+});
