@@ -2,6 +2,7 @@
 export const texts = {
   mapTitle: "Karte",
   mapCredits: "Quellen der Karte",
+  unknownLink: "Link nicht gefunden. Du siehst die Startansicht.",
   legend: {
     title: "Legende",
     place: "Lage des Orts",

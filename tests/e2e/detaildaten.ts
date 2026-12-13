@@ -78,6 +78,7 @@ export const sheet = (page: Page) => page.locator("[data-stage]");
 export async function openApp(
   page: Page,
   extra: { places: object[]; events: object[] } = { places: [], events: [] },
+  path = "/",
 ) {
   const books = { b1: { name: "Buch 1", abbr: "B1" } };
   await page.route("**/data/grundpaket.json", (route) =>
@@ -92,7 +93,7 @@ export async function openApp(
   await page.route("**/data/buch/b1.json", (route) =>
     route.fulfill({ json: details }),
   );
-  await page.goto("/");
+  await page.goto(path);
   await expect(page.getByRole("region", { name: "Karte" })).toBeVisible();
   await page.waitForLoadState("networkidle");
 }
