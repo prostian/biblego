@@ -83,6 +83,17 @@
     "note": "Relief (FR-10, #15) in Graustufen bis Zoom 7, erzeugt mit scripts/karten.sh (GDAL, pmtiles)."
   },
   {
+    "id": "natural-earth-rivers",
+    "title": "Natural Earth, Rivers + Lake Centerlines, 1:10 Mio.",
+    "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/",
+    "license": "public-domain",
+    "commercial_use": true,
+    "attribution": "Flüsse: Natural Earth",
+    "version": "5.0.0 (ne_10m_rivers_lake_centerlines.zip)",
+    "retrieved": "2026-12-13",
+    "note": "Flusslinien von Nil, Jordan, Euphrat und Tigris bis Zoom 8 (FR-17a, #103), weil die Basiskarte Flüsse erst ab Zoom 9 zeigt. Erzeugt mit scripts/karten.sh (ogr2ogr, tippecanoe) als Ebene fluesse der Basiskarte."
+  },
+  {
     "id": "gisco-countries",
     "title": "Eurostat GISCO Countries 2024, 1:3 Mio.",
     "url": "https://ec.europa.eu/eurostat/web/gisco/geodata/administrative-units/countries",

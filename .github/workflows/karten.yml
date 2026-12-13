@@ -51,6 +51,7 @@ jobs:
           **basiskarte-$STAND.pmtiles** – Land und Wasser aus OpenStreetMap über die Protomaps-Basiskarte (Tagesversion $STAND), Zoom bis 9.
           Enthält Daten von OpenStreetMap, © OpenStreetMap-Mitwirkende, verfügbar unter der Open Database License (ODbL) 1.0: https://www.openstreetmap.org/copyright.
           Diese Datei ist eine aus OpenStreetMap abgeleitete Datenbank und steht ebenfalls unter der ODbL 1.0: https://opendatacommons.org/licenses/odbl/1-0/
+          Dazu große Flüsse bis Zoom 8 aus Natural Earth (Rivers + Lake Centerlines 5.0.0), gemeinfrei.
 
           **relief-$STAND.pmtiles** – Schummerung aus Natural Earth (Shaded Relief Basic 2.0.0), gemeinfrei.
 
