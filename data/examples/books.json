@@ -2,12 +2,13 @@
   {
     "id": "gen",
     "name": {
-      "de": "1. Mose"
+      "de": "Genesis"
     },
     "alt_names": [
-      "Genesis"
+      "1. Mose",
+      "1Mo"
     ],
-    "abbr": "1Mo",
+    "abbr": "Gen",
     "testament": "at",
     "section": "pentateuch",
     "canonical_order": 1,
@@ -20,12 +21,13 @@
   {
     "id": "ex",
     "name": {
-      "de": "2. Mose"
+      "de": "Exodus"
     },
     "alt_names": [
-      "Exodus"
+      "2. Mose",
+      "2Mo"
     ],
-    "abbr": "2Mo",
+    "abbr": "Ex",
     "testament": "at",
     "section": "pentateuch",
     "canonical_order": 2,
@@ -38,9 +40,13 @@
   {
     "id": "2koen",
     "name": {
-      "de": "2. Könige"
+      "de": "2 Könige"
     },
-    "abbr": "2Kön",
+    "alt_names": [
+      "2. Könige",
+      "2Kön"
+    ],
+    "abbr": "2 Kön",
     "testament": "at",
     "section": "geschichtsbuecher",
     "canonical_order": 12,
@@ -67,9 +73,13 @@
   {
     "id": "hiob",
     "name": {
-      "de": "Hiob"
+      "de": "Ijob"
     },
-    "abbr": "Hi",
+    "alt_names": [
+      "Hiob",
+      "Hi"
+    ],
+    "abbr": "Ijob",
     "testament": "at",
     "section": "weisheit",
     "canonical_order": 22,

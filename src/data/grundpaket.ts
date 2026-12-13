@@ -21,7 +21,7 @@ export interface EventSummary {
   place: string;
   category: string;
   book: string;
-  /** Erste Stelle aus `refs`, z. B. „2. Samuel 5,6–10“ */
+  /** Erste Stelle aus `refs`, z. B. „2 Samuel 5,6–10“ */
   ref: string;
   /** Zeitspanne als Text, z. B. „nicht datierbar“ */
   time: string;

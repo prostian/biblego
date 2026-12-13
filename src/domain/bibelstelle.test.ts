@@ -43,14 +43,14 @@ test("Einzelvers am Spannenende liegt darin", () => {
 });
 
 test.each([
-  [{ chapter: 12 }, "1. Mose 12"],
-  [{ chapter: 37, verse_from: 28 }, "1. Mose 37,28"],
-  [{ chapter: 37, verse_from: 12, verse_to: 36 }, "1. Mose 37,12–36"],
-  [{ chapter: 12, chapter_to: 14 }, "1. Mose 12–14"],
+  [{ chapter: 12 }, "Genesis 12"],
+  [{ chapter: 37, verse_from: 28 }, "Genesis 37,28"],
+  [{ chapter: 37, verse_from: 12, verse_to: 36 }, "Genesis 37,12–36"],
+  [{ chapter: 12, chapter_to: 14 }, "Genesis 12–14"],
   [
     { chapter: 11, verse_from: 27, chapter_to: 12, verse_to: 9 },
-    "1. Mose 11,27–12,9",
+    "Genesis 11,27–12,9",
   ],
 ])("formatRef(%o) = %s", (ref, text) => {
-  expect(formatRef({ book: "gen", ...ref }, "1. Mose")).toBe(text);
+  expect(formatRef({ book: "gen", ...ref }, "Genesis")).toBe(text);
 });

@@ -19,10 +19,10 @@ test("Schlüsselvers mit Stelle und Übersetzung, Stellen der Handlung, Strang",
   expect(detail).toMatchObject({
     verse: {
       text: expect.stringMatching(/^Als nun die midianitischen Männer/),
-      ref: "1. Mose 37,28",
+      ref: "Genesis 37,28",
       translation: "Elberfelder 1905",
     },
-    refs: ["1. Mose 37,17–28"],
+    refs: ["Genesis 37,17–28"],
     confidence: "secure",
     story: { title: "Josefsgeschichte", position: 1, count: 3 },
   });
@@ -35,7 +35,7 @@ test("Parallelberichte: jede Stelle für sich", () => {
       { book: "2koen", chapter: 17, chapter_to: 18 },
     ],
   }).gen["turmbau-zu-babel"];
-  expect(detail.refs).toEqual(["1. Mose 11,1–9", "2. Könige 17–18"]);
+  expect(detail.refs).toEqual(["Genesis 11,1–9", "2 Könige 17–18"]);
 });
 
 test.each([

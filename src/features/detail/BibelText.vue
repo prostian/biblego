@@ -40,7 +40,7 @@ figcaption {
   font-size: 0.875rem;
   color: var(--ink-muted);
 }
-/* Eine Stelle bricht nicht um, damit „2. Samuel 5,6–10“ zusammenbleibt. */
+/* Eine Stelle bricht nicht um, damit „2 Samuel 5,6–10“ zusammenbleibt. */
 .stelle {
   white-space: nowrap;
 }

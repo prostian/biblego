@@ -37,7 +37,7 @@ const events = [
     ...summary("einzel-1", "Ereignis einzel", "einzel"),
     time: "symbolisch 2200–2101 v. Chr.",
   },
-  summary("terach", "Terach zieht von Ur nach Haran", "mitte"),
+  summary("terach", "Tarah zieht von Ur nach Haran", "mitte"),
   summary("jericho", "Die Mauern Jerichos fallen", "mitte"),
   summary("mitte-3", "Ereignis drei", "mitte"),
   summary("sinai-1", "Ereignis sinai", "sinai"),
@@ -61,10 +61,10 @@ const details = {
       date: ["Eigene Festlegung – Ankerpunkt Urgeschichte"],
     },
   },
-  terach: detail("Ein Vers.", "1. Mose 11,31", ["1. Mose 11,31–32"]),
+  terach: detail("Ein Vers.", "Genesis 11,31", ["Genesis 11,31–32"]),
   jericho: detail("Ein Vers.", "Josua 6,20", ["Josua 6"]),
   "mitte-3": detail("Ein Vers.", "Josua 7,1", ["Josua 7"]),
-  "sinai-1": detail("Ein Vers.", "2. Mose 19,1", ["2. Mose 19"]),
+  "sinai-1": detail("Ein Vers.", "Exodus 19,1", ["Exodus 19"]),
 };
 
 /** So close to „mitte“ that both form one group at every zoom of the tests */

@@ -57,8 +57,8 @@ const EVENTS = [
   { id: "d", primary_book: "ex", story_id: "reise" },
 ];
 const BOOK_NAMES = new Map([
-  ["gen", "1. Mose"],
-  ["ex", "2. Mose"],
+  ["gen", "Genesis"],
+  ["ex", "Exodus"],
 ]);
 
 test("Reise wird Erzählstrang und Route, Übriges vorläufig je Buch", () => {
@@ -70,7 +70,7 @@ test("Reise wird Erzählstrang und Route, Übriges vorläufig je Buch", () => {
     stories: [
       {
         id: "gen-vorlaeufig",
-        title: { de: "1. Mose (vorläufig)" },
+        title: { de: "Genesis (vorläufig)" },
         kind: "episode",
         event_ids: ["a"],
       },
@@ -84,7 +84,7 @@ test("Reise wird Erzählstrang und Route, Übriges vorläufig je Buch", () => {
       },
       {
         id: "ex-vorlaeufig",
-        title: { de: "2. Mose (vorläufig)" },
+        title: { de: "Exodus (vorläufig)" },
         kind: "episode",
         event_ids: ["c"],
       },

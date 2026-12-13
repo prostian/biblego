@@ -14,9 +14,12 @@ interface BookRecord {
   abbr: string;
   canonical_order: number;
 }
-interface PlaceRecord {
-  id: string;
+interface Named {
   name: { de: string };
+  common_name?: { de: string };
+}
+interface PlaceRecord extends Named {
+  id: string;
   primary_candidate?: string;
   candidates: { id: string; lat: number; lon: number }[];
 }
@@ -30,13 +33,29 @@ interface EventRecord {
   date: { earliest?: number; latest?: number; precision: string };
 }
 
+/** Weicht der Elberfelder-Name deutlich vom gängigen ab, steht dieser in Klammern dahinter (#111). */
+const displayName = ({ name, common_name }: Named) =>
+  common_name ? `${name.de} (${common_name.de})` : name.de;
+
+const escapeRegExp = (text: string) =>
+  text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** Der Titel nennt den gängigen Namen in Klammern, nur beim ersten Vorkommen. */
+const titleWithCommonNames = (title: string, named: Named[]) =>
+  named.reduce((text, record) => {
+    const word = `(?<!\\p{L})${escapeRegExp(record.name.de)}(?!\\p{L})`;
+    return text.replace(new RegExp(word, "u"), () => displayName(record));
+  }, title);
+
 /** Orte mit Koordinate des Hauptkandidaten; Orte ohne Lage bekommen keinen Marker (#19). */
 function locatedPlaces(records: PlaceRecord[]): Map<string, Place> {
   const places = new Map<string, Place>();
-  for (const { id, name, primary_candidate, candidates } of records) {
+  for (const record of records) {
+    const { id, primary_candidate, candidates } = record;
     const located = candidates.find(({ id }) => id === primary_candidate);
     if (located) {
-      places.set(id, { id, name: name.de, lon: located.lon, lat: located.lat });
+      const { lon, lat } = located;
+      places.set(id, { id, name: displayName(record), lon, lat });
     }
   }
   return places;
@@ -45,11 +64,12 @@ function locatedPlaces(records: PlaceRecord[]): Map<string, Place> {
 function summary(
   event: EventRecord,
   books: Map<string, BookRecord>,
+  named: Named[],
 ): EventSummary {
   const [ref] = event.refs;
   return {
     id: event.id,
-    title: event.title.de,
+    title: titleWithCommonNames(event.title.de, named),
     place: event.place_id!,
     category: event.category,
     book: event.primary_book,
@@ -65,10 +85,14 @@ export function basePackage(dataset: Dataset): BasePackage {
   const order = Object.fromEntries(
     bookList.map(({ id, canonical_order }) => [id, canonical_order]),
   );
-  const places = locatedPlaces((dataset.places ?? []) as PlaceRecord[]);
+  const placeList = (dataset.places ?? []) as PlaceRecord[];
+  const places = locatedPlaces(placeList);
+  const named = [...placeList, ...((dataset.persons ?? []) as Named[])].filter(
+    ({ common_name }) => common_name,
+  );
   const events = chronological((dataset.events ?? []) as EventRecord[], order)
     .filter(({ place_id }) => places.has(place_id ?? ""))
-    .map((event) => summary(event, books));
+    .map((event) => summary(event, books, named));
   const used = (key: "book" | "place") => new Set(events.map((e) => e[key]));
   return {
     books: Object.fromEntries(
