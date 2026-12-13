@@ -12,7 +12,7 @@ import {
 
 // Ereignis-Detailansicht (FR-13, #18) mit Bibeltext nach FR-42 (#33)
 
-test("Ort mit genau einem Ereignis öffnet direkt die Detailansicht, Schließen führt zur Legende", async ({
+test("Ort mit genau einem Ereignis öffnet direkt die Detailansicht, Schließen klappt das Sheet ein", async ({
   page,
 }) => {
   await openApp(page);
@@ -24,7 +24,9 @@ test("Ort mit genau einem Ereignis öffnet direkt die Detailansicht, Schließen 
   );
   await expect(button(page, "Zurück zur Liste")).toHaveCount(0);
   await button(page, "Schließen").click();
-  await expect(heading(page, "Legende")).toBeVisible();
+  // Like back (#20): the sheet collapses, the start view's URL returns.
+  await expect(sheet(page)).toHaveAttribute("data-stage", "griff");
+  await expect(page).toHaveURL(/\/(#karte=.*)?$/);
 });
 
 test("Zeit mit Grundlage, symbolisch gekennzeichnet; Ort mit Sicherheitsstufe; Belege einklappbar", async ({

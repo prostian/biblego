@@ -9,6 +9,7 @@ BibleGo zeigt auf einer Karte, **wo laut biblischer Erzählung welches Ereignis 
 | Bereich | Technologie | Wozu |
 |---|---|---|
 | Oberfläche | [Vue 3](https://vuejs.org) mit `<script setup>`, [TypeScript](https://www.typescriptlang.org) | Komponenten der Seite, typgeprüft |
+| Adressen | [Vue Router 4](https://router.vuejs.org) | Deutsche Pfade wie `/ereignis/<id>`: Teilen, Neuladen, Zurück-Taste |
 | Build | [Vite](https://vite.dev), Node 22 | Entwicklungsserver und Bündeln der Seite nach `dist/` |
 | Karte | [MapLibre GL JS 6](https://maplibre.org) | Zeichnet die Karte im Browser mit WebGL2 |
 | Kartendaten | [PMTiles](https://docs.protomaps.com/pmtiles/) | Die ganze Basiskarte in einer Datei, der Browser lädt nur die Teile, die er braucht |

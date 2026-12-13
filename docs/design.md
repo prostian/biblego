@@ -84,7 +84,7 @@ Die Karte füllt den ganzen Bildschirm, der Bereich unten liegt darüber (FR-11,
 ## Namensnennung der Karte
 
 - **Eine Zeile** in der Kopfleiste des Sheets, also neben der Karte statt über ihr: 14 px, `--ink-muted`, verlinkt. Was nicht in die Zeile passt, endet mit „…“.
-- **Info-Schaltfläche „Legende“** (44 px) rechts daneben öffnet die Legende, mindestens auf halber Höhe, auch aus einer offenen Liste oder einem Detail (wie „Schließen“). An ihrem Ende steht der volle Wortlaut der Quellen, je Quelle ein Link mit 44 px Höhe (#19).
+- **Info-Schaltfläche „Legende“** (44 px) rechts daneben öffnet die Legende, mindestens auf halber Höhe, auch aus einer offenen Liste oder einem Detail; das ist ein eigener Schritt (`/legende`, #20). An ihrem Ende steht der volle Wortlaut der Quellen, je Quelle ein Link mit 44 px Höhe (#19).
 - **Wortlaut und Links** aus `data/sources.json` (`mapCredits` in `src/map/stil.ts`). OpenStreetMap steht vorn, damit es auch bei 200 % Schriftgröße lesbar bleibt.
 - **Grundlage:** [Attribution Guidelines der OSMF](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines): ohne Antippen sichtbar, neben der Karte erlaubt, Link zur Lizenz.
 
@@ -122,7 +122,7 @@ Die Form zeigt, wie sicher die Lage ist, nicht die Farbe: Alle Marker sind rot.
 
 Antippen eines Orts mit mehreren Ereignissen öffnet seine Liste im Sheet, mindestens auf halber Höhe (FR-12, `src/features/karte/OrtsListe.vue`).
 
-- **Kopf:** Ortsname als Überschrift, darunter die Zahl der Ereignisse in 14 px `--ink-muted`; rechts „Liste schließen“ (×, 44 px), zurück zur Legende.
+- **Kopf:** Ortsname als Überschrift, darunter die Zahl der Ereignisse in 14 px `--ink-muted`; rechts „Liste schließen“ (×, 44 px), klappt das Sheet ein wie die Zurück-Taste (#20).
 - **Eintrag:** Marker mit Kategoriesymbol, Titel, darunter „Bibelstelle · Zeitspanne“ in 14 px `--ink-muted`. Der ganze Eintrag ist die Schaltfläche zur Detailansicht; zurück öffnet die Liste bei diesem Eintrag.
 - **Reihenfolge:** chronologisch, bei gleicher Spanne in Erzählreihenfolge. Ein nicht datierbares Ereignis steht hinter dem datierten, das ihm in der Erzählung vorausgeht.
 - **Viele Ereignisse:** Ab 20 Einträgen Abschnitte je Buch mit dem Buchnamen als Überschrift. Darüber Sprungmarken mit den Buchkürzeln; die Leiste bleibt beim Scrollen oben stehen und lässt sich waagrecht wischen.
@@ -131,13 +131,29 @@ Antippen eines Orts mit mehreren Ereignissen öffnet seine Liste im Sheet, minde
 
 Antippen eines Eintrags oder eines Orts mit einem Ereignis öffnet das Detail im Sheet, mindestens auf halber Höhe (FR-13, `src/features/detail/`).
 
-- **Kopf:** Titel als Überschrift (22 px). Liegen am Ort mehrere Ereignisse, steht links „Zurück zur Liste“ (←, 44 px), sonst rechts „Schließen“ (×, 44 px), zurück zur Legende.
+- **Kopf:** Titel als Überschrift (22 px). Liegen am Ort mehrere Ereignisse, steht links „Zurück zur Liste“ (←, 44 px), sonst rechts „Schließen“ (×, 44 px), klappt das Sheet ein wie die Zurück-Taste (#20).
 - **Bibeltext (FR-42):** der Schlüsselvers in Anführungszeichen, 17 px Literata, Zeilenhöhe 1,5; unter 360 px Breite 16 px, Zeilenhöhe 1,4. Darunter in 14 px `--ink-muted` die Stelle mit der Übersetzung, z. B. „Josua 6,20 (Elberfelder 1905)“, und „Die ganze Erzählung:“ mit allen Stellen der Handlung, getrennt durch „ · “. Eine Stelle bricht nicht um. Kein Aufklappen. Bei halb offenem Sheet sind Titel, Vers und Erzählspanne ohne Scrollen zu sehen, bei 360 und 320 px Breite. `detail-laengste.spec.ts` prüft das bei 320 × 640 und 360 × 640 für die jeweils 15 längsten Verse, Titel und Erzählangaben.
 - **Leiste:** „Voriges Ereignis“ (‹), „Nächstes Ereignis“ (›) und „Teilen“, je mindestens 44 px. Vor/Zurück folgt der Reihenfolge des Grundpakets (chronologisch, Ereignisse mit Ort); am Anfang und Ende ist die Taste gesperrt. „Teilen“ kopiert den Link `/ereignis/<id>` und meldet „Link kopiert“ darunter.
 - **Angaben:** Zusammenfassung; dann „Ort“ mit Sicherheitsstufe („Lage wahrscheinlich“), „Zeit“ mit „Grundlage:“ aus den Belegen der Datierung, „Teil von“ mit Strang und Stelle darin („Josefsgeschichte (1 von 3)“). Bezeichnungen 14 px `--ink-muted`.
 - **Belege:** eingeklappt unter „Belege“ (Literata 600, 44 px hoch), gegliedert nach Lage und Datierung.
 - **Karte:** Beim Öffnen und bei Vor/Zurück schwenkt sie den Ort in die Mitte der Fläche über dem Sheet und zoomt dabei mindestens auf Stufe 5,5. Weiter draußen ließe `maxBounds` Orte im Süden (Sinai, Bethlehem) unter dem Sheet. Jede Berührung der Karte bricht das Schwenken ab; bei `prefers-reduced-motion` springt die Karte. Wischen nach unten schließt das Sheet, die Karte bleibt, wo sie ist.
 - **Daten:** Titel, Stelle, Zeit und Ort aus dem Grundpaket; Vers, Stellen, Zusammenfassung, Sicherheitsstufe, Strang und Belege aus dem Detailpaket des Buchs (`data/buch/<buch>.json`), geladen beim ersten Öffnen.
+
+## Adressen und Zurück-Taste (FR-15, #20)
+
+Die URL hält fest, was das Sheet zeigt (`src/app/router.ts`); Neuladen zeigt dieselbe Ansicht.
+
+| Pfad | Ansicht |
+|---|---|
+| `/` | Startansicht, Sheet eingeklappt |
+| `/ereignis/<id>` | Detail; der Link aus „Teilen“ |
+| `/ort/<id>` | Auswahlliste; bei einem Ereignis gleich dessen Detail |
+| `/legende` | Legende |
+
+- **Kartenposition** hinter `#karte=Zoom/Breite/Länge`, z. B. `#karte=7/31.78/35.23` (MapLibre). Neuladen und Zurück stellen den Ausschnitt wieder her; ohne sie gilt die Startansicht.
+- **Zurück** geht Schritt für Schritt: Detail, Liste, Startansicht mit eingeklapptem Sheet, erst dann verlässt es die Seite. Vor/Zurück im Detail und Wischen am Sheet sind keine Schritte. Unter einem geteilten Link liegt die Startansicht als Schritt.
+- **Unbekannte ID:** Startansicht, oben über der Karte der Hinweis „Link nicht gefunden. Du siehst die Startansicht.“ (16 px, `--panel`, Rand 1 px `--ink-muted`, `--radius`, frei von der Kerbe). Er verschwindet mit der nächsten Ansicht.
+- **Andere Pfade** zeigen die Startansicht ohne Hinweis, nie 404: alte bibleland-Pfade (`/person/…`, `/graph/…`, `/suche`, `/info`), `/reise/<id>` über `/erzaehlung/<id>`, bis #53 und #51 auch `/buch/…` und `/erzaehlung/…`, bis #61 die Seiten.
 
 ## Symbole
 

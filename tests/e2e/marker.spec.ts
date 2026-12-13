@@ -93,7 +93,7 @@ test("Ort antippen öffnet seine Liste auf halber Höhe, in der Reihenfolge des 
   await expect(jumpMarks(page)).toHaveCount(0);
 
   await page.getByRole("button", { name: "Liste schließen" }).click();
-  await expect(page.getByRole("heading", { name: "Legende" })).toBeVisible();
+  await expect(sheet(page)).toHaveAttribute("data-stage", "griff");
 });
 
 test("Gruppe antippen zoomt auf ihre Orte, statt eine Liste zu öffnen", async ({

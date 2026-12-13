@@ -78,6 +78,7 @@ export const sheet = (page: Page) => page.locator("[data-stage]");
 export async function openApp(
   page: Page,
   extra: { places: object[]; events: object[] } = { places: [], events: [] },
+  path = "/",
 ) {
   const books = { b1: { name: "Buch 1", abbr: "B1" } };
   await page.route("**/data/grundpaket.json", (route) =>
@@ -92,7 +93,7 @@ export async function openApp(
   await page.route("**/data/buch/b1.json", (route) =>
     route.fulfill({ json: details }),
   );
-  await page.goto("/");
+  await page.goto(path);
   await expect(page.getByRole("region", { name: "Karte" })).toBeVisible();
   await page.waitForLoadState("networkidle");
 }
@@ -132,7 +133,15 @@ export const button = (page: Page, name: string) =>
   page.getByRole("button", { name, exact: true });
 
 export async function openPlace(page: Page, placeId: string, title: string) {
-  const point = await startPosition(page, placeId);
+  await openAt(page, await startPosition(page, placeId), title);
+}
+
+/** Taps the pin at `point` until the sheet shows `title`. */
+export async function openAt(
+  page: Page,
+  point: { x: number; y: number },
+  title: string,
+) {
   // Retried until the map has drawn its markers.
   await expect(async () => {
     await tapPin(page, point);

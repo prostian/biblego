@@ -20,16 +20,15 @@ test("Beim Öffnen und mit Vor/Zurück schwenkt die Karte, sodass der Ort über 
   await openApp(page);
   // Sinai lies under the half-open sheet unless the map pans and zooms in.
   await openPlace(page, "sinai", "Ereignis sinai");
-  await button(page, "Schließen").click();
-  await tapPin(page, await focusPosition(page));
+  // Swiping keeps the map where it is; closing would go back (#20).
+  await swipeAndTap(page, await focusPosition(page));
   await expect(heading(page, "Ereignis sinai")).toBeVisible();
 
   await button(page, "Voriges Ereignis").click();
   await expect(heading(page, "Ereignis drei")).toBeVisible();
   await expect(button(page, "Nächstes Ereignis")).toBeEnabled();
   await button(page, "Zurück zur Liste").click();
-  await button(page, "Liste schließen").click();
-  await tapPin(page, await focusPosition(page));
+  await swipeAndTap(page, await focusPosition(page));
   await expect(heading(page, "Ort mitte")).toBeVisible();
 });
 
@@ -55,10 +54,15 @@ test("Wischen nach unten schließt das Sheet ohne Verlust der Kartenposition", a
   await page.emulateMedia({ reducedMotion: "reduce" });
   await openApp(page);
   await openPlace(page, "einzel", "Ereignis einzel");
-  const point = await focusPosition(page);
+  // The place is still where the detail put it: a tap there opens it again.
+  await swipeAndTap(page, await focusPosition(page));
+  await expect(heading(page, "Ereignis einzel")).toBeVisible();
+});
+
+/** Swipes the sheet shut and taps the place at `point` to open it again. */
+async function swipeAndTap(page: Page, point: { x: number; y: number }) {
   await swipeDown(page, page.getByRole("button", { name: /^Bereich/ }));
   await expect(sheet(page)).toHaveAttribute("data-stage", "griff");
-  // The place is still where the detail put it: a tap there opens it again.
   // Retried because Chrome may ignore a tap right after a touch gesture.
   await expect(async () => {
     await tapPin(page, point);
@@ -66,7 +70,7 @@ test("Wischen nach unten schließt das Sheet ohne Verlust der Kartenposition", a
       timeout: 500,
     });
   }).toPass({ timeout: 5000 });
-});
+}
 
 /** Swipes the sheet down with a finger on the phone, with the mouse on the desktop. */
 async function swipeDown(page: Page, grip: ReturnType<Page["getByRole"]>) {

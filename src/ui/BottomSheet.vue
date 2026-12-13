@@ -54,6 +54,10 @@ function nearestStage(shareOfScreen: number): Stage {
 }
 
 defineExpose({
+  /** Back to only the header, e.g. on back or close (#20). */
+  close() {
+    stage.value = "griff";
+  },
   /**
    * Opens at least to half height, e.g. for the list of a place (FR-12).
    * Resolves once the sheet has its new height, so the map can pan to fit (FR-13).
