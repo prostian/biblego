@@ -1,4 +1,5 @@
 import {
+  type CircleLayerSpecification,
   type ExpressionSpecification,
   type GeoJSONSource,
   type GeoJSONSourceSpecification,
@@ -18,11 +19,16 @@ export interface PlaceMarker {
   count: number;
   /** Kategorie aller Ereignisse am Ort oder „gemischt“ */
   symbol: string;
+  /** Sicherheit der Lage: secure, probable oder disputed (FR-14) */
+  confidence: string;
 }
 
 /** Zeichnet die Markerbilder; die Karte fragt jedes erst ab, wenn sie es braucht. */
 export interface MarkerImages {
-  place(symbol: string, count: number, pixelRatio: number): ImageData;
+  place(
+    marker: Pick<PlaceMarker, "symbol" | "count" | "confidence">,
+    pixelRatio: number,
+  ): ImageData;
   group(count: number, pixelRatio: number): ImageData;
 }
 
@@ -44,10 +50,11 @@ const isGroup: ExpressionSpecification = ["has", "point_count"];
 function addImage(map: MapLibreMap, id: string, images: MarkerImages) {
   const [kind, ...parts] = id.split(":");
   const pixelRatio = window.devicePixelRatio;
+  const [symbol, count, confidence] = parts;
   const image =
     kind === "gruppe"
       ? images.group(Number(parts[0]), pixelRatio)
-      : images.place(parts[0], Number(parts[1]), pixelRatio);
+      : images.place({ symbol, count: Number(count), confidence }, pixelRatio);
   map.addImage(id, image, { pixelRatio });
 }
 
@@ -61,13 +68,37 @@ const markerLayer: SymbolLayerSpecification = {
       "case",
       isGroup,
       ["concat", "gruppe:", ["get", "count"]],
-      ["concat", "ort:", ["get", "symbol"], ":", ["get", "count"]],
+      [
+        "concat",
+        "ort:",
+        ["get", "symbol"],
+        ":",
+        ["get", "count"],
+        ":",
+        ["get", "confidence"],
+      ],
     ],
     // The tip of a pin points at the place; a group sits on its centre.
     "icon-anchor": ["case", isGroup, "center", "bottom"],
     "icon-allow-overlap": true,
   },
 };
+
+/** Unschärfe-Radius (FR-14): ein weicher Kreis um die Spitze eines umstrittenen Orts. */
+function blurLayer(source: string, color: string): CircleLayerSpecification {
+  return {
+    id: `${source}-unschaerfe`,
+    type: "circle",
+    source,
+    filter: ["==", ["get", "confidence"], "disputed"],
+    paint: {
+      "circle-radius": 22,
+      "circle-color": color,
+      "circle-opacity": 0.45,
+      "circle-blur": 1,
+    },
+  };
+}
 
 function markerAt(map: MapLibreMap, point: Point) {
   const near: [PointLike, PointLike] = [
@@ -148,8 +179,13 @@ export function addMarkers(
     // A group shows how many events lie in it, like the badge of a place (#17).
     clusterProperties: { count: ["+", ["get", "count"]] },
   });
+  const color = getComputedStyle(map.getContainer())
+    .getPropertyValue("--marker")
+    .trim();
+  map.addLayer(blurLayer(LAYER, color));
   map.addLayer(markerLayer);
   map.addSource(CHOSEN, { type: "geojson", data: points([]) });
+  map.addLayer(blurLayer(CHOSEN, color));
   map.addLayer({ ...markerLayer, id: CHOSEN, source: CHOSEN });
   map.on("click", (event) => select(map, event, options));
 }

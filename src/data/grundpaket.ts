@@ -13,6 +13,8 @@ export interface Place {
   name: string;
   lon: number;
   lat: number;
+  /** Sicherheit der Lage (FR-14); Orte mit unbekannter Lage fehlen im Grundpaket. */
+  confidence: "secure" | "probable" | "disputed";
 }
 
 export interface EventSummary {
