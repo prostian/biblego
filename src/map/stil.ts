@@ -1,6 +1,12 @@
 import type { LayerSpecification, StyleSpecification } from "maplibre-gl";
 import sources from "../../data/sources.json";
-import { countryLabelLayer, fontFaces, waterLabelLayers } from "./beschriftung";
+import {
+  countryLabelLayer,
+  fontFaces,
+  ownWaterNameLayer,
+  waterLabelLayers,
+  waterNames,
+} from "./beschriftung";
 import { stand } from "./kartendateien.json";
 
 type CssValue = (name: string) => string;
@@ -30,6 +36,7 @@ const mapSources: StyleSpecification["sources"] = {
   },
   grenzen: { type: "geojson", data: `${file("grenzen")}.geojson` },
   laender: { type: "geojson", data: `${file("laender")}.geojson` },
+  gewaessernamen: waterNames,
 };
 
 function landLayers(value: CssValue): LayerSpecification[] {
@@ -56,8 +63,18 @@ function landLayers(value: CssValue): LayerSpecification[] {
 }
 
 /** Rivers lie below the water areas, so they do not cross lakes. */
-function waterLayers(value: CssValue): LayerSpecification[] {
+function riverLayers(value: CssValue): LayerSpecification[] {
+  const river = { "line-color": value("--coast"), "line-width": 1.5 };
   return [
+    {
+      id: "fluss-atlas",
+      type: "line",
+      source: "basiskarte",
+      // Large rivers from Natural Earth until the basemap's own start (#103)
+      "source-layer": "fluesse",
+      maxzoom: 9,
+      paint: river,
+    },
     {
       id: "fluss",
       type: "line",
@@ -68,8 +85,13 @@ function waterLayers(value: CssValue): LayerSpecification[] {
         ["==", ["get", "kind"], "river"],
         ["==", ["geometry-type"], "LineString"],
       ],
-      paint: { "line-color": value("--coast"), "line-width": 1.5 },
+      paint: river,
     },
+  ];
+}
+
+function waterLayers(value: CssValue): LayerSpecification[] {
+  return [
     {
       id: "wasser",
       type: "fill",
@@ -112,10 +134,12 @@ export function createStyle(css: CSSStyleDeclaration): StyleSpecification {
     "font-faces": fontFaces,
     layers: [
       ...landLayers(value),
+      ...riverLayers(value),
       ...waterLayers(value),
       borderLayer(value),
       ...waterLabelLayers(value),
       countryLabelLayer(value),
+      ownWaterNameLayer(value),
     ],
   };
 }
