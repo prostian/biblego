@@ -189,7 +189,7 @@ Wie im Mock-up `docs/mockups/mockup-overlay-v1.png`:
 | Route, Verlauf rekonstruiert | 3 px gepunktet, `--route` |
 | Heutige Staatsgrenze | 1 px, `--border-today` |
 | Küste | 1 px, `--coast`, nur Meer und Seen; Teiche und Becken ohne Linie |
-| Fluss | 1,5 px, `--coast`, unter den Seen; Flussflächen ohne Füllung |
+| Fluss | 1,5 px, `--coast`, unter den Seen; Flussflächen ohne Füllung. Bis Zoom 8 große Flüsse aus Natural Earth, ab Zoom 9 aus der Basiskarte |
 
 Kein Gradnetz.
 
@@ -199,7 +199,8 @@ Kein Gradnetz.
 - **Gewässer** in Literata kursiv, `--water-ink`: Meere 15 px gesperrt, Buchten, Seen und Flüsse 13 px. Halo Wasser, bei Flüssen Halo Papier.
 - **Heutige Länder** dezent in `--ink-muted` mit Halo Papier.
 - **Vorrang:** Die Namen des Overlays liegen über der Basiskarte. Bei Kollision weichen die heutigen Ländernamen (FR-32).
-- **Datenstand:** Flüsse und Namen von Seen liefert die Basiskarte erst ab Zoom 9, Namen von Meeren je nach Zoomstufe als Teilmeer („Levantisches Meer“). Eigene Gewässer- und Flussnamen regelt #103.
+- **Eigene Gewässernamen** (FR-17a, #103): Meere, Seen und große Flüsse benennt `data/waters.json` nach der Regel aus #111 – Elberfelder-Schreibung, wo der Name im Bibeltext steht, der gängige Name in Klammern, wo er abweicht („Salzmeer (Totes Meer)“). Je Name ein oder mehrere Punkte mit Drehung und Zoombereich, gedreht entlang Küste oder Fluss wie in der Musterkarte. Dieselben Namen aus der Basiskarte entfallen. Die eigenen Namen bleiben auch dort stehen, wo Ereignissymbole liegen, und liegen unter ihnen; andere Namen weichen ihnen.
+- **Datenstand:** Flüsse und Namen von Seen liefert die Basiskarte erst ab Zoom 9, Namen von Meeren je nach Zoomstufe als Teilmeer („Levantisches Meer“).
 
 ## Relief
 
