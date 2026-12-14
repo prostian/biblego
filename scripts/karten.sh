@@ -7,7 +7,8 @@
 # den Stand, damit ein neuer Stand nie eine gespeicherte Datei überschreibt (ADR 0001, S-02).
 # Läuft im Workflow .github/workflows/karten.yml unter Linux und braucht:
 #   pmtiles   – protomaps/go-pmtiles
-#   tile-join – felt/tippecanoe, weil pmtiles keine Ebenen filtern kann (#15)
+#   tile-join – felt/tippecanoe, weil pmtiles keine Ebenen filtern kann (#15);
+#               tippecanoe aus demselben Paket für die Flüsse (#103)
 #   GDAL      – gdal_translate, gdaladdo, ogr2ogr
 #   jq        – Korrektur der Ländernamen
 # Quellen und Lizenzen: data/sources.json.
@@ -26,11 +27,21 @@ laden() { # <url> <datei> <sha256>
   echo "$3  $2" | sha256sum -c -
 }
 
-# Basiskarte: OpenStreetMap über Protomaps, nur Land und Wasser, Zoom bis 9 (S-01).
+# Große Flüsse bis Zoom 8, denn die Basiskarte zeigt Flüsse erst ab Zoom 9 (FR-17a, #103):
+# Natural Earth Rivers + Lake Centerlines 5.0.0, die Flüsse aus data/waters.json samt Quell- und Mündungsarmen.
+laden https://naciscdn.org/naturalearth/10m/physical/ne_10m_rivers_lake_centerlines.zip "$arbeit/fluesse.zip" \
+  ded71b01870855ccfe19b51f2ec14c9bb48fae23c0e9f3c11974d426433b5c38
+fluesse="'Nile', 'Rosetta Branch', 'Damietta Branch', 'El Bahr el Abyad', 'El Bahr el Azraq', 'Jordan',
+  'Euphrates', 'Al Furat', 'Firat', 'Tigris', 'Dicle', 'Shatt al-Arab'"
+ogr2ogr -clipsrc "$west" "$south" "$east" "$north" -where "name IN ($fluesse)" \
+  "$arbeit/fluesse.geojson" "/vsizip/$arbeit/fluesse.zip/ne_10m_rivers_lake_centerlines.shp"
+tippecanoe -q -l fluesse -z8 -X -o "$arbeit/fluesse.pmtiles" "$arbeit/fluesse.geojson"
+
+# Basiskarte: OpenStreetMap über Protomaps, nur Land und Wasser, Zoom bis 9 (S-01), dazu die Flüsse.
 pmtiles extract "https://build.protomaps.com/$stand.pmtiles" "$arbeit/voll.pmtiles" \
   --bbox="$west,$south,$east,$north" --maxzoom=9
-tile-join --no-tile-size-limit -l earth -l water \
-  -o "$ziel/basiskarte-$stand.pmtiles" "$arbeit/voll.pmtiles"
+tile-join --no-tile-size-limit -l earth -l water -l fluesse \
+  -o "$ziel/basiskarte-$stand.pmtiles" "$arbeit/voll.pmtiles" "$arbeit/fluesse.pmtiles"
 
 # Relief: Natural Earth Shaded Relief Basic 2.0.0 in Graustufen, Auflösung bis Zoom 7.
 laden https://naciscdn.org/naturalearth/10m/raster/SR_HR.zip "$arbeit/sr.zip" \

@@ -18,6 +18,7 @@ Die Schemata sind verbindlich. Wer ein Feld braucht, das hier fehlt, ändert zue
 | `person.schema.json` | `data/persons.json` | Personen (nur Daten) | FR-54 |
 | `source.schema.json` | `data/sources.json` | Datenquellen mit Lizenz | NFR-07 |
 | `translation.schema.json` | `data/translations.json` | Bibelübersetzungen und ihre Abdeckung | FR-41, FR-44 |
+| `water.schema.json` | `data/waters.json` | Gewässernamen der Karte im Atlas-Maßstab | FR-17a |
 | `common.schema.json` | – | Gemeinsame Bausteine | – |
 
 Beispieldaten, die gegen alle Schemata validieren: `data/examples/`.

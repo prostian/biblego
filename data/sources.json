@@ -67,9 +67,9 @@
     "license": "ODbL-1.0",
     "commercial_use": true,
     "attribution": "© OpenStreetMap-Mitwirkende, Protomaps",
-    "version": "Protomaps-Tagesversion 20261211, nur die Ebenen earth und water",
-    "retrieved": "2026-12-11",
-    "note": "Basiskarte (FR-10, #15): Ausschnitt -10,12,64,48, Zoom bis 9. Erzeugt mit scripts/karten.sh: Ausschnitt mit pmtiles (protomaps/go-pmtiles), Ebenen gefiltert mit tile-join (felt/tippecanoe). Abgelegt als Asset des GitHub-Release karten-20261211 mit ODbL-Hinweis."
+    "version": "Protomaps-Tagesversion 20261213, nur die Ebenen earth und water",
+    "retrieved": "2026-12-13",
+    "note": "Basiskarte (FR-10, #15): Ausschnitt -10,12,64,48, Zoom bis 9. Erzeugt mit scripts/karten.sh: Ausschnitt mit pmtiles (protomaps/go-pmtiles), Ebenen gefiltert mit tile-join (felt/tippecanoe). Abgelegt als Asset des GitHub-Release karten-20261213 mit ODbL-Hinweis; seit #103 mit den Flüssen aus Natural Earth als Ebene fluesse."
   },
   {
     "id": "natural-earth-relief",
@@ -81,6 +81,17 @@
     "version": "2.0.0, große Fassung (SR_HR)",
     "retrieved": "2026-12-11",
     "note": "Relief (FR-10, #15) in Graustufen bis Zoom 7, erzeugt mit scripts/karten.sh (GDAL, pmtiles)."
+  },
+  {
+    "id": "natural-earth-rivers",
+    "title": "Natural Earth, Rivers + Lake Centerlines, 1:10 Mio.",
+    "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/",
+    "license": "public-domain",
+    "commercial_use": true,
+    "attribution": "Flüsse: Natural Earth",
+    "version": "5.0.0 (ne_10m_rivers_lake_centerlines.zip)",
+    "retrieved": "2026-12-13",
+    "note": "Flusslinien von Nil, Jordan, Euphrat und Tigris bis Zoom 8 (FR-17a, #103), weil die Basiskarte Flüsse erst ab Zoom 9 zeigt. Erzeugt mit scripts/karten.sh (ogr2ogr, tippecanoe) als Ebene fluesse der Basiskarte."
   },
   {
     "id": "gisco-countries",

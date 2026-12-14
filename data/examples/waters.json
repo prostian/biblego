@@ -1,0 +1,11 @@
+[
+  {
+    "id": "jordan",
+    "kind": "river",
+    "name": { "de": "Jordan" },
+    "labels": [
+      { "lon": 35.57, "lat": 32.25, "angle": -89, "anchor": "bottom" }
+    ],
+    "sources": [{ "type": "bible", "ref": "Mt 3,13" }]
+  }
+]

@@ -15,6 +15,7 @@ BibleGo zeigt auf einer Karte, **wo laut biblischer Erzählung welches Ereignis 
 | Kartendaten | [PMTiles](https://docs.protomaps.com/pmtiles/) | Die ganze Basiskarte in einer Datei, der Browser lädt nur die Teile, die er braucht |
 | Basiskarte | [Protomaps](https://protomaps.com) aus [OpenStreetMap](https://www.openstreetmap.org/copyright) | Land und Wasser von Portugal bis Persien |
 | Relief | [Natural Earth](https://www.naturalearthdata.com) | Schummerung im Stil eines Bibelatlas |
+| Große Flüsse | [Natural Earth](https://www.naturalearthdata.com) | Nil, Jordan, Euphrat und Tigris bis Zoom 8 |
 | Heutige Grenzen | [Eurostat GISCO](https://ec.europa.eu/eurostat/web/gisco) | Staatsgrenzen und deutsche Ländernamen |
 | Schrift | [Literata](https://github.com/googlefonts/literata) (SIL OFL) | Serifenschrift für Karte, Überschriften und Bibeltext |
 | Bibeltext | Elberfelder 1905, unrevidiert ([eBible.org](https://ebible.org/find/details.php?id=deuelo)) | Gemeinfreier Text für die Schlüsselverse |
