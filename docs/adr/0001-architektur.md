@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | **Angenommen** (2026-12-08) – Framework: Vue 3. Ergänzt 2026-12-11: Kartendateien nach Spike S-01 (#63), Offline-Speicherung der Karte nach Spike S-02 (#64), Kartenstack nach #15 |
+| **Status** | **Angenommen** (2026-12-08) – Framework: Vue 3. Ergänzt 2026-12-11: Kartendateien nach Spike S-01 (#63), Offline-Speicherung der Karte nach Spike S-02 (#64), Kartenstack nach #15. Ergänzt 2026-12-14: Kartenbeschriftung nur aus `name:de` oder eigenen Daten (#121) |
 | **Datum** | 2026-12-08 |
 | **Betrifft** | FR-10 (#15), NFR-03 (#42), NFR-09 (#57), NFR-01, NFR-04, NFR-06, NFR-08, NFR-11 |
 
@@ -58,7 +58,7 @@ Verglichen wurden:
 | Historische Grenzen | eigene Daten (`data/polities.json`) | GeoJSON aus den Daten | statische Datei |
 | Schriften für Kartenbeschriftung | Literata (SIL OFL), lateinischer Teilsatz (#60) | WOFF2. MapLibre 6 zeichnet die Glyphen selbst daraus (`font-faces` im Stil), Glyphen-PBF sind nicht nötig (#15) | `/schriften/` |
 
-- **Eigener Kartenstil „Atlas"** (NFR-10): Beschriftung nur aus `name:de`, Fallback `name:latin`, nie lokaler Name (FR-17); keine Straßen, keine Verwaltungsgrenzen unterhalb der Staatsebene.
+- **Eigener Kartenstil „Atlas"** (NFR-10): Beschriftung nur aus `name:de` oder eigenen Daten, kein Ausweichen auf `name:latin`, `name:en` oder den lokalen Namen; fehlt der deutsche Name, entfällt die Beschriftung (FR-17, #121); keine Straßen, keine Verwaltungsgrenzen unterhalb der Staatsebene.
 - PMTiles brauchen **HTTP-Range-Anfragen**. IONOS Deploy Now liefert sie korrekt aus; begrenzend ist das **Speicherkontingent von 50 MB je Deployment** → Ergebnis S-01 unten.
 - Kartendateien liegen **nicht im Git-Repo** (Größe). Sie werden per Skript erzeugt, als Asset eines GitHub-Release abgelegt und im Deploy-Build nach `dist/karten/` geladen → Ergebnis S-01 und Umsetzung #15 unten.
 
