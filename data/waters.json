@@ -28,6 +28,21 @@
     ]
   },
   {
+    "id": "golf-von-akaba",
+    "kind": "sea",
+    "name": { "de": "Golf von Akaba" },
+    "labels": [
+      { "lon": 34.72, "lat": 28.75, "angle": -73, "minzoom": 6 }
+    ],
+    "sources": [
+      {
+        "type": "dataset",
+        "dataset": "protomaps-osm",
+        "note": "name:de „Golf von Akaba“"
+      }
+    ]
+  },
+  {
     "id": "salzmeer",
     "kind": "lake",
     "name": { "de": "Salzmeer" },

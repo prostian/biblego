@@ -12,12 +12,18 @@ export const fontFaces: FontFacesSpecification = {
   "Literata Italic": "/schriften/literata-latin-400-italic.woff2",
 };
 
-/** German name, else Latin or English – never the local name (FR-17). */
-const germanName: ExpressionSpecification = [
-  "coalesce",
-  ["get", "name:de"],
-  ["get", "name:latin"],
-  ["get", "name:en"],
+/** Only the German name; without one there is no label (FR-17, #121). */
+const germanName: ExpressionSpecification = ["get", "name:de"];
+
+// OSM sometimes holds the English name in name:de, e.g. „Sirwan River“ (#121).
+const englishWords = [" River", " Creek", " Lake", " Sea", "Gulf "];
+const hasGermanName: ExpressionSpecification = [
+  "all",
+  ["has", "name:de"],
+  ...englishWords.map((word): ExpressionSpecification => [
+    "!",
+    ["in", word, germanName],
+  ]),
 ];
 
 const isSea: ExpressionSpecification = [
@@ -79,6 +85,11 @@ const notOwnName: ExpressionSpecification = [
   ],
 ];
 
+/** Names from the basemap: only German ones the own data does not hold. */
+const basemapName = (
+  ...conditions: ExpressionSpecification[]
+): ExpressionSpecification => ["all", ...conditions, hasGermanName, notOwnName];
+
 const isKind = (kind: string): ExpressionSpecification => [
   "==",
   ["get", "kind"],
@@ -133,7 +144,7 @@ export function waterLabelLayers(value: CssValue): LayerSpecification[] {
       type: "symbol",
       source: "basiskarte",
       "source-layer": "water",
-      filter: ["all", ["==", ["geometry-type"], "Point"], notOwnName],
+      filter: basemapName(["==", ["geometry-type"], "Point"]),
       layout: {
         "text-field": germanName,
         "text-font": ["Literata Italic"],
@@ -147,12 +158,10 @@ export function waterLabelLayers(value: CssValue): LayerSpecification[] {
       type: "symbol",
       source: "basiskarte",
       "source-layer": "water",
-      filter: [
-        "all",
+      filter: basemapName(
         ["==", ["get", "kind"], "river"],
         ["==", ["geometry-type"], "LineString"],
-        notOwnName,
-      ],
+      ),
       layout: {
         "symbol-placement": "line",
         "text-field": germanName,
