@@ -54,16 +54,19 @@ function nearestStage(shareOfScreen: number): Stage {
 }
 
 defineExpose({
+  stage,
   /** Back to only the header, e.g. on back or close (#20). */
   close() {
     stage.value = "griff";
   },
   /**
-   * Opens at least to half height, e.g. for the list of a place (FR-12).
+   * Opens at least to half height, e.g. for the list of a place (FR-12), or to
+   * the given stage, e.g. the one before the legend (#120).
    * Resolves once the sheet has its new height, so the map can pan to fit (FR-13).
    */
-  async open() {
-    if (stage.value === "griff") stage.value = "halb";
+  async open(to?: Stage) {
+    if (to) stage.value = to;
+    else if (stage.value === "griff") stage.value = "halb";
     await nextTick();
     const growing = body.value!.getAnimations().map(({ finished }) => finished);
     await Promise.allSettled(growing);
