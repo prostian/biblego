@@ -67,9 +67,9 @@
     "license": "ODbL-1.0",
     "commercial_use": true,
     "attribution": "© OpenStreetMap-Mitwirkende, Protomaps",
-    "version": "Protomaps-Tagesversion 20261211, nur die Ebenen earth und water",
-    "retrieved": "2026-12-11",
-    "note": "Basiskarte (FR-10, #15): Ausschnitt -10,12,64,48, Zoom bis 9. Erzeugt mit scripts/karten.sh: Ausschnitt mit pmtiles (protomaps/go-pmtiles), Ebenen gefiltert mit tile-join (felt/tippecanoe). Abgelegt als Asset des GitHub-Release karten-20261211 mit ODbL-Hinweis."
+    "version": "Protomaps-Tagesversion 20261213, nur die Ebenen earth und water",
+    "retrieved": "2026-12-13",
+    "note": "Basiskarte (FR-10, #15): Ausschnitt -10,12,64,48, Zoom bis 9. Erzeugt mit scripts/karten.sh: Ausschnitt mit pmtiles (protomaps/go-pmtiles), Ebenen gefiltert mit tile-join (felt/tippecanoe). Abgelegt als Asset des GitHub-Release karten-20261213 mit ODbL-Hinweis; seit #103 mit den Flüssen aus Natural Earth als Ebene fluesse."
   },
   {
     "id": "natural-earth-relief",
