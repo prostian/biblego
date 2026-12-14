@@ -43,12 +43,28 @@ async function findEvent(id: string) {
   event.value = found;
 }
 
+type SheetStage = InstanceType<typeof BottomSheet>["stage"];
+// The legend lies over the view before it: closing it shows that view again
+// in the same stage of the sheet (#120).
+let beforeLegend: { view: string; stage: SheetStage } | undefined;
+
+/** The stage to show again if the legend closed over this view. */
+function stageBeforeLegend(view: string, previousView: string) {
+  const stage = beforeLegend?.view === view ? beforeLegend.stage : undefined;
+  beforeLegend =
+    route.name === "legende"
+      ? { view: previousView, stage: sheet.value!.stage }
+      : undefined;
+  return stage;
+}
+
 /** Opens list, detail or legend as the URL says, or closes the sheet (#20). */
-async function follow() {
+async function follow(view: unknown[], previousView: unknown[]) {
+  const stage = stageBeforeLegend(String(view), String(previousView));
   if (route.name === "ereignis") await findEvent(String(route.params.id));
   else event.value = undefined;
   if (route.name === "start") return sheet.value?.close();
-  await sheet.value?.open();
+  await sheet.value?.open(stage);
   if (!event.value) return;
   viewed.value = event.value.id;
   // Pans the place above the sheet (FR-13).
@@ -75,6 +91,14 @@ async function showPlace(placeId: string) {
   await router.push(at(`/ort/${placeId}`));
   await sheet.value?.open();
 }
+/** ⓘ opens the legend over the current view and closes it again (#120). */
+function toggleLegend() {
+  if (route.name !== "legende") void router.push(at("/legende"));
+  else if (history.state.back) router.back();
+  // A shared link to the legend: the start view lies below (router.ts).
+  else void router.replace(at("/"));
+}
+
 const showEvent = ({ id }: EventSummary) => router.push(at(`/ereignis/${id}`));
 // Vor/Zurück step through the events without piling up history.
 const stepTo = ({ id }: EventSummary) => router.replace(at(`/ereignis/${id}`));
@@ -92,7 +116,10 @@ const stepTo = ({ id }: EventSummary) => router.replace(at(`/ereignis/${id}`));
     />
     <BottomSheet ref="sheet">
       <template #kopf>
-        <KartenQuellen @legend="router.push(at('/legende'))" />
+        <KartenQuellen
+          :legend-open="route.name === 'legende'"
+          @legend="toggleLegend"
+        />
       </template>
       <EreignisDetail
         v-if="event"

@@ -4,6 +4,7 @@ import { texts } from "../../ui/texte";
 
 // One line next to the map (FR-11, OSMF attribution guidelines); the legend
 // behind the info button lists the full text (#19).
+defineProps<{ legendOpen: boolean }>();
 const emit = defineEmits<{ legend: [] }>();
 </script>
 
@@ -17,6 +18,7 @@ const emit = defineEmits<{ legend: [] }>();
     <button
       type="button"
       :aria-label="texts.legend.title"
+      :aria-pressed="legendOpen"
       @click="emit('legend')"
     >
       <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -78,5 +80,18 @@ svg {
 
 path {
   stroke-width: 2;
+}
+
+/* Open legend: a filled disc instead of a ring, seen without colour too (#120). */
+[aria-pressed="true"] {
+  color: var(--ink);
+}
+
+[aria-pressed="true"] circle {
+  fill: currentColor;
+}
+
+[aria-pressed="true"] path {
+  stroke: var(--panel);
 }
 </style>
