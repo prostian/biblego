@@ -195,7 +195,7 @@ Kein Gradnetz.
 
 ## Beschriftung der Basiskarte
 
-- **Nur deutsch, nur lateinische Schrift** (FR-17): Name aus `name:de`, sonst `name:latin`, sonst `name:en`, nie `name`. Ländernamen kommen aus Eurostat GISCO (`NAME_GERM`). Geprüft in `tests/e2e/karte-beschriftung.spec.ts`.
+- **Nur deutsch, nur lateinische Schrift** (FR-17): Name nur aus `name:de` oder eigenen Daten, kein Ausweichen auf `name:latin`, `name:en` oder `name`. Fehlt der deutsche Name, entfällt die Beschriftung; wichtige Namen (große Stadt, Meer, Fluss) werden in den eigenen Daten nachgetragen (#121). Ländernamen kommen aus Eurostat GISCO (`NAME_GERM`). Geprüft in `tests/e2e/karte-beschriftung.spec.ts`.
 - **Gewässer** in Literata kursiv, `--water-ink`: Meere 15 px gesperrt, Buchten, Seen und Flüsse 13 px. Halo Wasser, bei Flüssen Halo Papier.
 - **Heutige Länder** dezent in `--ink-muted` mit Halo Papier.
 - **Vorrang:** Die Namen des Overlays liegen über der Basiskarte. Bei Kollision weichen die heutigen Ländernamen (FR-32).
