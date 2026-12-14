@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | **1.12 – Basis für die Umsetzung** |
+| **Version** | **1.13 – Basis für die Umsetzung** |
 | **Datum** | 2026-12-14 |
 | **Repository** | https://github.com/prostian/biblego |
 | **Stakeholder / Product Owner** | Markus |
@@ -94,7 +94,9 @@ Meilensteine: **M0** Gerüst · **M1** Karte und Daten · **M2** Navigation · *
 | FR-10 | #15 | MapLibre GL JS 6; Basiskarte (PMTiles), GISCO, Natural-Earth-Relief, Schrift Literata (MapLibre zeichnet die Glyphen selbst) – alles selbst gehostet | M1 |
 | S-01 | #63 | Spike: PMTiles auf IONOS Deploy Now | M0 |
 | FR-17 | #48 | Heutige Länder und Grenzen nach **Eurostat GISCO** (EU-Sicht); **alle Beschriftungen deutsch, nur lateinische Schrift**; keine Grenzen unter Staatsebene | M1 |
-| FR-11 | #16 | Grundlayout am Handy (Karte vollflächig, Bottom Sheet), Startansicht | M1 |
+| FR-17a | #103 | Eigene Gewässernamen (Meere, Seen, große Flüsse) und Flusslinien im Atlas-Maßstab; Flussnamen wiederholen sich entlang des ganzen Flusses (#125, M2) | M1 |
+| FR-17b | #124 | **Städte und Orte beschriftet:** heutige Städte gestaffelt nach Zoomstufe aus der OSM-Basiskarte, vom biblischen Ort auch ohne Farbe unterscheidbar; jeder einzelne Marker trägt den Ortsnamen; gleicher Name in der Nähe nur einmal, am Marker | M2 |
+| FR-11 | #16 | Grundlayout am Handy (Karte vollflächig, Bottom Sheet), Startansicht. Bottom Sheet im Hochformat mit **drei Stufen**: Ruhe (nur Griff), eingeklappt (Titel und Knopfleiste, Karte ca. 75–80 %), offen (ganzes Detail); rastet immer auf einer Stufe ein; nur ✕ oder Zurück schließen das Ereignis. **Knopfleiste** ‹ › Teilen fest am unteren Rand des Sheets. **Quellenangabe (©) und ⓘ** als kleine Knöpfe am Kartenrand statt im Sheet (#122, M2) | M1 |
 | FR-12 | #17 | Marker, Cluster; Ort mit mehreren Ereignissen → chronologische Auswahlliste, folgt dem Buchfilter | M1 |
 | FR-13 | #18 | Ereignis-Detailansicht | M1 |
 | FR-14 | #19 | Unsicherheit sichtbar (nicht nur über Farbe) | M1 |
@@ -154,7 +156,7 @@ Kein griechischer oder hebräischer Originaltext und keine zusätzliche Wort-fü
 
 | ID | Issue | Inhalt | Meilenstein |
 |---|---|---|---|
-| NFR-08 | #50 | **Mobile first als Abnahmeregel**; Referenzgeräte **Galaxy S25 und iPhone 15+**; Abnahme durch den Stakeholder je Meilenstein | M0 |
+| NFR-08 | #50 | **Mobile first als Abnahmeregel**; Referenzgeräte **Galaxy S25 und iPhone 15+**; Abnahme durch den Stakeholder je Meilenstein. **Querformat** am Handy und breite Bildschirme: Sheet als Seitenleiste links (ca. ⅓ der Breite), Karte rechts, gleiche Komponenten, Schließen über ✕, Safe Areas seitlich; Drehen behält Ereignis, Kartenausschnitt und Adresse (#123, M2) | M0 |
 | NFR-09 | #57 | Wartbarkeit und **Clean Code**: Vue mit `<script setup>`, kein globaler Store, Feature-Module, Lint-Grenzen, `knip` | M0 |
 | NFR-07 | #49 | Lizenzen: kostenlos und rechtmäßig; Seite bleibt nicht-kommerziell | M0 |
 | NFR-06 | #45 | IONOS Deploy Now, Workflows und `.htaccess` aus bibleland; Staging = IONOS-Staging-Deployment des Branches `dev`; `main` erst zum Release | M0 |
@@ -265,7 +267,8 @@ Siehe `docs/scope.md` (DOC-01, #46). Kurz: Suche, Link-Vorschau beim Teilen, Erz
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1–0.15 | 2026-12-08 | Erarbeitung in Abstimmungsrunden mit dem Stakeholder: Ziel, Zielgruppe, Kanon, Übersetzung, Datierung, Ortsvererbung, Overlay, Basiskarte, Lizenzen, Recht, Offline, Hosting, Nachfolge von bibleland, Datenmodell (PR #58), Architektur (ADR 0001, Vue 3) |
-| **1.12** | 2026-12-14 | FR-02: Orte mit `confidence: "disputed"` bekommen mindestens zwei belegte Kandidaten aus der Forschung; die Detailansicht nennt die Alternativen mit Namen, in der Standardansicht steht der Marker nur an der Hauptlage; `npm run validate` warnt bei nur einem Kandidaten. Eigenes Issue in M4 (#118, Abnahme M1, Befund B-1). FR-14a (#114, M4) in Tabelle 4.2 nachgetragen: Alternativen auf der Karte nur nach bewusstem Einblenden, baut auf #118 auf |
+| **1.13** | 2026-12-14 | Abnahme M1 (`docs/abnahme/m1.md`): abgenommen mit Auflagen. FR-11: Bottom Sheet mit drei Stufen, feste Knopfleiste, Quellenangabe und ⓘ am Kartenrand (#122); NFR-08: Querformat als Seitenleiste (#123); FR-17b neu: Städte und Orte beschriftet (#124); FR-17a (#103) in Tabelle 4.2 nachgetragen, Flussnamen entlang des Flusses (#125). Dazu die Mängel Legende (#120) und englische Beschriftung (#121). Diese Issues kommen in M2 vor allen anderen, in der Reihenfolge #120–#125 |
+| 1.12 | 2026-12-14 | FR-02: Orte mit `confidence: "disputed"` bekommen mindestens zwei belegte Kandidaten aus der Forschung; die Detailansicht nennt die Alternativen mit Namen, in der Standardansicht steht der Marker nur an der Hauptlage; `npm run validate` warnt bei nur einem Kandidaten. Eigenes Issue in M4 (#118, Abnahme M1, Befund B-1). FR-14a (#114, M4) in Tabelle 4.2 nachgetragen: Alternativen auf der Karte nur nach bewusstem Einblenden, baut auf #118 auf |
 | 1.11 | 2026-12-13 | Namen: Buchnamen und -abkürzungen nach der Einheitsübersetzung, die bisherigen als Aliase; Personen- und Ortsnamen nach der Elberfelder 1905 (deuterokanonisch: Allioli/Arndt 1914), je Person ein Hauptname, andere Schreibungen als Aliase; deutlich abweichende Namen mit dem gängigen in Klammern, z. B. Melite (Malta) (#111) |
 | 1.10 | 2026-12-12 | NFR-01: Lighthouse-Grenzen mit Karte. MapLibre zählt nicht zum JS-Budget von 150 kB, daher Script ≤ 460 kB und Gesamt ≤ 610 kB (je Budget plus MapLibre) als harte Grenzen. LCP (2,5 s) und TBT (200 ms) in der CI nur als Warnung: Die GitHub-Rechner haben keine Grafikkarte, WebGL läuft dort in Software, und die Werte schwanken stark (TBT 1,6–4,2 s, LCP 0,75–2,75 s bei gleichem Stand). Start und Reaktion prüft die Abnahme auf den Geräten, INP misst #73. Jede spätere Erhöhung nur mit Begründung im PR (#15, #40) |
 | 1.9 | 2026-12-11 | FR-10: keine eigenen Glyphen-Dateien; MapLibre 6 zeichnet die Kartenbeschriftung selbst aus den Literata-Schriftdateien (#15) |
