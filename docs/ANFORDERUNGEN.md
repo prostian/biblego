@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Version** | **1.11 – Basis für die Umsetzung** |
-| **Datum** | 2026-12-13 |
+| **Version** | **1.12 – Basis für die Umsetzung** |
+| **Datum** | 2026-12-14 |
 | **Repository** | https://github.com/prostian/biblego |
 | **Stakeholder / Product Owner** | Markus |
 | **Status** | Fachlich vollständig. Änderungen ab hier nur über neue Issues; dieses Dokument wird dann nachgezogen. |
@@ -77,7 +77,7 @@ Meilensteine: **M0** Gerüst · **M1** Karte und Daten · **M2** Navigation · *
 | ID | Issue | Anforderung | Meilenstein |
 |---|---|---|---|
 | FR-01 | #8 | Nur **Schlüsselereignisse**; Auswahl durch Claude Code nach Erfassungsregel; Parallelberichte = ein Ereignis; Briefe: Abfassungsort, Empfänger, erwähnte Reisen | M1 |
-| FR-02 | #9 | Orte mit mehreren Lokalisierungskandidaten und Sicherheitsstufe; Quelle OpenBible (CC BY) | M1 |
+| FR-02 | #9 | Orte mit mehreren Lokalisierungskandidaten und Sicherheitsstufe; Quelle OpenBible (CC BY); Alternativkandidaten für umstrittene Orte: #118 (M4) | M1 |
 | FR-03 | #10 | Zeitangaben **immer Spannen**, **katholische Chronologie**; Urgeschichte **symbolisch 2200–2101 v. Chr.**, als „symbolisch" gekennzeichnet | M1 |
 | FR-04 | #11 | Ortsvererbung innerhalb des **Erzählstrangs**; endet am Strang- oder Buchende, nicht an Kapitelgrenzen | M2 |
 | FR-05 | #12 | Belegpflicht für Koordinaten, Datierungen, Grenzen | M1 |
@@ -98,6 +98,7 @@ Meilensteine: **M0** Gerüst · **M1** Karte und Daten · **M2** Navigation · *
 | FR-12 | #17 | Marker, Cluster; Ort mit mehreren Ereignissen → chronologische Auswahlliste, folgt dem Buchfilter | M1 |
 | FR-13 | #18 | Ereignis-Detailansicht | M1 |
 | FR-14 | #19 | Unsicherheit sichtbar (nicht nur über Farbe) | M1 |
+| FR-14a | #114 | Andere Lokalisierungen eines umstrittenen Orts im Detail auf der Karte einblenden; nur nach bewusstem Einblenden, ohne Farbe von normalen Markern unterscheidbar; Kandidaten aus #118 | M4 |
 | FR-15 | #20 | Deutsche URL-Pfade; alte bibleland-Links liefern nie 404 | M1 |
 | FR-18 | #55 | Ereigniskategorien mit Symbolen wie im Mock-up | M1 |
 | FR-16 | #21 | Suche | Später |
@@ -264,7 +265,8 @@ Siehe `docs/scope.md` (DOC-01, #46). Kurz: Suche, Link-Vorschau beim Teilen, Erz
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1–0.15 | 2026-12-08 | Erarbeitung in Abstimmungsrunden mit dem Stakeholder: Ziel, Zielgruppe, Kanon, Übersetzung, Datierung, Ortsvererbung, Overlay, Basiskarte, Lizenzen, Recht, Offline, Hosting, Nachfolge von bibleland, Datenmodell (PR #58), Architektur (ADR 0001, Vue 3) |
-| **1.11** | 2026-12-13 | Namen: Buchnamen und -abkürzungen nach der Einheitsübersetzung, die bisherigen als Aliase; Personen- und Ortsnamen nach der Elberfelder 1905 (deuterokanonisch: Allioli/Arndt 1914), je Person ein Hauptname, andere Schreibungen als Aliase; deutlich abweichende Namen mit dem gängigen in Klammern, z. B. Melite (Malta) (#111) |
+| **1.12** | 2026-12-14 | FR-02: Orte mit `confidence: "disputed"` bekommen mindestens zwei belegte Kandidaten aus der Forschung; die Detailansicht nennt die Alternativen mit Namen, in der Standardansicht steht der Marker nur an der Hauptlage; `npm run validate` warnt bei nur einem Kandidaten. Eigenes Issue in M4 (#118, Abnahme M1, Befund B-1). FR-14a (#114, M4) in Tabelle 4.2 nachgetragen: Alternativen auf der Karte nur nach bewusstem Einblenden, baut auf #118 auf |
+| 1.11 | 2026-12-13 | Namen: Buchnamen und -abkürzungen nach der Einheitsübersetzung, die bisherigen als Aliase; Personen- und Ortsnamen nach der Elberfelder 1905 (deuterokanonisch: Allioli/Arndt 1914), je Person ein Hauptname, andere Schreibungen als Aliase; deutlich abweichende Namen mit dem gängigen in Klammern, z. B. Melite (Malta) (#111) |
 | 1.10 | 2026-12-12 | NFR-01: Lighthouse-Grenzen mit Karte. MapLibre zählt nicht zum JS-Budget von 150 kB, daher Script ≤ 460 kB und Gesamt ≤ 610 kB (je Budget plus MapLibre) als harte Grenzen. LCP (2,5 s) und TBT (200 ms) in der CI nur als Warnung: Die GitHub-Rechner haben keine Grafikkarte, WebGL läuft dort in Software, und die Werte schwanken stark (TBT 1,6–4,2 s, LCP 0,75–2,75 s bei gleichem Stand). Start und Reaktion prüft die Abnahme auf den Geräten, INP misst #73. Jede spätere Erhöhung nur mit Begründung im PR (#15, #40) |
 | 1.9 | 2026-12-11 | FR-10: keine eigenen Glyphen-Dateien; MapLibre 6 zeichnet die Kartenbeschriftung selbst aus den Literata-Schriftdateien (#15) |
 | 1.8 | 2026-12-10 | FR-04 Ortsvererbung (#11) in M2 statt M1, wie im Issue bereits verschoben |
