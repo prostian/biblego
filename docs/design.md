@@ -84,7 +84,7 @@ Die Karte füllt den ganzen Bildschirm, der Bereich unten liegt darüber (FR-11,
 ## Namensnennung der Karte
 
 - **Eine Zeile** in der Kopfleiste des Sheets, also neben der Karte statt über ihr: 14 px, `--ink-muted`, verlinkt. Was nicht in die Zeile passt, endet mit „…“.
-- **Info-Schaltfläche „Legende“** (44 px) rechts daneben öffnet die Legende, mindestens auf halber Höhe, auch aus einer offenen Liste oder einem Detail; das ist ein eigener Schritt (`/legende`, #20). An ihrem Ende steht der volle Wortlaut der Quellen, je Quelle ein Link mit 44 px Höhe (#19).
+- **Info-Schaltfläche „Legende“** (44 px) rechts daneben öffnet die Legende, mindestens auf halber Höhe, auch aus einer offenen Liste oder einem Detail; das ist ein eigener Schritt (`/legende`, #20). Ein zweiter Tipp schließt sie wie die Zurück-Taste und zeigt die Ansicht davor in derselben Sheet-Stufe. Bei offener Legende ist das Symbol eine gefüllte Scheibe statt eines Rings (#120). An ihrem Ende steht der volle Wortlaut der Quellen, je Quelle ein Link mit 44 px Höhe (#19).
 - **Wortlaut und Links** aus `data/sources.json` (`mapCredits` in `src/map/stil.ts`). OpenStreetMap steht vorn, damit es auch bei 200 % Schriftgröße lesbar bleibt.
 - **Grundlage:** [Attribution Guidelines der OSMF](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines): ohne Antippen sichtbar, neben der Karte erlaubt, Link zur Lizenz.
 
@@ -233,6 +233,7 @@ Berechnet nach WCAG 2.2 aus den Werten in `src/ui/gestaltung.css`. Halbtranspare
 | Text | Flussname (Halo Papier) | `#2d5b5c` auf `#efe3c8` | 6,0 : 1 | ≥ 4,5 : 1 |
 | Grafik | Rahmen der Schaltfläche | `#5c5449` auf `#f8f1e1` | 6,6 : 1 | ≥ 3,0 : 1 |
 | Grafik | Griffleiste und Info-Symbol | `#5c5449` auf `#f8f1e1` | 6,6 : 1 | ≥ 3,0 : 1 |
+| Grafik | Info-Symbol bei offener Legende (Scheibe auf Papier, „i“ auf Scheibe) | `#2a2621` und `#f8f1e1` | 13,3 : 1 | ≥ 3,0 : 1 |
 | Text | Name in der Fläche, Rot | `#8c3127` auf `#dfc7ae` | 5,0 : 1 | ≥ 4,5 : 1 |
 | Grafik | Grenzband auf Papier, Rot | `#8c3127` auf `#efe3c8` | 6,4 : 1 | ≥ 3,0 : 1 |
 | Grafik | Marker in der Fläche, Rot | `#a03a28` auf `#dfc7ae` | 4,1 : 1 | ≥ 3,0 : 1 |
